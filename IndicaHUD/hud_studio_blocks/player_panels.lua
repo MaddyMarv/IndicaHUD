@@ -1259,7 +1259,7 @@ visible = state.bdi and state.bdi.should_show(sources.player_2)",
 					},
 					type = "rect",
 					values = {
-						material = "content/ui/materials/frames/talents/hex_frame_glow",
+						material = "content/ui/materials/frames/talents/nodes/hex_frame_glow",
 					},
 				},
 				{
@@ -2613,7 +2613,7 @@ visible = state.bdi and state.bdi.should_show(sources.player_3)",
 					},
 					type = "rect",
 					values = {
-						material = "content/ui/materials/frames/talents/hex_frame_glow",
+						material = "content/ui/materials/frames/talents/nodes/hex_frame_glow",
 					},
 				},
 				{
@@ -3969,7 +3969,7 @@ visible = state.bdi and state.bdi.should_show(sources.player_4)",
 					},
 					type = "rect",
 					values = {
-						material = "content/ui/materials/frames/talents/hex_frame_glow",
+						material = "content/ui/materials/frames/talents/nodes/hex_frame_glow",
 					},
 				},
 				{
