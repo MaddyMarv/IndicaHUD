@@ -5,7 +5,6 @@ return {
 		2560,
 		1440,
 	},
-	folder = "Main hud",
 	gamemodes = {
 		meatgrinder = true,
 		mission = true,
@@ -13,11 +12,11 @@ return {
 	grid_cols = 0,
 	grid_rows = 0,
 	label = "Combat & Ammo Info",
-	summary = "Ammo, peril, heat, blitz, and pocketables.",
 	library_label = "Combat & Ammo Info",
 	localizations = {},
 	member_id = "Main_hud_info_for_me",
-	name = "Main_hud_info_for_me",
+	mod_version = 3,
+	name = "main_hud_info_for_me",
 	nodes = {
 		{
 			callbacks = {
@@ -884,8 +883,11 @@ return {
 						source = "player_spectated",
 					},
 					material = {
-						field = "stimms.icon_small",
+						field = "stimms.icon",
 						kind = "source",
+						options = {
+							variant = "simple",
+						},
 						source = "player_spectated",
 					},
 					material_fallback = {
@@ -1038,6 +1040,15 @@ return {
 					},
 				},
 			},
+			classes = {
+				adamant = true,
+				broker = true,
+				cryptic = true,
+				ogryn = true,
+				psyker = true,
+				veteran = true,
+				zealot = true,
+			},
 			id = "nades",
 			label = "nades",
 			offset = {
@@ -1127,6 +1138,15 @@ return {
 						kind = "conditions",
 					},
 				},
+			},
+			classes = {
+				adamant = true,
+				broker = true,
+				cryptic = true,
+				ogryn = true,
+				psyker = true,
+				veteran = true,
+				zealot = true,
 			},
 			id = "blitz_icon",
 			label = "Blitz Icon",
@@ -1362,7 +1382,7 @@ end",
 	},
 	offset = {
 		-430,
-		-54,
+		-36,
 	},
 	opacity = {
 		kind = "thresholds",
@@ -1443,7 +1463,8 @@ end",
 		value = 1,
 	},
 	save_name = "main_hud_info_for_me",
-	version = 4,
+	summary = "Ammo, peril, heat, blitz, and pocketables.",
+	version = 9,
 	visible = {
 		conditions = {
 			rows = {},

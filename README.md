@@ -5,9 +5,9 @@ IndicaBunny the smoking bnuuy's official HUD for Darktide.
 
 #### Requirements
 - [HUD Studio](https://www.nexusmods.com/warhammer40kdarktide/mods/1263) - required.
-- [Combat Ability Timers](https://www.nexusmods.com/warhammer40kdarktide/mods/673) - needed for the Ability Bar.
 
 **Recommended:**
+- [Combat Ability Timers](https://www.nexusmods.com/warhammer40kdarktide/mods/673) - shows your combat ability timer.
 - [Player State Indicators](https://www.nexusmods.com/warhammer40kdarktide/mods/635) - adds status icons (downed, netted, pounced and more) to the player panels.
 - [State Your Name](https://www.nexusmods.com/warhammer40kdarktide/mods/1068) - formats the names on the hub portraits.
 

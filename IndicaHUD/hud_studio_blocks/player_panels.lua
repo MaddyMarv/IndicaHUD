@@ -12,9 +12,6 @@ return {
 			},
 			grid_cols = 0,
 			grid_rows = 0,
-			read_from = {
-				offer = false,
-			},
 			label = "Compact Player Panel 2",
 			library_label = "Compact Player Panel 2",
 			localizations = {},
@@ -469,8 +466,11 @@ return {
 					callbacks = {
 						value = {
 							material = {
-								field = "pocketables.icon_small",
+								field = "pocketables.icon",
 								kind = "source",
+								options = {
+									variant = "simple",
+								},
 								source = "player_2",
 							},
 							visible = {
@@ -520,8 +520,11 @@ return {
 								source = "player_2",
 							},
 							material = {
-								field = "stimms.icon_small",
+								field = "stimms.icon",
 								kind = "source",
+								options = {
+									variant = "simple",
+								},
 								source = "player_2",
 							},
 							visible = {
@@ -758,8 +761,11 @@ return {
 								},
 							},
 							material = {
-								field = "equipment.ranged_icon",
+								field = "equipment.icon",
 								kind = "source",
+								options = {
+									weapon = "ranged",
+								},
 								source = "player_2",
 							},
 							visible = {
@@ -845,8 +851,11 @@ return {
 								},
 							},
 							material = {
-								field = "equipment.melee_icon",
+								field = "equipment.icon",
 								kind = "source",
+								options = {
+									weapon = "melee",
+								},
 								source = "player_2",
 							},
 							material_fallback = {
@@ -1107,8 +1116,11 @@ return {
 					callbacks = {
 						value = {
 							material = {
-								field = "ability.icon_hexagon",
+								field = "ability.icon",
 								kind = "source",
+								options = {
+									mask = "hexagon",
+								},
 								source = "player_2",
 							},
 							visible = {
@@ -1300,12 +1312,15 @@ visible = state.bdi and state.bdi.should_show(sources.player_2)",
 				},
 			},
 			offset = {
-				-164,
+				-181,
 				245,
 			},
 			opacity = {
 				kind = "fixed",
 				value = 1,
+			},
+			read_from = {
+				offer = false,
 			},
 			save_name = "compact_player_panel_2",
 			screen_anchor = "bottom",
@@ -1330,7 +1345,7 @@ end\
 ",
 				kind = "code",
 			},
-			version = 4,
+			version = 9,
 			visible = {
 				conditions = {
 					rows = {
@@ -1823,8 +1838,11 @@ end\
 					callbacks = {
 						value = {
 							material = {
-								field = "pocketables.icon_small",
+								field = "pocketables.icon",
 								kind = "source",
+								options = {
+									variant = "simple",
+								},
 								source = "player_3",
 							},
 							visible = {
@@ -1874,8 +1892,11 @@ end\
 								source = "player_3",
 							},
 							material = {
-								field = "stimms.icon_small",
+								field = "stimms.icon",
 								kind = "source",
+								options = {
+									variant = "simple",
+								},
 								source = "player_3",
 							},
 							visible = {
@@ -2112,8 +2133,11 @@ end\
 								},
 							},
 							material = {
-								field = "equipment.ranged_icon",
+								field = "equipment.icon",
 								kind = "source",
+								options = {
+									weapon = "ranged",
+								},
 								source = "player_3",
 							},
 							visible = {
@@ -2199,8 +2223,11 @@ end\
 								},
 							},
 							material = {
-								field = "equipment.melee_icon",
+								field = "equipment.icon",
 								kind = "source",
+								options = {
+									weapon = "melee",
+								},
 								source = "player_3",
 							},
 							material_fallback = {
@@ -2461,8 +2488,11 @@ end\
 					callbacks = {
 						value = {
 							material = {
-								field = "ability.icon_hexagon",
+								field = "ability.icon",
 								kind = "source",
+								options = {
+									mask = "hexagon",
+								},
 								source = "player_3",
 							},
 							visible = {
@@ -2686,7 +2716,7 @@ end\
 ",
 				kind = "code",
 			},
-			version = 4,
+			version = 9,
 			visible = {
 				conditions = {
 					rows = {
@@ -3179,8 +3209,11 @@ end\
 					callbacks = {
 						value = {
 							material = {
-								field = "pocketables.icon_small",
+								field = "pocketables.icon",
 								kind = "source",
+								options = {
+									variant = "simple",
+								},
 								source = "player_4",
 							},
 							visible = {
@@ -3230,8 +3263,11 @@ end\
 								source = "player_4",
 							},
 							material = {
-								field = "stimms.icon_small",
+								field = "stimms.icon",
 								kind = "source",
+								options = {
+									variant = "simple",
+								},
 								source = "player_4",
 							},
 							visible = {
@@ -3468,8 +3504,11 @@ end\
 								},
 							},
 							material = {
-								field = "equipment.ranged_icon",
+								field = "equipment.icon",
 								kind = "source",
+								options = {
+									weapon = "ranged",
+								},
 								source = "player_4",
 							},
 							visible = {
@@ -3555,8 +3594,11 @@ end\
 								},
 							},
 							material = {
-								field = "equipment.melee_icon",
+								field = "equipment.icon",
 								kind = "source",
+								options = {
+									weapon = "melee",
+								},
 								source = "player_4",
 							},
 							material_fallback = {
@@ -3817,8 +3859,11 @@ end\
 					callbacks = {
 						value = {
 							material = {
-								field = "ability.icon_hexagon",
+								field = "ability.icon",
 								kind = "source",
+								options = {
+									mask = "hexagon",
+								},
 								source = "player_4",
 							},
 							visible = {
@@ -4010,7 +4055,7 @@ visible = state.bdi and state.bdi.should_show(sources.player_4)",
 				},
 			},
 			offset = {
-				270,
+				287,
 				245,
 			},
 			opacity = {
@@ -4040,7 +4085,7 @@ end\
 ",
 				kind = "code",
 			},
-			version = 4,
+			version = 9,
 			visible = {
 				conditions = {
 					rows = {
@@ -4069,9 +4114,7 @@ end\
 		},
 	},
 	kind = "folder",
-	summary = "Full set of compact player panels for slots 2, 3, and 4. Status icons (downed, netted, pounced and more) need Player State Indicators.",
 	label = "Player Panels (Full Set)",
-	read_from = {
-		offer = false,
-	},
+	mod_version = 2,
+	summary = "Full set of compact player panels for slots 2, 3, and 4. Status icons (downed, netted, pounced and more) need Player State Indicators.",
 }

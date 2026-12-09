@@ -13,13 +13,10 @@ return {
 			},
 			grid_cols = 0,
 			grid_rows = 0,
-			read_from = {
-				offer = false,
-			},
 			label = "Hub Player 1",
 			localizations = {},
 			member_id = "player_1",
-			name = "player_1",
+			name = "hub_player_1",
 			nodes = {
 				{
 					id = "background",
@@ -256,8 +253,11 @@ return {
 					callbacks = {
 						value = {
 							material = {
-								field = "equipment.ranged_icon",
+								field = "equipment.icon",
 								kind = "source",
+								options = {
+									weapon = "ranged",
+								},
 								source = "player_1",
 							},
 						},
@@ -290,8 +290,11 @@ return {
 					callbacks = {
 						value = {
 							material = {
-								field = "equipment.melee_icon",
+								field = "equipment.icon",
 								kind = "source",
+								options = {
+									weapon = "melee",
+								},
 								source = "player_1",
 							},
 						},
@@ -415,8 +418,11 @@ end\
 					callbacks = {
 						value = {
 							material = {
-								field = "ability.icon_hexagon",
+								field = "ability.icon",
 								kind = "source",
+								options = {
+									mask = "hexagon",
+								},
 								source = "player_1",
 							},
 						},
@@ -516,8 +522,11 @@ end\
 					in_party = true,
 				},
 			},
+			read_from = {
+				offer = false,
+			},
 			screen_anchor = "bottom_left",
-			version = 4,
+			version = 9,
 			visible = {
 				kind = "conditions",
 			},
@@ -538,7 +547,7 @@ end\
 			label = "Hub Player 2",
 			localizations = {},
 			member_id = "player_2",
-			name = "player_2",
+			name = "hub_player_2",
 			nodes = {
 				{
 					id = "background",
@@ -775,8 +784,11 @@ end\
 					callbacks = {
 						value = {
 							material = {
-								field = "equipment.ranged_icon",
+								field = "equipment.icon",
 								kind = "source",
+								options = {
+									weapon = "ranged",
+								},
 								source = "player_2",
 							},
 						},
@@ -809,8 +821,11 @@ end\
 					callbacks = {
 						value = {
 							material = {
-								field = "equipment.melee_icon",
+								field = "equipment.icon",
 								kind = "source",
+								options = {
+									weapon = "melee",
+								},
 								source = "player_2",
 							},
 						},
@@ -934,8 +949,11 @@ end\
 					callbacks = {
 						value = {
 							material = {
-								field = "ability.icon_hexagon",
+								field = "ability.icon",
 								kind = "source",
+								options = {
+									mask = "hexagon",
+								},
 								source = "player_2",
 							},
 						},
@@ -1027,7 +1045,7 @@ end\
 				},
 			},
 			offset = {
-				418,
+				408,
 				203,
 			},
 			players = {
@@ -1060,7 +1078,7 @@ else\
 end",
 				kind = "code",
 			},
-			version = 4,
+			version = 9,
 			visible = {
 				kind = "conditions",
 			},
@@ -1081,7 +1099,7 @@ end",
 			label = "Hub Player 3",
 			localizations = {},
 			member_id = "player_3",
-			name = "player_3",
+			name = "hub_player_3",
 			nodes = {
 				{
 					id = "background",
@@ -1318,8 +1336,11 @@ end",
 					callbacks = {
 						value = {
 							material = {
-								field = "equipment.ranged_icon",
+								field = "equipment.icon",
 								kind = "source",
+								options = {
+									weapon = "ranged",
+								},
 								source = "player_3",
 							},
 						},
@@ -1352,8 +1373,11 @@ end",
 					callbacks = {
 						value = {
 							material = {
-								field = "equipment.melee_icon",
+								field = "equipment.icon",
 								kind = "source",
+								options = {
+									weapon = "melee",
+								},
 								source = "player_3",
 							},
 						},
@@ -1477,8 +1501,11 @@ end\
 					callbacks = {
 						value = {
 							material = {
-								field = "ability.icon_hexagon",
+								field = "ability.icon",
 								kind = "source",
+								options = {
+									mask = "hexagon",
+								},
 								source = "player_3",
 							},
 						},
@@ -1570,7 +1597,7 @@ end\
 				},
 			},
 			offset = {
-				729,
+				719,
 				203,
 			},
 			players = {
@@ -1605,7 +1632,7 @@ else\
 end",
 				kind = "code",
 			},
-			version = 4,
+			version = 9,
 			visible = {
 				kind = "conditions",
 			},
@@ -1626,7 +1653,7 @@ end",
 			label = "Hub Player 4",
 			localizations = {},
 			member_id = "player_4",
-			name = "player_4",
+			name = "hub_player_4",
 			nodes = {
 				{
 					id = "background",
@@ -1863,8 +1890,11 @@ end",
 					callbacks = {
 						value = {
 							material = {
-								field = "equipment.ranged_icon",
+								field = "equipment.icon",
 								kind = "source",
+								options = {
+									weapon = "ranged",
+								},
 								source = "player_4",
 							},
 						},
@@ -1897,8 +1927,11 @@ end",
 					callbacks = {
 						value = {
 							material = {
-								field = "equipment.melee_icon",
+								field = "equipment.icon",
 								kind = "source",
+								options = {
+									weapon = "melee",
+								},
 								source = "player_4",
 							},
 						},
@@ -2022,8 +2055,11 @@ end\
 					callbacks = {
 						value = {
 							material = {
-								field = "ability.icon_hexagon",
+								field = "ability.icon",
 								kind = "source",
+								options = {
+									mask = "hexagon",
+								},
 								source = "player_4",
 							},
 						},
@@ -2115,7 +2151,7 @@ end\
 				},
 			},
 			offset = {
-				1040,
+				1030,
 				203,
 			},
 			players = {
@@ -2149,16 +2185,14 @@ end\
 ",
 				kind = "code",
 			},
-			version = 4,
+			version = 9,
 			visible = {
 				kind = "conditions",
 			},
 		},
 	},
 	kind = "folder",
-	summary = "Mourningstar hub frames and portraits for you and your team.",
 	label = "Hub Portraits (Full Set)",
-	read_from = {
-		offer = false,
-	},
+	mod_version = 2,
+	summary = "Mourningstar hub frames and portraits for you and your team.",
 }
