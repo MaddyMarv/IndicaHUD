@@ -54,40 +54,9 @@ return {
 			callbacks = {
 				value = {
 					color = {
-						kind = "thresholds",
-						thresholds = {
-							current = {
-								field = "state.downed",
-								kind = "source",
-								source = "player_spectated",
-								value = false,
-							},
-							list = {
-								{
-									color = {
-										255,
-										194,
-										0,
-										0,
-									},
-									pct = 0,
-								},
-								{
-									color = {
-										255,
-										209,
-										209,
-										209,
-									},
-									pct = 0,
-								},
-							},
-							mirror = {
-								current = "current",
-								max = "max",
-							},
-							scale = "boolean",
-						},
+						field = "status.health_color",
+						kind = "source",
+						source = "player_spectated",
 					},
 					current = {
 						field = "status.health_percent",
