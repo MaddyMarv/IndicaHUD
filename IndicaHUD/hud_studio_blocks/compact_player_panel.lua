@@ -1,24 +1,20 @@
 return {
+	design_aspect = 1.7777777777777777,
+	design_hud_scale = 1,
+	design_resolution = {
+		2560,
+		1440,
+	},
 	gamemodes = {
 		mission = true,
 	},
 	grid_cols = 0,
 	grid_rows = 0,
 	label = "Compact Player Panel",
-	summary = "Compact player panel with health, toughness, and stimms. Pick any player slot or spectator. Status icons (downed, netted, pounced and more) need Player State Indicators.",
-	read_from = {
-		subject = "player_2",
-		offer = {
-			"player_1",
-			"player_2",
-			"player_3",
-			"player_4",
-			"player_spectated",
-		},
-	},
 	library_label = "Compact Player Panel",
 	localizations = {},
 	member_id = "compact_player_panel",
+	mod_version = 2,
 	name = "compact_player_panel",
 	nodes = {
 		{
@@ -469,8 +465,11 @@ return {
 			callbacks = {
 				value = {
 					material = {
-						field = "pocketables.icon_small",
+						field = "pocketables.icon",
 						kind = "source",
+						options = {
+							variant = "simple",
+						},
 						source = "player_2",
 					},
 					visible = {
@@ -520,8 +519,11 @@ return {
 						source = "player_2",
 					},
 					material = {
-						field = "stimms.icon_small",
+						field = "stimms.icon",
 						kind = "source",
+						options = {
+							variant = "simple",
+						},
 						source = "player_2",
 					},
 					visible = {
@@ -630,9 +632,34 @@ return {
 						source = "player_2",
 					},
 					visible = {
-						field = "blitz.uses_charges",
-						kind = "source",
-						source = "player_2",
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "blitz.uses_charges",
+										kind = "source",
+										source = "player_2",
+									},
+									op = "true",
+								},
+								{
+									join = "and",
+									lhs = {
+										field = "identity.id",
+										kind = "source",
+										source = "player_2",
+									},
+									negate = true,
+									op = "==",
+									rhs = {
+										kind = "fixed",
+										value = "dauntless",
+									},
+								},
+							},
+						},
+						kind = "conditions",
 					},
 				},
 			},
@@ -677,9 +704,34 @@ return {
 						source = "player_2",
 					},
 					visible = {
-						field = "blitz.uses_charges",
-						kind = "source",
-						source = "player_2",
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "blitz.uses_charges",
+										kind = "source",
+										source = "player_2",
+									},
+									op = "true",
+								},
+								{
+									join = "and",
+									lhs = {
+										field = "identity.id",
+										kind = "source",
+										source = "player_2",
+									},
+									negate = true,
+									op = "==",
+									rhs = {
+										kind = "fixed",
+										value = "dauntless",
+									},
+								},
+							},
+						},
+						kind = "conditions",
 					},
 				},
 			},
@@ -758,8 +810,11 @@ return {
 						},
 					},
 					material = {
-						field = "equipment.ranged_icon",
+						field = "equipment.icon",
 						kind = "source",
+						options = {
+							weapon = "ranged",
+						},
 						source = "player_2",
 					},
 					visible = {
@@ -845,8 +900,11 @@ return {
 						},
 					},
 					material = {
-						field = "equipment.melee_icon",
+						field = "equipment.icon",
 						kind = "source",
+						options = {
+							weapon = "melee",
+						},
 						source = "player_2",
 					},
 					material_fallback = {
@@ -1107,8 +1165,11 @@ return {
 			callbacks = {
 				value = {
 					material = {
-						field = "ability.icon_hexagon",
+						field = "ability.icon",
 						kind = "source",
+						options = {
+							mask = "hexagon",
+						},
 						source = "player_2",
 					},
 					visible = {
@@ -1307,8 +1368,20 @@ visible = state.bdi and state.bdi.should_show(sources.player_2)",
 		kind = "fixed",
 		value = 1,
 	},
+	read_from = {
+		offer = {
+			"player_1",
+			"player_2",
+			"player_3",
+			"player_4",
+			"player_spectated",
+		},
+		subject = "player_2",
+	},
 	save_name = "compact_player_panel",
-	version = 4,
+	screen_anchor = "bottom",
+	summary = "Compact player panel with health, toughness, and stimms. Pick any player slot or spectator. Status icons (downed, netted, pounced and more) need Player State Indicators.",
+	version = 9,
 	visible = {
 		conditions = {
 			rows = {

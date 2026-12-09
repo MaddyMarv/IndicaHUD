@@ -1,4 +1,10 @@
 return {
+	design_aspect = 1.7777777777777777,
+	design_hud_scale = 1,
+	design_resolution = {
+		2560,
+		1440,
+	},
 	gamemodes = {
 		meatgrinder = true,
 		mourningstar = true,
@@ -7,12 +13,9 @@ return {
 	grid_rows = 0,
 	label = "Hub Player 1",
 	library_label = "Hub Player 1",
-	summary = "Mourningstar hub portrait and frame for your own character.",
-	read_from = {
-		offer = false,
-	},
 	localizations = {},
 	member_id = "player_1",
+	mod_version = 2,
 	name = "player_1",
 	nodes = {
 		{
@@ -127,131 +130,14 @@ return {
 			},
 		},
 		{
-			id = "frame_panel",
-			label = "Panel Frame",
-			offset = {
-				-960,
-				229,
-			},
-			style = {
-				color = {
-					255,
-					80,
-					145,
-					255,
-				},
-				size = {
-					322,
-					17,
-				},
-			},
-			type = "rect",
-			values = {
-				material = "content/ui/materials/mission_board/mission_frame_selected_corner",
-			},
-		},
-		{
-			id = "frame_blitz",
-			label = "Blitz Frame",
-			offset = {
-				-703,
-				272,
-			},
-			style = {
-				color = {
-					255,
-					80,
-					145,
-					255,
-				},
-				size = {
-					65,
-					65,
-				},
-			},
-			type = "rect",
-			values = {
-				material = "content/ui/materials/mission_board/mission_frame_selected_corner",
-			},
-		},
-		{
-			id = "frame_insignia",
-			label = "Insignia Frame",
-			offset = {
-				-703,
-				227,
-			},
-			style = {
-				color = {
-					255,
-					80,
-					145,
-					255,
-				},
-				size = {
-					65,
-					65,
-				},
-			},
-			type = "rect",
-			values = {
-				material = "content/ui/materials/mission_board/mission_frame_selected_corner",
-			},
-		},
-		{
-			id = "frame_melee",
-			label = "Melee Frame",
-			offset = {
-				-805,
-				272,
-			},
-			style = {
-				color = {
-					255,
-					80,
-					145,
-					255,
-				},
-				size = {
-					120,
-					65,
-				},
-			},
-			type = "rect",
-			values = {
-				material = "content/ui/materials/mission_board/mission_frame_selected_corner",
-			},
-		},
-		{
-			id = "frame_ranged",
-			label = "Ranged Frame",
-			offset = {
-				-805,
-				227,
-			},
-			style = {
-				color = {
-					255,
-					80,
-					145,
-					255,
-				},
-				size = {
-					120,
-					65,
-				},
-			},
-			type = "rect",
-			values = {
-				material = "content/ui/materials/mission_board/mission_frame_selected_corner",
-			},
-		},
-		{
 			callbacks = {
 				value = {
 					material = {
-						field = "equipment.ranged_icon",
+						field = "equipment.icon",
 						kind = "source",
+						options = {
+							weapon = "ranged",
+						},
 						source = "player_1",
 					},
 				},
@@ -284,8 +170,11 @@ return {
 			callbacks = {
 				value = {
 					material = {
-						field = "equipment.melee_icon",
+						field = "equipment.icon",
 						kind = "source",
+						options = {
+							weapon = "melee",
+						},
 						source = "player_1",
 					},
 				},
@@ -409,8 +298,11 @@ end\
 			callbacks = {
 				value = {
 					material = {
-						field = "ability.icon_hexagon",
+						field = "ability.icon",
 						kind = "source",
+						options = {
+							mask = "hexagon",
+						},
 						source = "player_1",
 					},
 				},
@@ -500,6 +392,126 @@ end\
 				rotation = 0,
 			},
 		},
+		{
+			id = "frame_panel",
+			label = "Panel Frame",
+			offset = {
+				-960,
+				229,
+			},
+			style = {
+				color = {
+					255,
+					80,
+					145,
+					255,
+				},
+				size = {
+					322,
+					17,
+				},
+			},
+			type = "rect",
+			values = {
+				material = "content/ui/materials/mission_board/mission_frame_selected_corner",
+			},
+		},
+		{
+			id = "frame_blitz",
+			label = "Blitz Frame",
+			offset = {
+				-703,
+				272,
+			},
+			style = {
+				color = {
+					255,
+					80,
+					145,
+					255,
+				},
+				size = {
+					65,
+					65,
+				},
+			},
+			type = "rect",
+			values = {
+				material = "content/ui/materials/mission_board/mission_frame_selected_corner",
+			},
+		},
+		{
+			id = "frame_insignia",
+			label = "Insignia Frame",
+			offset = {
+				-703,
+				227,
+			},
+			style = {
+				color = {
+					255,
+					80,
+					145,
+					255,
+				},
+				size = {
+					65,
+					65,
+				},
+			},
+			type = "rect",
+			values = {
+				material = "content/ui/materials/mission_board/mission_frame_selected_corner",
+			},
+		},
+		{
+			id = "frame_melee",
+			label = "Melee Frame",
+			offset = {
+				-805,
+				272,
+			},
+			style = {
+				color = {
+					255,
+					80,
+					145,
+					255,
+				},
+				size = {
+					120,
+					65,
+				},
+			},
+			type = "rect",
+			values = {
+				material = "content/ui/materials/mission_board/mission_frame_selected_corner",
+			},
+		},
+		{
+			id = "frame_ranged",
+			label = "Ranged Frame",
+			offset = {
+				-805,
+				227,
+			},
+			style = {
+				color = {
+					255,
+					80,
+					145,
+					255,
+				},
+				size = {
+					120,
+					65,
+				},
+			},
+			type = "rect",
+			values = {
+				material = "content/ui/materials/mission_board/mission_frame_selected_corner",
+			},
+		},
 	},
 	offset = {
 		10,
@@ -510,7 +522,12 @@ end\
 			in_party = true,
 		},
 	},
-	version = 4,
+	read_from = {
+		offer = false,
+	},
+	screen_anchor = "bottom_left",
+	summary = "Mourningstar hub portrait and frame for your own character.",
+	version = 9,
 	visible = {
 		kind = "conditions",
 	},

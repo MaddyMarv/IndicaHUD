@@ -130,126 +130,6 @@ return {
 					},
 				},
 				{
-					id = "frame_panel",
-					label = "Panel Frame",
-					offset = {
-						-960,
-						229,
-					},
-					style = {
-						color = {
-							255,
-							80,
-							145,
-							255,
-						},
-						size = {
-							322,
-							17,
-						},
-					},
-					type = "rect",
-					values = {
-						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
-					},
-				},
-				{
-					id = "frame_blitz",
-					label = "Blitz Frame",
-					offset = {
-						-703,
-						272,
-					},
-					style = {
-						color = {
-							255,
-							80,
-							145,
-							255,
-						},
-						size = {
-							65,
-							65,
-						},
-					},
-					type = "rect",
-					values = {
-						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
-					},
-				},
-				{
-					id = "frame_insignia",
-					label = "Insignia Frame",
-					offset = {
-						-703,
-						227,
-					},
-					style = {
-						color = {
-							255,
-							80,
-							145,
-							255,
-						},
-						size = {
-							65,
-							65,
-						},
-					},
-					type = "rect",
-					values = {
-						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
-					},
-				},
-				{
-					id = "frame_melee",
-					label = "Melee Frame",
-					offset = {
-						-805,
-						272,
-					},
-					style = {
-						color = {
-							255,
-							80,
-							145,
-							255,
-						},
-						size = {
-							120,
-							65,
-						},
-					},
-					type = "rect",
-					values = {
-						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
-					},
-				},
-				{
-					id = "frame_ranged",
-					label = "Ranged Frame",
-					offset = {
-						-805,
-						227,
-					},
-					style = {
-						color = {
-							255,
-							80,
-							145,
-							255,
-						},
-						size = {
-							120,
-							65,
-						},
-					},
-					type = "rect",
-					values = {
-						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
-					},
-				},
-				{
 					callbacks = {
 						value = {
 							material = {
@@ -512,6 +392,126 @@ end\
 						rotation = 0,
 					},
 				},
+				{
+					id = "frame_panel",
+					label = "Panel Frame",
+					offset = {
+						-960,
+						229,
+					},
+					style = {
+						color = {
+							255,
+							80,
+							145,
+							255,
+						},
+						size = {
+							322,
+							17,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
+					},
+				},
+				{
+					id = "frame_blitz",
+					label = "Blitz Frame",
+					offset = {
+						-703,
+						272,
+					},
+					style = {
+						color = {
+							255,
+							80,
+							145,
+							255,
+						},
+						size = {
+							65,
+							65,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
+					},
+				},
+				{
+					id = "frame_insignia",
+					label = "Insignia Frame",
+					offset = {
+						-703,
+						227,
+					},
+					style = {
+						color = {
+							255,
+							80,
+							145,
+							255,
+						},
+						size = {
+							65,
+							65,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
+					},
+				},
+				{
+					id = "frame_melee",
+					label = "Melee Frame",
+					offset = {
+						-805,
+						272,
+					},
+					style = {
+						color = {
+							255,
+							80,
+							145,
+							255,
+						},
+						size = {
+							120,
+							65,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
+					},
+				},
+				{
+					id = "frame_ranged",
+					label = "Ranged Frame",
+					offset = {
+						-805,
+						227,
+					},
+					style = {
+						color = {
+							255,
+							80,
+							145,
+							255,
+						},
+						size = {
+							120,
+							65,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
+					},
+				},
 			},
 			offset = {
 				10,
@@ -658,126 +658,6 @@ end\
 					values = {
 						mode = "fixed",
 						value_mode = "chain",
-					},
-				},
-				{
-					id = "frame_panel",
-					label = "Panel Frame",
-					offset = {
-						-960,
-						229,
-					},
-					style = {
-						color = {
-							255,
-							80,
-							145,
-							255,
-						},
-						size = {
-							322,
-							17,
-						},
-					},
-					type = "rect",
-					values = {
-						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
-					},
-				},
-				{
-					id = "frame_blitz",
-					label = "Blitz Frame",
-					offset = {
-						-703,
-						272,
-					},
-					style = {
-						color = {
-							255,
-							80,
-							145,
-							255,
-						},
-						size = {
-							65,
-							65,
-						},
-					},
-					type = "rect",
-					values = {
-						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
-					},
-				},
-				{
-					id = "frame_insignia",
-					label = "Insignia Frame",
-					offset = {
-						-703,
-						227,
-					},
-					style = {
-						color = {
-							255,
-							80,
-							145,
-							255,
-						},
-						size = {
-							65,
-							65,
-						},
-					},
-					type = "rect",
-					values = {
-						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
-					},
-				},
-				{
-					id = "frame_melee",
-					label = "Melee Frame",
-					offset = {
-						-805,
-						272,
-					},
-					style = {
-						color = {
-							255,
-							80,
-							145,
-							255,
-						},
-						size = {
-							120,
-							65,
-						},
-					},
-					type = "rect",
-					values = {
-						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
-					},
-				},
-				{
-					id = "frame_ranged",
-					label = "Ranged Frame",
-					offset = {
-						-805,
-						227,
-					},
-					style = {
-						color = {
-							255,
-							80,
-							145,
-							255,
-						},
-						size = {
-							120,
-							65,
-						},
-					},
-					type = "rect",
-					values = {
-						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
 					},
 				},
 				{
@@ -1043,6 +923,126 @@ end\
 						rotation = 0,
 					},
 				},
+				{
+					id = "frame_panel",
+					label = "Panel Frame",
+					offset = {
+						-960,
+						229,
+					},
+					style = {
+						color = {
+							255,
+							80,
+							145,
+							255,
+						},
+						size = {
+							322,
+							17,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
+					},
+				},
+				{
+					id = "frame_blitz",
+					label = "Blitz Frame",
+					offset = {
+						-703,
+						272,
+					},
+					style = {
+						color = {
+							255,
+							80,
+							145,
+							255,
+						},
+						size = {
+							65,
+							65,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
+					},
+				},
+				{
+					id = "frame_insignia",
+					label = "Insignia Frame",
+					offset = {
+						-703,
+						227,
+					},
+					style = {
+						color = {
+							255,
+							80,
+							145,
+							255,
+						},
+						size = {
+							65,
+							65,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
+					},
+				},
+				{
+					id = "frame_melee",
+					label = "Melee Frame",
+					offset = {
+						-805,
+						272,
+					},
+					style = {
+						color = {
+							255,
+							80,
+							145,
+							255,
+						},
+						size = {
+							120,
+							65,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
+					},
+				},
+				{
+					id = "frame_ranged",
+					label = "Ranged Frame",
+					offset = {
+						-805,
+						227,
+					},
+					style = {
+						color = {
+							255,
+							80,
+							145,
+							255,
+						},
+						size = {
+							120,
+							65,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
+					},
+				},
 			},
 			offset = {
 				408,
@@ -1210,126 +1210,6 @@ end",
 					values = {
 						mode = "fixed",
 						value_mode = "chain",
-					},
-				},
-				{
-					id = "frame_panel",
-					label = "Panel Frame",
-					offset = {
-						-960,
-						229,
-					},
-					style = {
-						color = {
-							255,
-							80,
-							145,
-							255,
-						},
-						size = {
-							322,
-							17,
-						},
-					},
-					type = "rect",
-					values = {
-						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
-					},
-				},
-				{
-					id = "frame_blitz",
-					label = "Blitz Frame",
-					offset = {
-						-703,
-						272,
-					},
-					style = {
-						color = {
-							255,
-							80,
-							145,
-							255,
-						},
-						size = {
-							65,
-							65,
-						},
-					},
-					type = "rect",
-					values = {
-						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
-					},
-				},
-				{
-					id = "frame_insignia",
-					label = "Insignia Frame",
-					offset = {
-						-703,
-						227,
-					},
-					style = {
-						color = {
-							255,
-							80,
-							145,
-							255,
-						},
-						size = {
-							65,
-							65,
-						},
-					},
-					type = "rect",
-					values = {
-						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
-					},
-				},
-				{
-					id = "frame_melee",
-					label = "Melee Frame",
-					offset = {
-						-805,
-						272,
-					},
-					style = {
-						color = {
-							255,
-							80,
-							145,
-							255,
-						},
-						size = {
-							120,
-							65,
-						},
-					},
-					type = "rect",
-					values = {
-						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
-					},
-				},
-				{
-					id = "frame_ranged",
-					label = "Ranged Frame",
-					offset = {
-						-805,
-						227,
-					},
-					style = {
-						color = {
-							255,
-							80,
-							145,
-							255,
-						},
-						size = {
-							120,
-							65,
-						},
-					},
-					type = "rect",
-					values = {
-						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
 					},
 				},
 				{
@@ -1595,6 +1475,126 @@ end\
 						rotation = 0,
 					},
 				},
+				{
+					id = "frame_panel",
+					label = "Panel Frame",
+					offset = {
+						-960,
+						229,
+					},
+					style = {
+						color = {
+							255,
+							80,
+							145,
+							255,
+						},
+						size = {
+							322,
+							17,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
+					},
+				},
+				{
+					id = "frame_blitz",
+					label = "Blitz Frame",
+					offset = {
+						-703,
+						272,
+					},
+					style = {
+						color = {
+							255,
+							80,
+							145,
+							255,
+						},
+						size = {
+							65,
+							65,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
+					},
+				},
+				{
+					id = "frame_insignia",
+					label = "Insignia Frame",
+					offset = {
+						-703,
+						227,
+					},
+					style = {
+						color = {
+							255,
+							80,
+							145,
+							255,
+						},
+						size = {
+							65,
+							65,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
+					},
+				},
+				{
+					id = "frame_melee",
+					label = "Melee Frame",
+					offset = {
+						-805,
+						272,
+					},
+					style = {
+						color = {
+							255,
+							80,
+							145,
+							255,
+						},
+						size = {
+							120,
+							65,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
+					},
+				},
+				{
+					id = "frame_ranged",
+					label = "Ranged Frame",
+					offset = {
+						-805,
+						227,
+					},
+					style = {
+						color = {
+							255,
+							80,
+							145,
+							255,
+						},
+						size = {
+							120,
+							65,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
+					},
+				},
 			},
 			offset = {
 				719,
@@ -1764,126 +1764,6 @@ end",
 					values = {
 						mode = "fixed",
 						value_mode = "chain",
-					},
-				},
-				{
-					id = "frame_panel",
-					label = "Panel Frame",
-					offset = {
-						-960,
-						229,
-					},
-					style = {
-						color = {
-							255,
-							80,
-							145,
-							255,
-						},
-						size = {
-							322,
-							17,
-						},
-					},
-					type = "rect",
-					values = {
-						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
-					},
-				},
-				{
-					id = "frame_blitz",
-					label = "Blitz Frame",
-					offset = {
-						-703,
-						272,
-					},
-					style = {
-						color = {
-							255,
-							80,
-							145,
-							255,
-						},
-						size = {
-							65,
-							65,
-						},
-					},
-					type = "rect",
-					values = {
-						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
-					},
-				},
-				{
-					id = "frame_insignia",
-					label = "Insignia Frame",
-					offset = {
-						-703,
-						227,
-					},
-					style = {
-						color = {
-							255,
-							80,
-							145,
-							255,
-						},
-						size = {
-							65,
-							65,
-						},
-					},
-					type = "rect",
-					values = {
-						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
-					},
-				},
-				{
-					id = "frame_melee",
-					label = "Melee Frame",
-					offset = {
-						-805,
-						272,
-					},
-					style = {
-						color = {
-							255,
-							80,
-							145,
-							255,
-						},
-						size = {
-							120,
-							65,
-						},
-					},
-					type = "rect",
-					values = {
-						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
-					},
-				},
-				{
-					id = "frame_ranged",
-					label = "Ranged Frame",
-					offset = {
-						-805,
-						227,
-					},
-					style = {
-						color = {
-							255,
-							80,
-							145,
-							255,
-						},
-						size = {
-							120,
-							65,
-						},
-					},
-					type = "rect",
-					values = {
-						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
 					},
 				},
 				{
@@ -2149,6 +2029,126 @@ end\
 						rotation = 0,
 					},
 				},
+				{
+					id = "frame_panel",
+					label = "Panel Frame",
+					offset = {
+						-960,
+						229,
+					},
+					style = {
+						color = {
+							255,
+							80,
+							145,
+							255,
+						},
+						size = {
+							322,
+							17,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
+					},
+				},
+				{
+					id = "frame_blitz",
+					label = "Blitz Frame",
+					offset = {
+						-703,
+						272,
+					},
+					style = {
+						color = {
+							255,
+							80,
+							145,
+							255,
+						},
+						size = {
+							65,
+							65,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
+					},
+				},
+				{
+					id = "frame_insignia",
+					label = "Insignia Frame",
+					offset = {
+						-703,
+						227,
+					},
+					style = {
+						color = {
+							255,
+							80,
+							145,
+							255,
+						},
+						size = {
+							65,
+							65,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
+					},
+				},
+				{
+					id = "frame_melee",
+					label = "Melee Frame",
+					offset = {
+						-805,
+						272,
+					},
+					style = {
+						color = {
+							255,
+							80,
+							145,
+							255,
+						},
+						size = {
+							120,
+							65,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
+					},
+				},
+				{
+					id = "frame_ranged",
+					label = "Ranged Frame",
+					offset = {
+						-805,
+						227,
+					},
+					style = {
+						color = {
+							255,
+							80,
+							145,
+							255,
+						},
+						size = {
+							120,
+							65,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/mission_board/mission_frame_selected_corner",
+					},
+				},
 			},
 			offset = {
 				1030,
@@ -2193,6 +2193,6 @@ end\
 	},
 	kind = "folder",
 	label = "Hub Portraits (Full Set)",
-	mod_version = 2,
+	mod_version = 3,
 	summary = "Mourningstar hub frames and portraits for you and your team.",
 }

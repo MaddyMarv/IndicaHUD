@@ -633,9 +633,34 @@ return {
 								source = "player_2",
 							},
 							visible = {
-								field = "blitz.uses_charges",
-								kind = "source",
-								source = "player_2",
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "blitz.uses_charges",
+												kind = "source",
+												source = "player_2",
+											},
+											op = "true",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "identity.id",
+												kind = "source",
+												source = "player_2",
+											},
+											negate = true,
+											op = "==",
+											rhs = {
+												kind = "fixed",
+												value = "dauntless",
+											},
+										},
+									},
+								},
+								kind = "conditions",
 							},
 						},
 					},
@@ -680,9 +705,34 @@ return {
 								source = "player_2",
 							},
 							visible = {
-								field = "blitz.uses_charges",
-								kind = "source",
-								source = "player_2",
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "blitz.uses_charges",
+												kind = "source",
+												source = "player_2",
+											},
+											op = "true",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "identity.id",
+												kind = "source",
+												source = "player_2",
+											},
+											negate = true,
+											op = "==",
+											rhs = {
+												kind = "fixed",
+												value = "dauntless",
+											},
+										},
+									},
+								},
+								kind = "conditions",
 							},
 						},
 					},
@@ -2005,9 +2055,34 @@ end\
 								source = "player_3",
 							},
 							visible = {
-								field = "blitz.uses_charges",
-								kind = "source",
-								source = "player_3",
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "blitz.uses_charges",
+												kind = "source",
+												source = "player_3",
+											},
+											op = "true",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "identity.id",
+												kind = "source",
+												source = "player_3",
+											},
+											negate = true,
+											op = "==",
+											rhs = {
+												kind = "fixed",
+												value = "dauntless",
+											},
+										},
+									},
+								},
+								kind = "conditions",
 							},
 						},
 					},
@@ -2052,9 +2127,34 @@ end\
 								source = "player_3",
 							},
 							visible = {
-								field = "blitz.uses_charges",
-								kind = "source",
-								source = "player_3",
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "blitz.uses_charges",
+												kind = "source",
+												source = "player_3",
+											},
+											op = "true",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "identity.id",
+												kind = "source",
+												source = "player_3",
+											},
+											negate = true,
+											op = "==",
+											rhs = {
+												kind = "fixed",
+												value = "dauntless",
+											},
+										},
+									},
+								},
+								kind = "conditions",
 							},
 						},
 					},
@@ -3376,9 +3476,34 @@ end\
 								source = "player_4",
 							},
 							visible = {
-								field = "blitz.uses_charges",
-								kind = "source",
-								source = "player_4",
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "blitz.uses_charges",
+												kind = "source",
+												source = "player_4",
+											},
+											op = "true",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "identity.id",
+												kind = "source",
+												source = "player_4",
+											},
+											negate = true,
+											op = "==",
+											rhs = {
+												kind = "fixed",
+												value = "dauntless",
+											},
+										},
+									},
+								},
+								kind = "conditions",
 							},
 						},
 					},
@@ -3423,9 +3548,34 @@ end\
 								source = "player_4",
 							},
 							visible = {
-								field = "blitz.uses_charges",
-								kind = "source",
-								source = "player_4",
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "blitz.uses_charges",
+												kind = "source",
+												source = "player_4",
+											},
+											op = "true",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "identity.id",
+												kind = "source",
+												source = "player_4",
+											},
+											negate = true,
+											op = "==",
+											rhs = {
+												kind = "fixed",
+												value = "dauntless",
+											},
+										},
+									},
+								},
+								kind = "conditions",
 							},
 						},
 					},
@@ -4115,6 +4265,6 @@ end\
 	},
 	kind = "folder",
 	label = "Player Panels (Full Set)",
-	mod_version = 2,
+	mod_version = 3,
 	summary = "Full set of compact player panels for slots 2, 3, and 4. Status icons (downed, netted, pounced and more) need Player State Indicators.",
 }
