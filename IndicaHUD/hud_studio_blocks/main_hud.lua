@@ -626,7 +626,7 @@ return {
 					id = "ranged_reserve",
 					label = "Ranged Reserve",
 					offset = {
-						488,
+						485,
 						208,
 					},
 					style = {
@@ -786,7 +786,7 @@ return {
 					id = "ranged_mag",
 					label = "Ranged Mag",
 					offset = {
-						459,
+						456,
 						191,
 					},
 					style = {
@@ -2569,6 +2569,6 @@ end",
 	},
 	kind = "folder",
 	label = "Main HUD (Full Set)",
-	mod_version = 5,
+	mod_version = 7,
 	summary = "Full main HUD with health, toughness, and combat info.",
 }

@@ -15,7 +15,7 @@ return {
 	library_label = "Combat & Ammo Info",
 	localizations = {},
 	member_id = "Main_hud_info_for_me",
-	mod_version = 4,
+	mod_version = 6,
 	name = "main_hud_info_for_me",
 	nodes = {
 		{
@@ -154,7 +154,7 @@ return {
 			id = "ranged_reserve",
 			label = "Ranged Reserve",
 			offset = {
-				488,
+				485,
 				208,
 			},
 			style = {
@@ -314,7 +314,7 @@ return {
 			id = "ranged_mag",
 			label = "Ranged Mag",
 			offset = {
-				459,
+				456,
 				191,
 			},
 			style = {
