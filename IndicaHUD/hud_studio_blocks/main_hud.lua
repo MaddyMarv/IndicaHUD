@@ -1826,7 +1826,7 @@ end",
 					label = "dodge",
 					offset = {
 						391,
-						114,
+						106,
 					},
 					style = {
 						align = "center_right",
@@ -2569,6 +2569,6 @@ end",
 	},
 	kind = "folder",
 	label = "Main HUD (Full Set)",
-	mod_version = 4,
+	mod_version = 5,
 	summary = "Full main HUD with health, toughness, and combat info.",
 }

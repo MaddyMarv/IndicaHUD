@@ -15,7 +15,7 @@ return {
 	library_label = "Combat & Ammo Info",
 	localizations = {},
 	member_id = "Main_hud_info_for_me",
-	mod_version = 3,
+	mod_version = 4,
 	name = "main_hud_info_for_me",
 	nodes = {
 		{
@@ -1354,7 +1354,7 @@ end",
 			label = "dodge",
 			offset = {
 				391,
-				114,
+				106,
 			},
 			style = {
 				align = "center_right",
