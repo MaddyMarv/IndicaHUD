@@ -92,6 +92,12 @@ return {
 					255,
 					255,
 				},
+				fill_shadow_color = {
+					255,
+					0,
+					0,
+					0,
+				},
 				size = {
 					207,
 					10,
@@ -166,6 +172,12 @@ return {
 					81,
 					220,
 				},
+				fill_shadow_color = {
+					255,
+					0,
+					0,
+					0,
+				},
 				orientation = "right_left",
 				segment_gap = 3,
 				size = {
@@ -197,34 +209,9 @@ return {
 			callbacks = {
 				value = {
 					color = {
-						kind = "thresholds",
-						thresholds = {
-							list = {
-								{
-									color = {
-										255,
-										120,
-										220,
-										255,
-									},
-									pct = 0,
-								},
-								{
-									color = {
-										255,
-										251,
-										172,
-										40,
-									},
-									pct = 101,
-								},
-							},
-							mirror = {
-								current = "current",
-								max = "max",
-							},
-							scale = "percent",
-						},
+						field = "status.toughness_color",
+						kind = "source",
+						source = "player_spectated",
 					},
 					current = {
 						field = "status.toughness_percent",
@@ -254,6 +241,12 @@ return {
 					125,
 					225,
 					234,
+				},
+				fill_shadow_color = {
+					255,
+					0,
+					0,
+					0,
 				},
 				size = {
 					207,
