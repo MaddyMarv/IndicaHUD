@@ -1,5 +1,10 @@
 return {
-	folder = "Main hud",
+	design_aspect = 1.7777777777777777,
+	design_hud_scale = 1,
+	design_resolution = {
+		2560,
+		1440,
+	},
 	gamemodes = {
 		meatgrinder = true,
 		mission = true,
@@ -7,10 +12,10 @@ return {
 	grid_cols = 0,
 	grid_rows = 0,
 	label = "Toughness Shield",
-	summary = "Toughness shield icon with low health and shield break alerts.",
 	library_label = "Toughness Shield",
 	localizations = {},
 	member_id = "toughness_shield",
+	mod_version = 2,
 	name = "toughness_shield",
 	nodes = {
 		{
@@ -162,7 +167,7 @@ return {
 	},
 	offset = {
 		3,
-		-1,
+		53,
 	},
 	opacity = {
 		kind = "thresholds",
@@ -244,7 +249,8 @@ return {
 	},
 	save_name = "toughness_shield",
 	scale_anchor = "origin",
-	version = 4,
+	summary = "Toughness shield icon with low health and shield break alerts.",
+	version = 9,
 	visible = {
 		conditions = {
 			rows = {

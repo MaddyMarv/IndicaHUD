@@ -3,6 +3,7 @@ return {
 		adamant = true,
 		broker = true,
 		cryptic = true,
+		dauntless = true,
 		ogryn = true,
 		psyker = true,
 		veteran = true,
@@ -14,7 +15,6 @@ return {
 		2560,
 		1440,
 	},
-	folder = "Main hud",
 	gamemodes = {
 		meatgrinder = true,
 		mission = true,
@@ -22,10 +22,10 @@ return {
 	grid_cols = 0,
 	grid_rows = 0,
 	label = "Health & Toughness",
-	summary = "Health, toughness, and corruption bars.",
 	library_label = "Health & Toughness",
 	localizations = {},
 	member_id = "hp_and_toughness",
+	mod_version = 2,
 	name = "hp_and_toughness",
 	nodes = {
 		{
@@ -300,7 +300,7 @@ return {
 	},
 	offset = {
 		-28,
-		39,
+		91,
 	},
 	opacity = {
 		kind = "thresholds",
@@ -389,12 +389,13 @@ return {
 		value = 1,
 	},
 	save_name = "hp_and_toughness",
+	summary = "Health, toughness, and corruption bars.",
 	transition = {
 		fade_in = 0.20000000000000001,
 		fade_out = 0.20000000000000001,
 		linger = 1,
 	},
-	version = 4,
+	version = 9,
 	visible = {
 		conditions = {
 			rows = {

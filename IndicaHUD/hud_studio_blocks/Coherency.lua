@@ -1,4 +1,10 @@
 return {
+	design_aspect = 1.7777777777777777,
+	design_hud_scale = 1,
+	design_resolution = {
+		2560,
+		1440,
+	},
 	gamemodes = {
 		meatgrinder = true,
 		mission = true,
@@ -6,13 +12,10 @@ return {
 	grid_cols = 0,
 	grid_rows = 0,
 	label = "Coherency Aura",
-	summary = "Shows who is in your coherency aura.",
 	library_label = "Coherency Aura",
-	read_from = {
-		offer = false,
-	},
 	localizations = {},
 	member_id = "coherency",
+	mod_version = 2,
 	name = "coherency",
 	nodes = {
 		{
@@ -184,8 +187,8 @@ return {
 		},
 	},
 	offset = {
-		30,
-		262,
+		-50,
+		238,
 	},
 	opacity = {
 		kind = "thresholds",
@@ -265,8 +268,12 @@ return {
 		},
 		value = 1,
 	},
+	read_from = {
+		offer = false,
+	},
 	save_name = "coherency",
-	version = 4,
+	summary = "Shows who is in your coherency aura.",
+	version = 9,
 	visible = {
 		conditions = {
 			rows = {
