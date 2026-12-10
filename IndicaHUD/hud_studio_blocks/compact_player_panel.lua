@@ -216,7 +216,7 @@ return {
 			label = "Corruption bar",
 			offset = {
 				-70,
-				189,
+				189.25,
 			},
 			style = {
 				bg_color = {
@@ -233,7 +233,7 @@ return {
 				},
 				orientation = "right_left",
 				rotation = 0,
-				segment_gap = 5,
+				segment_gap = 4,
 				size = {
 					114,
 					10,
@@ -318,6 +318,7 @@ return {
 					225,
 					234,
 				},
+				segment_gap = 4,
 				size = {
 					114,
 					6,

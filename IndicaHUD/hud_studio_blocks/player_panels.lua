@@ -217,7 +217,7 @@ return {
 					label = "Corruption bar",
 					offset = {
 						-70,
-						189,
+						189.25,
 					},
 					style = {
 						bg_color = {
@@ -234,7 +234,7 @@ return {
 						},
 						orientation = "right_left",
 						rotation = 0,
-						segment_gap = 5,
+						segment_gap = 4,
 						size = {
 							114,
 							10,
@@ -319,6 +319,7 @@ return {
 							225,
 							234,
 						},
+						segment_gap = 4,
 						size = {
 							114,
 							6,
@@ -1611,7 +1612,7 @@ end\
 					label = "Corruption bar",
 					offset = {
 						-70,
-						189,
+						189.25,
 					},
 					style = {
 						bg_color = {
@@ -1628,7 +1629,7 @@ end\
 						},
 						orientation = "right_left",
 						rotation = 0,
-						segment_gap = 5,
+						segment_gap = 4,
 						size = {
 							114,
 							10,
@@ -1713,6 +1714,7 @@ end\
 							225,
 							234,
 						},
+						segment_gap = 4,
 						size = {
 							114,
 							6,
@@ -3004,7 +3006,7 @@ end\
 					label = "Corruption bar",
 					offset = {
 						-70,
-						189,
+						189.25,
 					},
 					style = {
 						bg_color = {
@@ -3021,7 +3023,7 @@ end\
 						},
 						orientation = "right_left",
 						rotation = 0,
-						segment_gap = 5,
+						segment_gap = 4,
 						size = {
 							114,
 							10,
@@ -3106,6 +3108,7 @@ end\
 							225,
 							234,
 						},
+						segment_gap = 4,
 						size = {
 							114,
 							6,
@@ -4181,6 +4184,6 @@ end\
 	},
 	kind = "folder",
 	label = "Player Panels (Full Set)",
-	mod_version = 3,
+	mod_version = 6,
 	summary = "Full set of compact player panels for slots 2, 3, and 4. Status icons (downed, netted, pounced and more) need Player State Indicators.",
 }
