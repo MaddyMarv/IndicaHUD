@@ -643,20 +643,6 @@ return {
 									},
 									op = "true",
 								},
-								{
-									join = "and",
-									lhs = {
-										field = "identity.id",
-										kind = "source",
-										source = "player_2",
-									},
-									negate = true,
-									op = "==",
-									rhs = {
-										kind = "fixed",
-										value = "dauntless",
-									},
-								},
 							},
 						},
 						kind = "conditions",
@@ -714,20 +700,6 @@ return {
 										source = "player_2",
 									},
 									op = "true",
-								},
-								{
-									join = "and",
-									lhs = {
-										field = "identity.id",
-										kind = "source",
-										source = "player_2",
-									},
-									negate = true,
-									op = "==",
-									rhs = {
-										kind = "fixed",
-										value = "dauntless",
-									},
 								},
 							},
 						},
