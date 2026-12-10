@@ -314,7 +314,7 @@ return {
 			id = "ranged_mag",
 			label = "Ranged Mag",
 			offset = {
-				456,
+				455,
 				191,
 			},
 			style = {
@@ -1202,8 +1202,8 @@ end",
 			id = "progress_bar_1",
 			label = "reload",
 			offset = {
-				506,
-				181,
+				501,
+				182,
 			},
 			style = {
 				color = {
@@ -1241,8 +1241,8 @@ end",
 			id = "text_1",
 			label = "reload timer text",
 			offset = {
-				522,
-				164,
+				517,
+				166,
 			},
 			style = {
 				align = "center",
