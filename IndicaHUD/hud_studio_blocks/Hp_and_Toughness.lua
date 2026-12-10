@@ -25,7 +25,7 @@ return {
 	library_label = "Health & Toughness",
 	localizations = {},
 	member_id = "hp_and_toughness",
-	mod_version = 2,
+	mod_version = 4,
 	name = "hp_and_toughness",
 	nodes = {
 		{
@@ -54,9 +54,8 @@ return {
 			callbacks = {
 				value = {
 					color = {
-						field = "status.health_color",
-						kind = "source",
-						source = "player_spectated",
+						kind = "variable",
+						variable = "health_tint",
 					},
 					current = {
 						field = "status.health_percent",
@@ -275,7 +274,7 @@ return {
 							lhs = {
 								field = "device.is_equipped",
 								kind = "source",
-								source = "player_1",
+								source = "player_spectated",
 							},
 							op = "true",
 							rhs = {
@@ -288,7 +287,7 @@ return {
 							lhs = {
 								field = "device.id",
 								kind = "source",
-								source = "player_1",
+								source = "player_spectated",
 							},
 							op = "==",
 							rhs = {
@@ -301,7 +300,7 @@ return {
 							lhs = {
 								field = "device.is_equipped",
 								kind = "source",
-								source = "player_1",
+								source = "player_spectated",
 							},
 							op = "true",
 							rhs = {
@@ -314,7 +313,7 @@ return {
 							lhs = {
 								field = "device.id",
 								kind = "source",
-								source = "player_1",
+								source = "player_spectated",
 							},
 							op = "==",
 							rhs = {
@@ -356,6 +355,50 @@ return {
 		fade_in = 0.20000000000000001,
 		fade_out = 0.20000000000000001,
 		linger = 1,
+	},
+	variables = {
+		{
+			binding = {
+				cases = {
+					{
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "state.downed",
+										kind = "source",
+										source = "player_spectated",
+									},
+									op = "true",
+								},
+							},
+						},
+						value = {
+							255,
+							194,
+							0,
+							0,
+						},
+					},
+				},
+				kind = "cases",
+				read = {
+					field = "status.health_color",
+					kind = "source",
+					source = "player_spectated",
+				},
+				value = {
+					255,
+					209,
+					209,
+					209,
+				},
+			},
+			id = "health_tint",
+			label = "Health Tint",
+			type = "color",
+		},
 	},
 	version = 9,
 	visible = {

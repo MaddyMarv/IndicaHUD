@@ -298,9 +298,48 @@ end\
 					callbacks = {
 						value = {
 							material = {
+								field = "ability.secondary.icon",
+								kind = "source",
+								options = {
+									fill_behaviour = "full",
+									mask = "talent_default_mask",
+								},
+								source = "player_1",
+							},
+						},
+					},
+					id = "ability_icon_2",
+					label = "ability icon 2",
+					offset = {
+						-691,
+						284,
+					},
+					style = {
+						color = {
+							255,
+							255,
+							255,
+							255,
+						},
+						size = {
+							40,
+							40,
+						},
+					},
+					type = "rect",
+					values = {
+						clip_amount = 100,
+						clip_mode = "clip_center",
+					},
+				},
+				{
+					callbacks = {
+						value = {
+							material = {
 								field = "ability.icon",
 								kind = "source",
 								options = {
+									fill_behaviour = "full",
 									mask = "hexagon",
 								},
 								source = "player_1",
@@ -310,8 +349,8 @@ end\
 					id = "icon_ability",
 					label = "Ability Icon",
 					offset = {
-						-869.16216216216219,
-						253.32432432432432,
+						-869.5,
+						253,
 					},
 					style = {
 						color = {
@@ -829,9 +868,48 @@ end\
 					callbacks = {
 						value = {
 							material = {
+								field = "ability.secondary.icon",
+								kind = "source",
+								options = {
+									fill_behaviour = "full",
+									mask = "talent_default_mask",
+								},
+								source = "player_2",
+							},
+						},
+					},
+					id = "ability_icon_2",
+					label = "ability icon 2",
+					offset = {
+						-691,
+						284,
+					},
+					style = {
+						color = {
+							255,
+							255,
+							255,
+							255,
+						},
+						size = {
+							40,
+							40,
+						},
+					},
+					type = "rect",
+					values = {
+						clip_amount = 100,
+						clip_mode = "clip_center",
+					},
+				},
+				{
+					callbacks = {
+						value = {
+							material = {
 								field = "ability.icon",
 								kind = "source",
 								options = {
+									fill_behaviour = "full",
 									mask = "hexagon",
 								},
 								source = "player_2",
@@ -841,8 +919,8 @@ end\
 					id = "icon_ability",
 					label = "Ability Icon",
 					offset = {
-						-869.16216216216219,
-						253.32432432432432,
+						-869.5,
+						253,
 					},
 					style = {
 						color = {
@@ -1381,9 +1459,48 @@ end\
 					callbacks = {
 						value = {
 							material = {
+								field = "ability.secondary.icon",
+								kind = "source",
+								options = {
+									fill_behaviour = "full",
+									mask = "talent_default_mask",
+								},
+								source = "player_3",
+							},
+						},
+					},
+					id = "ability_icon_2",
+					label = "ability icon 2",
+					offset = {
+						-691,
+						284,
+					},
+					style = {
+						color = {
+							255,
+							255,
+							255,
+							255,
+						},
+						size = {
+							40,
+							40,
+						},
+					},
+					type = "rect",
+					values = {
+						clip_amount = 100,
+						clip_mode = "clip_center",
+					},
+				},
+				{
+					callbacks = {
+						value = {
+							material = {
 								field = "ability.icon",
 								kind = "source",
 								options = {
+									fill_behaviour = "full",
 									mask = "hexagon",
 								},
 								source = "player_3",
@@ -1393,8 +1510,8 @@ end\
 					id = "icon_ability",
 					label = "Ability Icon",
 					offset = {
-						-869.16216216216219,
-						253.32432432432432,
+						-869.5,
+						253,
 					},
 					style = {
 						color = {
@@ -1935,9 +2052,48 @@ end\
 					callbacks = {
 						value = {
 							material = {
+								field = "ability.secondary.icon",
+								kind = "source",
+								options = {
+									fill_behaviour = "full",
+									mask = "talent_default_mask",
+								},
+								source = "player_4",
+							},
+						},
+					},
+					id = "ability_icon_2",
+					label = "ability icon 2",
+					offset = {
+						-691,
+						284,
+					},
+					style = {
+						color = {
+							255,
+							255,
+							255,
+							255,
+						},
+						size = {
+							40,
+							40,
+						},
+					},
+					type = "rect",
+					values = {
+						clip_amount = 100,
+						clip_mode = "clip_center",
+					},
+				},
+				{
+					callbacks = {
+						value = {
+							material = {
 								field = "ability.icon",
 								kind = "source",
 								options = {
+									fill_behaviour = "full",
 									mask = "hexagon",
 								},
 								source = "player_4",
@@ -1947,8 +2103,8 @@ end\
 					id = "icon_ability",
 					label = "Ability Icon",
 					offset = {
-						-869.16216216216219,
-						253.32432432432432,
+						-869.5,
+						253,
 					},
 					style = {
 						color = {
@@ -2193,6 +2349,6 @@ end\
 	},
 	kind = "folder",
 	label = "Hub Portraits (Full Set)",
-	mod_version = 3,
+	mod_version = 8,
 	summary = "Mourningstar hub frames and portraits for you and your team.",
 }

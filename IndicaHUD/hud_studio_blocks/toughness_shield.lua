@@ -15,7 +15,7 @@ return {
 	library_label = "Toughness Shield",
 	localizations = {},
 	member_id = "toughness_shield",
-	mod_version = 2,
+	mod_version = 3,
 	name = "toughness_shield",
 	nodes = {
 		{
@@ -180,7 +180,7 @@ return {
 							lhs = {
 								field = "device.is_equipped",
 								kind = "source",
-								source = "player_1",
+								source = "player_spectated",
 							},
 							op = "true",
 							rhs = {
@@ -193,7 +193,7 @@ return {
 							lhs = {
 								field = "device.id",
 								kind = "source",
-								source = "player_1",
+								source = "player_spectated",
 							},
 							op = "==",
 							rhs = {
@@ -206,7 +206,7 @@ return {
 							lhs = {
 								field = "device.is_equipped",
 								kind = "source",
-								source = "player_1",
+								source = "player_spectated",
 							},
 							op = "true",
 							rhs = {
@@ -219,7 +219,7 @@ return {
 							lhs = {
 								field = "device.id",
 								kind = "source",
-								source = "player_1",
+								source = "player_spectated",
 							},
 							op = "==",
 							rhs = {

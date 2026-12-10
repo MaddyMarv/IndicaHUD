@@ -22,40 +22,8 @@ return {
 					callbacks = {
 						value = {
 							color = {
-								kind = "thresholds",
-								thresholds = {
-									current = {
-										field = "state.downed",
-										kind = "source",
-										source = "player_2",
-										value = false,
-									},
-									list = {
-										{
-											color = {
-												255,
-												255,
-												31,
-												31,
-											},
-											pct = 0,
-										},
-										{
-											color = {
-												255,
-												210,
-												210,
-												210,
-											},
-											pct = 0,
-										},
-									},
-									mirror = {
-										current = "current",
-										max = "max",
-									},
-									scale = "boolean",
-								},
+								kind = "variable",
+								variable = "health_tint",
 							},
 							current = {
 								field = "status.health_percent",
@@ -76,7 +44,7 @@ return {
 					label = "Health bar",
 					offset = {
 						-70,
-						189.25,
+						189,
 					},
 					style = {
 						bg_color = {
@@ -217,7 +185,7 @@ return {
 					label = "Corruption bar",
 					offset = {
 						-70,
-						189.25,
+						189,
 					},
 					style = {
 						bg_color = {
@@ -563,6 +531,170 @@ return {
 							255,
 						},
 						material_fallback = "content/ui/materials/icons/pocketables/hud/small/party_syringe_ability",
+						rotation = 0,
+					},
+				},
+				{
+					callbacks = {
+						value = {
+							color = {
+								kind = "thresholds",
+								thresholds = {
+									current = {
+										field = "ability.resource_pool.resource_percent",
+										kind = "source",
+										source = "player_2",
+										value = 0,
+									},
+									list = {
+										{
+											color = {
+												255,
+												249,
+												69,
+												69,
+											},
+											pct = 0,
+										},
+										{
+											color = {
+												255,
+												227,
+												144,
+												5,
+											},
+											pct = 10,
+										},
+										{
+											color = {
+												255,
+												132,
+												170,
+												77,
+											},
+											pct = 25,
+										},
+										{
+											color = {
+												255,
+												80,
+												145,
+												255,
+											},
+											pct = 100,
+										},
+									},
+									max = {
+										kind = "fixed",
+										value = 100,
+									},
+									scale = "percent",
+								},
+							},
+							text = {
+								field = "ability.secondary.charges",
+								kind = "source",
+								source = "player_2",
+							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "ability.secondary.is_equipped",
+												kind = "source",
+												source = "player_2",
+											},
+											op = "true",
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "ability_icon_2_count",
+					label = "ability icon 2 count",
+					offset = {
+						33,
+						206,
+					},
+					style = {
+						align = "left",
+						color = {
+							255,
+							214,
+							231,
+							207,
+						},
+						decimals = 0,
+						font_size = 16,
+						font_type = "mono_tide_bold",
+						shadow = true,
+						size = {
+							27,
+							17,
+						},
+					},
+					type = "text",
+					values = {
+						mode = "fixed",
+					},
+				},
+				{
+					callbacks = {
+						value = {
+							color = {
+								kind = "fixed",
+							},
+							material = {
+								field = "ability.secondary.icon",
+								kind = "source",
+								options = {
+									mask = "talent_default_mask",
+								},
+								source = "player_2",
+							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "ability.secondary.is_equipped",
+												kind = "source",
+												source = "player_2",
+											},
+											op = "true",
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "ability_icon_2",
+					label = "ability icon 2",
+					offset = {
+						7,
+						200,
+					},
+					style = {
+						color = {
+							255,
+							255,
+							255,
+							255,
+						},
+						size = {
+							25,
+							23,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/hud/icons/party_throwable",
 						rotation = 0,
 					},
 				},
@@ -1349,7 +1481,7 @@ visible = state.bdi and state.bdi.should_show(sources.player_2)",
 			screen_anchor = "bottom",
 			shift = {
 				body = "local function is_human(p)\
-    return p and p.state and p.state.in_party and not p.state.bot\
+    return p and p.state and p.state.exists and not p.state.bot\
 end\
 \
 local p2 = is_human(sources.player_2)\
@@ -1359,14 +1491,58 @@ local p4 = is_human(sources.player_4)\
 local count = (p2 and 1 or 0) + (p3 and 1 or 0) + (p4 and 1 or 0)\
 \
 if count == 1 then\
-    shift = { 217, 0 }\
+    shift = { 234, 0 }\
 elseif count == 2 then\
-    shift = { 108.5, 0 }\
+    shift = { 117, 0 }\
 else\
     shift = { 0, 0 }\
 end\
 ",
 				kind = "code",
+			},
+			variables = {
+				{
+					binding = {
+						cases = {
+							{
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "state.downed",
+												kind = "source",
+												source = "player_2",
+											},
+											op = "true",
+										},
+									},
+								},
+								value = {
+									255,
+									255,
+									31,
+									31,
+								},
+							},
+						},
+						kind = "cases",
+						read = {
+							field = "status.health_color",
+							kind = "source",
+							source = "player_2",
+						},
+						value = {
+							255,
+							210,
+							210,
+							210,
+						},
+					},
+					id = "health_tint",
+					label = "Health Tint",
+					type = "color",
+				},
 			},
 			version = 9,
 			visible = {
@@ -1417,40 +1593,8 @@ end\
 					callbacks = {
 						value = {
 							color = {
-								kind = "thresholds",
-								thresholds = {
-									current = {
-										field = "state.downed",
-										kind = "source",
-										source = "player_3",
-										value = false,
-									},
-									list = {
-										{
-											color = {
-												255,
-												255,
-												31,
-												31,
-											},
-											pct = 0,
-										},
-										{
-											color = {
-												255,
-												210,
-												210,
-												210,
-											},
-											pct = 0,
-										},
-									},
-									mirror = {
-										current = "current",
-										max = "max",
-									},
-									scale = "boolean",
-								},
+								kind = "variable",
+								variable = "health_tint",
 							},
 							current = {
 								field = "status.health_percent",
@@ -1471,7 +1615,7 @@ end\
 					label = "Health bar",
 					offset = {
 						-70,
-						189.25,
+						189,
 					},
 					style = {
 						bg_color = {
@@ -1612,7 +1756,7 @@ end\
 					label = "Corruption bar",
 					offset = {
 						-70,
-						189.25,
+						189,
 					},
 					style = {
 						bg_color = {
@@ -1958,6 +2102,170 @@ end\
 							255,
 						},
 						material_fallback = "content/ui/materials/icons/pocketables/hud/small/party_syringe_ability",
+						rotation = 0,
+					},
+				},
+				{
+					callbacks = {
+						value = {
+							color = {
+								kind = "thresholds",
+								thresholds = {
+									current = {
+										field = "ability.resource_pool.resource_percent",
+										kind = "source",
+										source = "player_3",
+										value = 0,
+									},
+									list = {
+										{
+											color = {
+												255,
+												249,
+												69,
+												69,
+											},
+											pct = 0,
+										},
+										{
+											color = {
+												255,
+												227,
+												144,
+												5,
+											},
+											pct = 10,
+										},
+										{
+											color = {
+												255,
+												132,
+												170,
+												77,
+											},
+											pct = 25,
+										},
+										{
+											color = {
+												255,
+												80,
+												145,
+												255,
+											},
+											pct = 100,
+										},
+									},
+									max = {
+										kind = "fixed",
+										value = 100,
+									},
+									scale = "percent",
+								},
+							},
+							text = {
+								field = "ability.secondary.charges",
+								kind = "source",
+								source = "player_3",
+							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "ability.secondary.is_equipped",
+												kind = "source",
+												source = "player_3",
+											},
+											op = "true",
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "ability_icon_2_count",
+					label = "ability icon 2 count",
+					offset = {
+						33,
+						206,
+					},
+					style = {
+						align = "left",
+						color = {
+							255,
+							214,
+							231,
+							207,
+						},
+						decimals = 0,
+						font_size = 16,
+						font_type = "mono_tide_bold",
+						shadow = true,
+						size = {
+							27,
+							17,
+						},
+					},
+					type = "text",
+					values = {
+						mode = "fixed",
+					},
+				},
+				{
+					callbacks = {
+						value = {
+							color = {
+								kind = "fixed",
+							},
+							material = {
+								field = "ability.secondary.icon",
+								kind = "source",
+								options = {
+									mask = "talent_default_mask",
+								},
+								source = "player_3",
+							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "ability.secondary.is_equipped",
+												kind = "source",
+												source = "player_3",
+											},
+											op = "true",
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "ability_icon_2",
+					label = "ability icon 2",
+					offset = {
+						7,
+						200,
+					},
+					style = {
+						color = {
+							255,
+							255,
+							255,
+							255,
+						},
+						size = {
+							25,
+							23,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/hud/icons/party_throwable",
 						rotation = 0,
 					},
 				},
@@ -2741,7 +3049,7 @@ visible = state.bdi and state.bdi.should_show(sources.player_3)",
 			screen_anchor = "bottom",
 			shift = {
 				body = "local function is_human(p)\
-    return p and p.state and p.state.in_party and not p.state.bot\
+    return p and p.state and p.state.exists and not p.state.bot\
 end\
 \
 local p2 = is_human(sources.player_2)\
@@ -2752,15 +3060,59 @@ local count = (p2 and 1 or 0) + (p3 and 1 or 0) + (p4 and 1 or 0)\
 \
 if count == 2 then\
     if p2 then\
-        shift = { 108.5, 0 }\
+        shift = { 117, 0 }\
     else\
-        shift = { -109, 0 }\
+        shift = { -117, 0 }\
     end\
 else\
     shift = { 0, 0 }\
 end\
 ",
 				kind = "code",
+			},
+			variables = {
+				{
+					binding = {
+						cases = {
+							{
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "state.downed",
+												kind = "source",
+												source = "player_3",
+											},
+											op = "true",
+										},
+									},
+								},
+								value = {
+									255,
+									255,
+									31,
+									31,
+								},
+							},
+						},
+						kind = "cases",
+						read = {
+							field = "status.health_color",
+							kind = "source",
+							source = "player_3",
+						},
+						value = {
+							255,
+							210,
+							210,
+							210,
+						},
+					},
+					id = "health_tint",
+					label = "Health Tint",
+					type = "color",
+				},
 			},
 			version = 9,
 			visible = {
@@ -2811,40 +3163,8 @@ end\
 					callbacks = {
 						value = {
 							color = {
-								kind = "thresholds",
-								thresholds = {
-									current = {
-										field = "state.downed",
-										kind = "source",
-										source = "player_4",
-										value = false,
-									},
-									list = {
-										{
-											color = {
-												255,
-												255,
-												31,
-												31,
-											},
-											pct = 0,
-										},
-										{
-											color = {
-												255,
-												210,
-												210,
-												210,
-											},
-											pct = 0,
-										},
-									},
-									mirror = {
-										current = "current",
-										max = "max",
-									},
-									scale = "boolean",
-								},
+								kind = "variable",
+								variable = "health_tint",
 							},
 							current = {
 								field = "status.health_percent",
@@ -2865,7 +3185,7 @@ end\
 					label = "Health bar",
 					offset = {
 						-70,
-						189.25,
+						189,
 					},
 					style = {
 						bg_color = {
@@ -3006,7 +3326,7 @@ end\
 					label = "Corruption bar",
 					offset = {
 						-70,
-						189.25,
+						189,
 					},
 					style = {
 						bg_color = {
@@ -3352,6 +3672,170 @@ end\
 							255,
 						},
 						material_fallback = "content/ui/materials/icons/pocketables/hud/small/party_syringe_ability",
+						rotation = 0,
+					},
+				},
+				{
+					callbacks = {
+						value = {
+							color = {
+								kind = "thresholds",
+								thresholds = {
+									current = {
+										field = "ability.resource_pool.resource_percent",
+										kind = "source",
+										source = "player_4",
+										value = 0,
+									},
+									list = {
+										{
+											color = {
+												255,
+												249,
+												69,
+												69,
+											},
+											pct = 0,
+										},
+										{
+											color = {
+												255,
+												227,
+												144,
+												5,
+											},
+											pct = 10,
+										},
+										{
+											color = {
+												255,
+												132,
+												170,
+												77,
+											},
+											pct = 25,
+										},
+										{
+											color = {
+												255,
+												80,
+												145,
+												255,
+											},
+											pct = 100,
+										},
+									},
+									max = {
+										kind = "fixed",
+										value = 100,
+									},
+									scale = "percent",
+								},
+							},
+							text = {
+								field = "ability.secondary.charges",
+								kind = "source",
+								source = "player_4",
+							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "ability.secondary.is_equipped",
+												kind = "source",
+												source = "player_4",
+											},
+											op = "true",
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "ability_icon_2_count",
+					label = "ability icon 2 count",
+					offset = {
+						33,
+						206,
+					},
+					style = {
+						align = "left",
+						color = {
+							255,
+							214,
+							231,
+							207,
+						},
+						decimals = 0,
+						font_size = 16,
+						font_type = "mono_tide_bold",
+						shadow = true,
+						size = {
+							27,
+							17,
+						},
+					},
+					type = "text",
+					values = {
+						mode = "fixed",
+					},
+				},
+				{
+					callbacks = {
+						value = {
+							color = {
+								kind = "fixed",
+							},
+							material = {
+								field = "ability.secondary.icon",
+								kind = "source",
+								options = {
+									mask = "talent_default_mask",
+								},
+								source = "player_4",
+							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "ability.secondary.is_equipped",
+												kind = "source",
+												source = "player_4",
+											},
+											op = "true",
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "ability_icon_2",
+					label = "ability icon 2",
+					offset = {
+						7,
+						200,
+					},
+					style = {
+						color = {
+							255,
+							255,
+							255,
+							255,
+						},
+						size = {
+							25,
+							23,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/hud/icons/party_throwable",
 						rotation = 0,
 					},
 				},
@@ -4135,7 +4619,7 @@ visible = state.bdi and state.bdi.should_show(sources.player_4)",
 			screen_anchor = "bottom",
 			shift = {
 				body = "local function is_human(p)\
-    return p and p.state and p.state.in_party and not p.state.bot\
+    return p and p.state and p.state.exists and not p.state.bot\
 end\
 \
 local p2 = is_human(sources.player_2)\
@@ -4145,14 +4629,58 @@ local p4 = is_human(sources.player_4)\
 local count = (p2 and 1 or 0) + (p3 and 1 or 0) + (p4 and 1 or 0)\
 \
 if count == 1 then\
-    shift = { -218, 0 }\
+    shift = { -234, 0 }\
 elseif count == 2 then\
-    shift = { -109, 0 }\
+    shift = { -117, 0 }\
 else\
     shift = { 0, 0 }\
 end\
 ",
 				kind = "code",
+			},
+			variables = {
+				{
+					binding = {
+						cases = {
+							{
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "state.downed",
+												kind = "source",
+												source = "player_4",
+											},
+											op = "true",
+										},
+									},
+								},
+								value = {
+									255,
+									255,
+									31,
+									31,
+								},
+							},
+						},
+						kind = "cases",
+						read = {
+							field = "status.health_color",
+							kind = "source",
+							source = "player_4",
+						},
+						value = {
+							255,
+							210,
+							210,
+							210,
+						},
+					},
+					id = "health_tint",
+					label = "Health Tint",
+					type = "color",
+				},
 			},
 			version = 9,
 			visible = {
@@ -4184,6 +4712,6 @@ end\
 	},
 	kind = "folder",
 	label = "Player Panels (Full Set)",
-	mod_version = 6,
+	mod_version = 12,
 	summary = "Full set of compact player panels for slots 2, 3, and 4. Status icons (downed, netted, pounced and more) need Player State Indicators.",
 }

@@ -15,7 +15,7 @@ return {
 	library_label = "Combat & Ammo Info",
 	localizations = {},
 	member_id = "Main_hud_info_for_me",
-	mod_version = 6,
+	mod_version = 8,
 	name = "main_hud_info_for_me",
 	nodes = {
 		{
@@ -1246,7 +1246,7 @@ end",
 			},
 			style = {
 				align = "center",
-				decimals = 2,
+				decimals = 1,
 				font_size = 15,
 				shadow = true,
 			},
@@ -1395,7 +1395,7 @@ end",
 							lhs = {
 								field = "device.is_equipped",
 								kind = "source",
-								source = "player_1",
+								source = "player_spectated",
 							},
 							op = "true",
 							rhs = {
@@ -1408,7 +1408,7 @@ end",
 							lhs = {
 								field = "device.id",
 								kind = "source",
-								source = "player_1",
+								source = "player_spectated",
 							},
 							op = "==",
 							rhs = {
@@ -1421,7 +1421,7 @@ end",
 							lhs = {
 								field = "device.is_equipped",
 								kind = "source",
-								source = "player_1",
+								source = "player_spectated",
 							},
 							op = "true",
 							rhs = {
@@ -1434,7 +1434,7 @@ end",
 							lhs = {
 								field = "device.id",
 								kind = "source",
-								source = "player_1",
+								source = "player_spectated",
 							},
 							op = "==",
 							rhs = {
