@@ -234,7 +234,7 @@ end\
 						},
 					},
 					id = "class_insignia",
-					label = "class insignia",
+					label = "Class Insignia",
 					offset = {
 						-691,
 						240,
@@ -309,7 +309,7 @@ end\
 						},
 					},
 					id = "ability_icon_2",
-					label = "ability icon 2",
+					label = "Second Ability Icon",
 					offset = {
 						-691,
 						284,
@@ -804,7 +804,7 @@ end\
 						},
 					},
 					id = "class_insignia",
-					label = "class insignia",
+					label = "Class Insignia",
 					offset = {
 						-691,
 						240,
@@ -879,7 +879,7 @@ end\
 						},
 					},
 					id = "ability_icon_2",
-					label = "ability icon 2",
+					label = "Second Ability Icon",
 					offset = {
 						-691,
 						284,
@@ -1395,7 +1395,7 @@ end\
 						},
 					},
 					id = "class_insignia",
-					label = "class insignia",
+					label = "Class Insignia",
 					offset = {
 						-691,
 						240,
@@ -1470,7 +1470,7 @@ end\
 						},
 					},
 					id = "ability_icon_2",
-					label = "ability icon 2",
+					label = "Second Ability Icon",
 					offset = {
 						-691,
 						284,
@@ -1988,7 +1988,7 @@ end\
 						},
 					},
 					id = "class_insignia",
-					label = "class insignia",
+					label = "Class Insignia",
 					offset = {
 						-691,
 						240,
@@ -2063,7 +2063,7 @@ end\
 						},
 					},
 					id = "ability_icon_2",
-					label = "ability icon 2",
+					label = "Second Ability Icon",
 					offset = {
 						-691,
 						284,
@@ -2349,6 +2349,6 @@ end\
 	},
 	kind = "folder",
 	label = "Hub Portraits (Full Set)",
-	mod_version = 8,
+	mod_version = 9,
 	summary = "Mourningstar hub frames and portraits for you and your team.",
 }

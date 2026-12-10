@@ -15,7 +15,7 @@ return {
 	library_label = "Coherency Aura",
 	localizations = {},
 	member_id = "coherency",
-	mod_version = 2,
+	mod_version = 3,
 	name = "coherency",
 	nodes = {
 		{
@@ -56,7 +56,7 @@ return {
 				},
 			},
 			id = "text_slot_2",
-			label = "slot 2",
+			label = "Slot 2",
 			offset = {
 				-63,
 				82,
@@ -112,7 +112,7 @@ return {
 				},
 			},
 			id = "text_slot_3",
-			label = "slot 3",
+			label = "Slot 3",
 			offset = {
 				-30,
 				82,
@@ -168,7 +168,7 @@ return {
 				},
 			},
 			id = "text_slot_4",
-			label = "slot 4",
+			label = "Slot 4",
 			offset = {
 				3,
 				82,

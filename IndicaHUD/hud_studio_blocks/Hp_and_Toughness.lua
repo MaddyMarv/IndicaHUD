@@ -25,7 +25,7 @@ return {
 	library_label = "Health & Toughness",
 	localizations = {},
 	member_id = "hp_and_toughness",
-	mod_version = 4,
+	mod_version = 5,
 	name = "hp_and_toughness",
 	nodes = {
 		{
@@ -73,7 +73,7 @@ return {
 				},
 			},
 			id = "health_bar",
-			label = "Health bar",
+			label = "Health Bar",
 			offset = {
 				-76,
 				189,
@@ -153,7 +153,7 @@ return {
 				},
 			},
 			id = "corruption_bar",
-			label = "Corruption bar",
+			label = "Corruption Bar",
 			offset = {
 				-76,
 				189,

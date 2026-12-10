@@ -15,7 +15,7 @@ return {
 	library_label = "Toughness Shield",
 	localizations = {},
 	member_id = "toughness_shield",
-	mod_version = 3,
+	mod_version = 4,
 	name = "toughness_shield",
 	nodes = {
 		{
@@ -93,7 +93,7 @@ return {
 				},
 			},
 			id = "sheild_for_toughness",
-			label = "sheild for toughness",
+			label = "Toughness Shield",
 			offset = {
 				99,
 				208,
@@ -141,6 +141,7 @@ return {
 				},
 			},
 			id = "rect_1",
+			label = "Health Icon",
 			offset = {
 				101,
 				208,

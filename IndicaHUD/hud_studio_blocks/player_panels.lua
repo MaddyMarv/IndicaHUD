@@ -41,7 +41,7 @@ return {
 						},
 					},
 					id = "health_bar",
-					label = "Health bar",
+					label = "Health Bar",
 					offset = {
 						-70,
 						189,
@@ -182,7 +182,7 @@ return {
 						},
 					},
 					id = "corruption_bar",
-					label = "Corruption bar",
+					label = "Corruption Bar",
 					offset = {
 						-70,
 						189,
@@ -326,7 +326,7 @@ return {
 						},
 					},
 					id = "character_name",
-					label = "character name",
+					label = "Character Name",
 					offset = {
 						-71,
 						152,
@@ -396,7 +396,7 @@ return {
 						},
 					},
 					id = "account_name",
-					label = "account name",
+					label = "Account Name",
 					offset = {
 						-58,
 						136,
@@ -615,7 +615,7 @@ return {
 						},
 					},
 					id = "ability_icon_2_count",
-					label = "ability icon 2 count",
+					label = "Second Ability Count",
 					offset = {
 						33,
 						206,
@@ -675,7 +675,7 @@ return {
 						},
 					},
 					id = "ability_icon_2",
-					label = "ability icon 2",
+					label = "Second Ability Icon",
 					offset = {
 						7,
 						200,
@@ -784,7 +784,7 @@ return {
 						},
 					},
 					id = "nades",
-					label = "nades",
+					label = "Blitz Count",
 					offset = {
 						33,
 						206,
@@ -932,7 +932,7 @@ return {
 						},
 					},
 					id = "ranged_icon",
-					label = "ranged icon",
+					label = "Ranged Icon",
 					offset = {
 						-57,
 						221,
@@ -1025,7 +1025,7 @@ return {
 						},
 					},
 					id = "melee_icon",
-					label = "melee icon",
+					label = "Melee Icon",
 					offset = {
 						-156,
 						221,
@@ -1132,7 +1132,7 @@ return {
 						},
 					},
 					id = "ammo_percent",
-					label = "ammo%",
+					label = "Ammo %",
 					offset = {
 						-34,
 						200,
@@ -1404,7 +1404,7 @@ visible = state.bdi and state.bdi.should_show(sources.player_2)",
 						},
 					},
 					id = "ability_ready",
-					label = "Ability READY",
+					label = "Ability Ready Glow",
 					offset = {
 						-158,
 						144,
@@ -1612,7 +1612,7 @@ end\
 						},
 					},
 					id = "health_bar",
-					label = "Health bar",
+					label = "Health Bar",
 					offset = {
 						-70,
 						189,
@@ -1753,7 +1753,7 @@ end\
 						},
 					},
 					id = "corruption_bar",
-					label = "Corruption bar",
+					label = "Corruption Bar",
 					offset = {
 						-70,
 						189,
@@ -1897,7 +1897,7 @@ end\
 						},
 					},
 					id = "character_name",
-					label = "character name",
+					label = "Character Name",
 					offset = {
 						-71,
 						152,
@@ -1967,7 +1967,7 @@ end\
 						},
 					},
 					id = "account_name",
-					label = "account name",
+					label = "Account Name",
 					offset = {
 						-58,
 						136,
@@ -2186,7 +2186,7 @@ end\
 						},
 					},
 					id = "ability_icon_2_count",
-					label = "ability icon 2 count",
+					label = "Second Ability Count",
 					offset = {
 						33,
 						206,
@@ -2246,7 +2246,7 @@ end\
 						},
 					},
 					id = "ability_icon_2",
-					label = "ability icon 2",
+					label = "Second Ability Icon",
 					offset = {
 						7,
 						200,
@@ -2355,7 +2355,7 @@ end\
 						},
 					},
 					id = "nades",
-					label = "nades",
+					label = "Blitz Count",
 					offset = {
 						33,
 						206,
@@ -2503,7 +2503,7 @@ end\
 						},
 					},
 					id = "ranged_icon",
-					label = "ranged icon",
+					label = "Ranged Icon",
 					offset = {
 						-57,
 						221,
@@ -2596,7 +2596,7 @@ end\
 						},
 					},
 					id = "melee_icon",
-					label = "melee icon",
+					label = "Melee Icon",
 					offset = {
 						-156,
 						221,
@@ -2703,7 +2703,7 @@ end\
 						},
 					},
 					id = "ammo_percent",
-					label = "ammo%",
+					label = "Ammo %",
 					offset = {
 						-34,
 						200,
@@ -2975,7 +2975,7 @@ visible = state.bdi and state.bdi.should_show(sources.player_3)",
 						},
 					},
 					id = "ability_ready",
-					label = "Ability READY",
+					label = "Ability Ready Glow",
 					offset = {
 						-158,
 						144,
@@ -3182,7 +3182,7 @@ end\
 						},
 					},
 					id = "health_bar",
-					label = "Health bar",
+					label = "Health Bar",
 					offset = {
 						-70,
 						189,
@@ -3323,7 +3323,7 @@ end\
 						},
 					},
 					id = "corruption_bar",
-					label = "Corruption bar",
+					label = "Corruption Bar",
 					offset = {
 						-70,
 						189,
@@ -3467,7 +3467,7 @@ end\
 						},
 					},
 					id = "character_name",
-					label = "character name",
+					label = "Character Name",
 					offset = {
 						-71,
 						152,
@@ -3537,7 +3537,7 @@ end\
 						},
 					},
 					id = "account_name",
-					label = "account name",
+					label = "Account Name",
 					offset = {
 						-58,
 						136,
@@ -3756,7 +3756,7 @@ end\
 						},
 					},
 					id = "ability_icon_2_count",
-					label = "ability icon 2 count",
+					label = "Second Ability Count",
 					offset = {
 						33,
 						206,
@@ -3816,7 +3816,7 @@ end\
 						},
 					},
 					id = "ability_icon_2",
-					label = "ability icon 2",
+					label = "Second Ability Icon",
 					offset = {
 						7,
 						200,
@@ -3925,7 +3925,7 @@ end\
 						},
 					},
 					id = "nades",
-					label = "nades",
+					label = "Blitz Count",
 					offset = {
 						33,
 						206,
@@ -4073,7 +4073,7 @@ end\
 						},
 					},
 					id = "ranged_icon",
-					label = "ranged icon",
+					label = "Ranged Icon",
 					offset = {
 						-57,
 						221,
@@ -4166,7 +4166,7 @@ end\
 						},
 					},
 					id = "melee_icon",
-					label = "melee icon",
+					label = "Melee Icon",
 					offset = {
 						-156,
 						221,
@@ -4273,7 +4273,7 @@ end\
 						},
 					},
 					id = "ammo_percent",
-					label = "ammo%",
+					label = "Ammo %",
 					offset = {
 						-34,
 						200,
@@ -4545,7 +4545,7 @@ visible = state.bdi and state.bdi.should_show(sources.player_4)",
 						},
 					},
 					id = "ability_ready",
-					label = "Ability READY",
+					label = "Ability Ready Glow",
 					offset = {
 						-158,
 						144,
@@ -4712,6 +4712,6 @@ end\
 	},
 	kind = "folder",
 	label = "Player Panels (Full Set)",
-	mod_version = 12,
+	mod_version = 13,
 	summary = "Full set of compact player panels for slots 2, 3, and 4. Status icons (downed, netted, pounced and more) need Player State Indicators.",
 }

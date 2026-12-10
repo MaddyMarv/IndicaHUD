@@ -15,7 +15,7 @@ return {
 	library_label = "Hub Teammate",
 	localizations = {},
 	member_id = "player_hub",
-	mod_version = 5,
+	mod_version = 6,
 	name = "player_hub",
 	nodes = {
 		{
@@ -234,7 +234,7 @@ end\
 				},
 			},
 			id = "class_insignia",
-			label = "class insignia",
+			label = "Class Insignia",
 			offset = {
 				-691,
 				240,
@@ -309,7 +309,7 @@ end\
 				},
 			},
 			id = "ability_icon_2",
-			label = "ability icon 2",
+			label = "Second Ability Icon",
 			offset = {
 				-691,
 				284,

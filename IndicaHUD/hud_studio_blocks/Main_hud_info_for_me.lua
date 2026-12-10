@@ -15,7 +15,7 @@ return {
 	library_label = "Combat & Ammo Info",
 	localizations = {},
 	member_id = "Main_hud_info_for_me",
-	mod_version = 8,
+	mod_version = 9,
 	name = "main_hud_info_for_me",
 	nodes = {
 		{
@@ -530,7 +530,7 @@ return {
 				},
 			},
 			id = "peril",
-			label = "peril ",
+			label = "Peril",
 			offset = {
 				384,
 				145,
@@ -760,7 +760,7 @@ return {
 				},
 			},
 			id = "heat",
-			label = "heat",
+			label = "Heat",
 			offset = {
 				384,
 				145,
@@ -1050,7 +1050,7 @@ return {
 				zealot = true,
 			},
 			id = "nades",
-			label = "nades",
+			label = "Blitz Count",
 			offset = {
 				559,
 				204,
@@ -1200,7 +1200,7 @@ end",
 				},
 			},
 			id = "progress_bar_1",
-			label = "reload",
+			label = "Reload Bar",
 			offset = {
 				501,
 				182,
@@ -1239,7 +1239,7 @@ end",
 				},
 			},
 			id = "text_1",
-			label = "reload timer text",
+			label = "Reload Timer",
 			offset = {
 				517,
 				166,
@@ -1351,7 +1351,7 @@ end",
 				},
 			},
 			id = "dodge",
-			label = "dodge",
+			label = "Dodge Count",
 			offset = {
 				391,
 				106,
