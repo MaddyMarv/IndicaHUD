@@ -653,8 +653,8 @@ return {
 					id = "nades",
 					label = "nades",
 					offset = {
-						29,
-						205,
+						33,
+						206,
 					},
 					style = {
 						align = "left",
@@ -711,8 +711,8 @@ return {
 					id = "blitz_icon",
 					label = "Blitz Icon",
 					offset = {
-						4,
-						199,
+						7,
+						200,
 					},
 					style = {
 						color = {
@@ -2047,8 +2047,8 @@ end\
 					id = "nades",
 					label = "nades",
 					offset = {
-						29,
-						205,
+						33,
+						206,
 					},
 					style = {
 						align = "left",
@@ -2105,8 +2105,8 @@ end\
 					id = "blitz_icon",
 					label = "Blitz Icon",
 					offset = {
-						4,
-						199,
+						7,
+						200,
 					},
 					style = {
 						color = {
@@ -3440,8 +3440,8 @@ end\
 					id = "nades",
 					label = "nades",
 					offset = {
-						29,
-						205,
+						33,
+						206,
 					},
 					style = {
 						align = "left",
@@ -3498,8 +3498,8 @@ end\
 					id = "blitz_icon",
 					label = "Blitz Icon",
 					offset = {
-						4,
-						199,
+						7,
+						200,
 					},
 					style = {
 						color = {
