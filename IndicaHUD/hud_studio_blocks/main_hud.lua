@@ -2093,8 +2093,8 @@ end",
 				},
 			},
 			offset = {
-				-50,
-				238,
+				30,
+				266,
 			},
 			opacity = {
 				kind = "thresholds",
