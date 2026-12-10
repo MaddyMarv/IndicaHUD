@@ -188,7 +188,7 @@ return {
 	},
 	offset = {
 		30,
-		269,
+		266,
 	},
 	opacity = {
 		kind = "thresholds",
