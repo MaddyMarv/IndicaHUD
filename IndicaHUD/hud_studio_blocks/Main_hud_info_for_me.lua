@@ -15,7 +15,7 @@ return {
 	library_label = "Combat & Ammo Info",
 	localizations = {},
 	member_id = "Main_hud_info_for_me",
-	mod_version = 9,
+	mod_version = 14,
 	name = "main_hud_info_for_me",
 	nodes = {
 		{
@@ -154,8 +154,8 @@ return {
 			id = "ranged_reserve",
 			label = "Ranged Reserve",
 			offset = {
-				485,
-				208,
+				487,
+				210,
 			},
 			style = {
 				align = "center",
@@ -314,8 +314,8 @@ return {
 			id = "ranged_mag",
 			label = "Ranged Mag",
 			offset = {
-				455,
-				191,
+				458,
+				192,
 			},
 			style = {
 				align = "center",
@@ -533,7 +533,7 @@ return {
 			label = "Peril",
 			offset = {
 				384,
-				145,
+				147,
 			},
 			style = {
 				align = "center",
@@ -763,7 +763,7 @@ return {
 			label = "Heat",
 			offset = {
 				384,
-				145,
+				147,
 			},
 			style = {
 				align = "center",
@@ -846,8 +846,8 @@ return {
 			id = "rect_4",
 			label = "Pocketable Icon",
 			offset = {
-				327,
-				196,
+				349,
+				199,
 			},
 			style = {
 				color = {
@@ -903,8 +903,8 @@ return {
 			id = "pocketable_icon",
 			label = "Stimm Icon",
 			offset = {
-				309,
-				199,
+				326,
+				202,
 			},
 			style = {
 				color = {
@@ -1052,8 +1052,8 @@ return {
 			id = "nades",
 			label = "Blitz Count",
 			offset = {
-				559,
-				204,
+				486,
+				210,
 			},
 			style = {
 				align = "top_left",
@@ -1151,8 +1151,8 @@ return {
 			id = "blitz_icon",
 			label = "Blitz Icon",
 			offset = {
-				530,
-				192,
+				456,
+				194,
 			},
 			style = {
 				color = {
@@ -1202,7 +1202,7 @@ end",
 			id = "progress_bar_1",
 			label = "Reload Bar",
 			offset = {
-				501,
+				503,
 				182,
 			},
 			style = {
@@ -1241,7 +1241,7 @@ end",
 			id = "text_1",
 			label = "Reload Timer",
 			offset = {
-				517,
+				519,
 				166,
 			},
 			style = {
@@ -1354,7 +1354,7 @@ end",
 			label = "Dodge Count",
 			offset = {
 				391,
-				106,
+				116,
 			},
 			style = {
 				align = "center_right",

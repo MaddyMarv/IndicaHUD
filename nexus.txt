@@ -35,6 +35,15 @@ The [b]Read From[/b] section selects which player's information is being used in
 
 Take a look at [url=https://www.nexusmods.com/warhammer40kdarktide/mods/1263]HUD Studio's Nexus page[/url] for an explanation of how the mod works.
 
+[heading]Hide the Vanilla HUD[/heading]
+IndicaHUD replaces parts of the game's own HUD, so turn those off so they don't show twice:
+[list=1]
+[*]With the editor open, click [b]Toggle Vanilla Elements[/b] in the Blocks panel toolbar (hover the buttons to find it)[/*]
+[*]Click these on the preview to turn them off: [b]Player 1[/b], [b]Player 2[/b], [b]Player 3[/b], [b]Player 4[/b], [b]Peril[/b], [b]Ability[/b] and [b]Equipment[/b][/*]
+[*]Leave everything else on[/*]
+[/list]
+IndicaHUD has no combat ability icon of its own, so use [url=https://www.nexusmods.com/warhammer40kdarktide/mods/673]Combat Ability Timers[/url] to see your ability cooldown.
+
 [b]Mod Settings / Commands:[/b]
 [spoiler][font=monospace]/indicahud[/font] - Show instructions for using IndicaHUD with HUD Studio.[/spoiler]
 
