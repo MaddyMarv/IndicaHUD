@@ -674,7 +674,7 @@ return {
 								field = "ability.secondary.icon",
 								kind = "source",
 								options = {
-									mask = "talent_default_mask",
+									mask = "gradient_radial_invert",
 								},
 								source = "player_2",
 							},
@@ -749,7 +749,7 @@ return {
 												144,
 												5,
 											},
-											pct = 10,
+											pct = 1,
 										},
 										{
 											color = {
@@ -758,7 +758,7 @@ return {
 												170,
 												77,
 											},
-											pct = 25,
+											pct = 34,
 										},
 										{
 											color = {
@@ -1287,6 +1287,93 @@ return {
 						mode2 = "fixed",
 						text = "HOGTIED",
 						text3 = " sec",
+					},
+				},
+				{
+					callbacks = {
+						value = {
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "ability.icon",
+												kind = "source",
+												source = "player_2",
+											},
+											op = "false",
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "ability_placeholder",
+					label = "Ability Placeholder",
+					offset = {
+						-154,
+						151,
+					},
+					style = {
+						color = {
+							102,
+							10,
+							10,
+							10,
+						},
+						size = {
+							82,
+							70,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/icons/talents/zealot_3/zealot_3_combat",
+					},
+				},
+				{
+					callbacks = {
+						value = {
+							text = {
+								field = "identity.text_icon",
+								kind = "source",
+								source = "player_2",
+							},
+							visible = {
+								body = "state.bdi = state.bdi or get_mod(\"better_downed_indicators\")\
+local p = sources.player_2\
+visible = not (p and p.ability and p.ability.icon) and not (state.bdi and state.bdi.should_show(p))",
+								kind = "code",
+							},
+						},
+					},
+					id = "ability_placeholder_glyph",
+					label = "Ability Placeholder Glyph",
+					offset = {
+						-154,
+						151,
+					},
+					style = {
+						align = "center_center",
+						color = {
+							255,
+							255,
+							255,
+							255,
+						},
+						font_size = 32,
+						shadow = true,
+						size = {
+							82,
+							70,
+						},
+					},
+					type = "text",
+					values = {
+						mode = "fixed",
+						text = "",
 					},
 				},
 				{
@@ -2267,7 +2354,7 @@ end\
 								field = "ability.secondary.icon",
 								kind = "source",
 								options = {
-									mask = "talent_default_mask",
+									mask = "gradient_radial_invert",
 								},
 								source = "player_3",
 							},
@@ -2342,7 +2429,7 @@ end\
 												144,
 												5,
 											},
-											pct = 10,
+											pct = 1,
 										},
 										{
 											color = {
@@ -2351,7 +2438,7 @@ end\
 												170,
 												77,
 											},
-											pct = 25,
+											pct = 34,
 										},
 										{
 											color = {
@@ -2880,6 +2967,93 @@ end\
 						mode2 = "fixed",
 						text = "HOGTIED",
 						text3 = " sec",
+					},
+				},
+				{
+					callbacks = {
+						value = {
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "ability.icon",
+												kind = "source",
+												source = "player_3",
+											},
+											op = "false",
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "ability_placeholder",
+					label = "Ability Placeholder",
+					offset = {
+						-154,
+						151,
+					},
+					style = {
+						color = {
+							102,
+							10,
+							10,
+							10,
+						},
+						size = {
+							82,
+							70,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/icons/talents/zealot_3/zealot_3_combat",
+					},
+				},
+				{
+					callbacks = {
+						value = {
+							text = {
+								field = "identity.text_icon",
+								kind = "source",
+								source = "player_3",
+							},
+							visible = {
+								body = "state.bdi = state.bdi or get_mod(\"better_downed_indicators\")\
+local p = sources.player_3\
+visible = not (p and p.ability and p.ability.icon) and not (state.bdi and state.bdi.should_show(p))",
+								kind = "code",
+							},
+						},
+					},
+					id = "ability_placeholder_glyph",
+					label = "Ability Placeholder Glyph",
+					offset = {
+						-154,
+						151,
+					},
+					style = {
+						align = "center_center",
+						color = {
+							255,
+							255,
+							255,
+							255,
+						},
+						font_size = 32,
+						shadow = true,
+						size = {
+							82,
+							70,
+						},
+					},
+					type = "text",
+					values = {
+						mode = "fixed",
+						text = "",
 					},
 				},
 				{
@@ -3859,7 +4033,7 @@ end\
 								field = "ability.secondary.icon",
 								kind = "source",
 								options = {
-									mask = "talent_default_mask",
+									mask = "gradient_radial_invert",
 								},
 								source = "player_4",
 							},
@@ -3934,7 +4108,7 @@ end\
 												144,
 												5,
 											},
-											pct = 10,
+											pct = 1,
 										},
 										{
 											color = {
@@ -3943,7 +4117,7 @@ end\
 												170,
 												77,
 											},
-											pct = 25,
+											pct = 34,
 										},
 										{
 											color = {
@@ -4477,6 +4651,93 @@ end\
 				{
 					callbacks = {
 						value = {
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "ability.icon",
+												kind = "source",
+												source = "player_4",
+											},
+											op = "false",
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "ability_placeholder",
+					label = "Ability Placeholder",
+					offset = {
+						-154,
+						151,
+					},
+					style = {
+						color = {
+							102,
+							10,
+							10,
+							10,
+						},
+						size = {
+							82,
+							70,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/icons/talents/zealot_3/zealot_3_combat",
+					},
+				},
+				{
+					callbacks = {
+						value = {
+							text = {
+								field = "identity.text_icon",
+								kind = "source",
+								source = "player_4",
+							},
+							visible = {
+								body = "state.bdi = state.bdi or get_mod(\"better_downed_indicators\")\
+local p = sources.player_4\
+visible = not (p and p.ability and p.ability.icon) and not (state.bdi and state.bdi.should_show(p))",
+								kind = "code",
+							},
+						},
+					},
+					id = "ability_placeholder_glyph",
+					label = "Ability Placeholder Glyph",
+					offset = {
+						-154,
+						151,
+					},
+					style = {
+						align = "center_center",
+						color = {
+							255,
+							255,
+							255,
+							255,
+						},
+						font_size = 32,
+						shadow = true,
+						size = {
+							82,
+							70,
+						},
+					},
+					type = "text",
+					values = {
+						mode = "fixed",
+						text = "",
+					},
+				},
+				{
+					callbacks = {
+						value = {
 							material = {
 								field = "ability.icon",
 								kind = "source",
@@ -4778,6 +5039,6 @@ end\
 	},
 	kind = "folder",
 	label = "Player Panels (Full Set)",
-	mod_version = 14,
+	mod_version = 22,
 	summary = "Full set of compact player panels for slots 2, 3, and 4. Status icons (downed, netted, pounced and more) need Player State Indicators.",
 }

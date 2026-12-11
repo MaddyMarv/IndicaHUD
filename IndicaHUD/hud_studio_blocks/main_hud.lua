@@ -1429,7 +1429,7 @@ return {
 												144,
 												5,
 											},
-											pct = 10,
+											pct = 1,
 										},
 										{
 											color = {
@@ -1438,7 +1438,7 @@ return {
 												170,
 												77,
 											},
-											pct = 25,
+											pct = 34,
 										},
 										{
 											color = {
@@ -1655,14 +1655,41 @@ return {
 					callbacks = {
 						value = {
 							color = {
-								body = "local red = {255, 255, 000, 000}\
-local white = {255 , 122, 226, 221}\
-if sources.player_spectated.equipment.progress_percent_to_reload_finish >= 100 then\
-    color = red\
-else\
-    color = white\
-end",
-								kind = "code",
+								kind = "thresholds",
+								thresholds = {
+									current = {
+										field = "equipment.progress_percent_to_reload_finish",
+										kind = "source",
+										source = "player_spectated",
+										value = 0,
+									},
+									list = {
+										{
+											color = {
+												255,
+												122,
+												226,
+												221,
+											},
+											pct = 0,
+										},
+										{
+											color = {
+												255,
+												255,
+												0,
+												0,
+											},
+											pct = 100,
+										},
+									},
+									max = {
+										kind = "fixed",
+										value = 100,
+									},
+									mirror = false,
+									scale = "percent",
+								},
 							},
 							current = {
 								field = "equipment.progress_percent_to_reload_animation_finish",
@@ -2575,6 +2602,6 @@ end",
 	},
 	kind = "folder",
 	label = "Main HUD (Full Set)",
-	mod_version = 16,
+	mod_version = 19,
 	summary = "Full main HUD with health, toughness, and combat info.",
 }

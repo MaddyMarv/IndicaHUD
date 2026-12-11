@@ -15,7 +15,7 @@ return {
 	library_label = "Combat & Ammo Info",
 	localizations = {},
 	member_id = "Main_hud_info_for_me",
-	mod_version = 14,
+	mod_version = 17,
 	name = "main_hud_info_for_me",
 	nodes = {
 		{
@@ -952,7 +952,7 @@ return {
 										144,
 										5,
 									},
-									pct = 10,
+									pct = 1,
 								},
 								{
 									color = {
@@ -961,7 +961,7 @@ return {
 										170,
 										77,
 									},
-									pct = 25,
+									pct = 34,
 								},
 								{
 									color = {
@@ -1178,14 +1178,41 @@ return {
 			callbacks = {
 				value = {
 					color = {
-						body = "local red = {255, 255, 000, 000}\
-local white = {255 , 122, 226, 221}\
-if sources.player_spectated.equipment.progress_percent_to_reload_finish >= 100 then\
-    color = red\
-else\
-    color = white\
-end",
-						kind = "code",
+						kind = "thresholds",
+						thresholds = {
+							current = {
+								field = "equipment.progress_percent_to_reload_finish",
+								kind = "source",
+								source = "player_spectated",
+								value = 0,
+							},
+							list = {
+								{
+									color = {
+										255,
+										122,
+										226,
+										221,
+									},
+									pct = 0,
+								},
+								{
+									color = {
+										255,
+										255,
+										0,
+										0,
+									},
+									pct = 100,
+								},
+							},
+							max = {
+								kind = "fixed",
+								value = 100,
+							},
+							mirror = false,
+							scale = "percent",
+						},
 					},
 					current = {
 						field = "equipment.progress_percent_to_reload_animation_finish",
