@@ -19,6 +19,28 @@ return {
 			name = "compact_player_panel_2",
 			nodes = {
 				{
+					id = "rect_6",
+					label = "Backing Color",
+					offset = {
+						-70,
+						173,
+					},
+					style = {
+						color = {
+							128,
+							11,
+							28,
+							12,
+						},
+						size = {
+							114,
+							26,
+						},
+					},
+					type = "rect",
+					values = {},
+				},
+				{
 					callbacks = {
 						value = {
 							color = {
@@ -1590,6 +1612,28 @@ end\
 			name = "compact_player_panel_3",
 			nodes = {
 				{
+					id = "rect_6",
+					label = "Backing Color",
+					offset = {
+						-70,
+						173,
+					},
+					style = {
+						color = {
+							128,
+							11,
+							28,
+							12,
+						},
+						size = {
+							114,
+							26,
+						},
+					},
+					type = "rect",
+					values = {},
+				},
+				{
 					callbacks = {
 						value = {
 							color = {
@@ -3160,6 +3204,28 @@ end\
 			name = "compact_player_panel_4",
 			nodes = {
 				{
+					id = "rect_6",
+					label = "Backing Color",
+					offset = {
+						-70,
+						173,
+					},
+					style = {
+						color = {
+							128,
+							11,
+							28,
+							12,
+						},
+						size = {
+							114,
+							26,
+						},
+					},
+					type = "rect",
+					values = {},
+				},
+				{
 					callbacks = {
 						value = {
 							color = {
@@ -4712,6 +4778,6 @@ end\
 	},
 	kind = "folder",
 	label = "Player Panels (Full Set)",
-	mod_version = 13,
+	mod_version = 14,
 	summary = "Full set of compact player panels for slots 2, 3, and 4. Status icons (downed, netted, pounced and more) need Player State Indicators.",
 }

@@ -14,9 +14,31 @@ return {
 	library_label = "Compact Player Panel",
 	localizations = {},
 	member_id = "compact_player_panel",
-	mod_version = 7,
+	mod_version = 8,
 	name = "compact_player_panel",
 	nodes = {
+		{
+			id = "rect_6",
+			label = "Backing Color",
+			offset = {
+				-70,
+				173,
+			},
+			style = {
+				color = {
+					128,
+					11,
+					28,
+					12,
+				},
+				size = {
+					114,
+					26,
+				},
+			},
+			type = "rect",
+			values = {},
+		},
 		{
 			callbacks = {
 				value = {
