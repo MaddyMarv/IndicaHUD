@@ -15,7 +15,7 @@ return {
 	library_label = "Combat & Ammo Info",
 	localizations = {},
 	member_id = "Main_hud_info_for_me",
-	mod_version = 17,
+	mod_version = 20,
 	name = "main_hud_info_for_me",
 	nodes = {
 		{
@@ -154,7 +154,7 @@ return {
 			id = "ranged_reserve",
 			label = "Ranged Reserve",
 			offset = {
-				487,
+				484,
 				210,
 			},
 			style = {
@@ -314,7 +314,7 @@ return {
 			id = "ranged_mag",
 			label = "Ranged Mag",
 			offset = {
-				458,
+				455,
 				192,
 			},
 			style = {
@@ -846,7 +846,7 @@ return {
 			id = "rect_4",
 			label = "Pocketable Icon",
 			offset = {
-				349,
+				343,
 				199,
 			},
 			style = {
@@ -903,8 +903,8 @@ return {
 			id = "pocketable_icon",
 			label = "Stimm Icon",
 			offset = {
-				326,
-				202,
+				323,
+				201,
 			},
 			style = {
 				color = {
@@ -921,6 +921,101 @@ return {
 			type = "rect",
 			values = {
 				material = "content/ui/materials/icons/pocketables/hud/small/party_syringe_ability",
+			},
+		},
+		{
+			callbacks = {
+				value = {
+					color = {
+						kind = "fixed",
+					},
+					material = {
+						field = "blitz.icon",
+						kind = "source",
+						source = "player_spectated",
+					},
+					visible = {
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "blitz.is_equipped",
+										kind = "source",
+										source = "player_spectated",
+									},
+									op = "true",
+								},
+								{
+									join = "and",
+									lhs = {
+										field = "blitz.uses_charges",
+										kind = "source",
+										source = "player_spectated",
+									},
+									op = "true",
+								},
+								{
+									join = "or",
+									lhs = {
+										field = "blitz.count_percent",
+										kind = "source",
+										source = "player_spectated",
+									},
+									op = "<",
+									rhs = {
+										kind = "fixed",
+										value = 25,
+									},
+								},
+								{
+									join = "and",
+									lhs = {
+										field = "blitz.uses_charges",
+										kind = "source",
+										source = "player_spectated",
+									},
+									op = "true",
+								},
+							},
+						},
+						kind = "conditions",
+					},
+				},
+			},
+			classes = {
+				adamant = true,
+				broker = true,
+				cryptic = true,
+				ogryn = true,
+				psyker = true,
+				veteran = true,
+				zealot = true,
+			},
+			id = "blitz_icon",
+			label = "Blitz Icon",
+			offset = {
+				473,
+				196,
+			},
+			style = {
+				color = {
+					255,
+					255,
+					255,
+					255,
+				},
+				size = {
+					31,
+					30,
+				},
+			},
+			type = "rect",
+			values = {
+				clip_amount = 100,
+				clip_mode = "clip_left_center",
+				material = "content/ui/materials/hud/icons/party_throwable",
+				rotation = 0,
 			},
 		},
 		{
@@ -1052,11 +1147,11 @@ return {
 			id = "nades",
 			label = "Blitz Count",
 			offset = {
-				486,
+				445,
 				210,
 			},
 			style = {
-				align = "top_left",
+				align = "top_right",
 				color = {
 					255,
 					214,
@@ -1077,101 +1172,6 @@ return {
 				mode = "fixed",
 				mode2 = "fixed",
 				value_mode = "chain",
-			},
-		},
-		{
-			callbacks = {
-				value = {
-					color = {
-						kind = "fixed",
-					},
-					material = {
-						field = "blitz.icon",
-						kind = "source",
-						source = "player_spectated",
-					},
-					visible = {
-						conditions = {
-							rows = {
-								{
-									join = "and",
-									lhs = {
-										field = "blitz.is_equipped",
-										kind = "source",
-										source = "player_spectated",
-									},
-									op = "true",
-								},
-								{
-									join = "and",
-									lhs = {
-										field = "blitz.uses_charges",
-										kind = "source",
-										source = "player_spectated",
-									},
-									op = "true",
-								},
-								{
-									join = "or",
-									lhs = {
-										field = "blitz.count_percent",
-										kind = "source",
-										source = "player_spectated",
-									},
-									op = "<",
-									rhs = {
-										kind = "fixed",
-										value = 25,
-									},
-								},
-								{
-									join = "and",
-									lhs = {
-										field = "blitz.uses_charges",
-										kind = "source",
-										source = "player_spectated",
-									},
-									op = "true",
-								},
-							},
-						},
-						kind = "conditions",
-					},
-				},
-			},
-			classes = {
-				adamant = true,
-				broker = true,
-				cryptic = true,
-				ogryn = true,
-				psyker = true,
-				veteran = true,
-				zealot = true,
-			},
-			id = "blitz_icon",
-			label = "Blitz Icon",
-			offset = {
-				456,
-				194,
-			},
-			style = {
-				color = {
-					255,
-					255,
-					255,
-					255,
-				},
-				size = {
-					31,
-					30,
-				},
-			},
-			type = "rect",
-			values = {
-				clip_amount = 100,
-				clip_mode = "clip_center",
-				material = "content/ui/materials/hud/icons/party_throwable",
-				rotation = 0,
 			},
 		},
 		{
@@ -1229,7 +1229,7 @@ return {
 			id = "progress_bar_1",
 			label = "Reload Bar",
 			offset = {
-				503,
+				500,
 				182,
 			},
 			style = {
@@ -1268,7 +1268,7 @@ return {
 			id = "text_1",
 			label = "Reload Timer",
 			offset = {
-				519,
+				516,
 				166,
 			},
 			style = {
