@@ -15,7 +15,7 @@ return {
 	library_label = "Combat & Ammo Info",
 	localizations = {},
 	member_id = "Main_hud_info_for_me",
-	mod_version = 20,
+	mod_version = 22,
 	name = "main_hud_info_for_me",
 	nodes = {
 		{
@@ -904,7 +904,7 @@ return {
 			label = "Stimm Icon",
 			offset = {
 				323,
-				201,
+				202,
 			},
 			style = {
 				color = {
@@ -995,7 +995,7 @@ return {
 			id = "blitz_icon",
 			label = "Blitz Icon",
 			offset = {
-				473,
+				470,
 				196,
 			},
 			style = {
@@ -1147,7 +1147,7 @@ return {
 			id = "nades",
 			label = "Blitz Count",
 			offset = {
-				445,
+				442,
 				210,
 			},
 			style = {

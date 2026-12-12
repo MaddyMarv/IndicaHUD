@@ -1371,7 +1371,7 @@ return {
 					label = "Stimm Icon",
 					offset = {
 						323,
-						201,
+						202,
 					},
 					style = {
 						color = {
@@ -1462,7 +1462,7 @@ return {
 					id = "blitz_icon",
 					label = "Blitz Icon",
 					offset = {
-						473,
+						470,
 						196,
 					},
 					style = {
@@ -1614,7 +1614,7 @@ return {
 					id = "nades",
 					label = "Blitz Count",
 					offset = {
-						445,
+						442,
 						210,
 					},
 					style = {
@@ -2592,6 +2592,6 @@ return {
 	},
 	kind = "folder",
 	label = "Main HUD (Full Set)",
-	mod_version = 23,
+	mod_version = 25,
 	summary = "Full main HUD with health, toughness, and combat info.",
 }
