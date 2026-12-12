@@ -1589,24 +1589,18 @@ visible = state.bdi and state.bdi.should_show(sources.player_2)",
 			save_name = "compact_player_panel_2",
 			screen_anchor = "bottom",
 			shift = {
-				body = "local function is_human(p)\
-    return p and p.state and p.state.exists and not p.state.bot\
+				body = "local p2, p3, p4 = sources.player_2, sources.player_3, sources.player_4\
+local h2 = p2 and p2.state and p2.state.exists and not p2.state.bot\
+local h3 = p3 and p3.state and p3.state.exists and not p3.state.bot\
+local h4 = p4 and p4.state and p4.state.exists and not p4.state.bot\
+local count = (h2 and 1 or 0) + (h3 and 1 or 0) + (h4 and 1 or 0)\
+local dx = count == 1 and 234 or count == 2 and 117 or 0\
+local c = state.center\
+if not c or c[1] ~= dx then\
+\9c = { dx, 0 }\
+\9state.center = c\
 end\
-\
-local p2 = is_human(sources.player_2)\
-local p3 = is_human(sources.player_3)\
-local p4 = is_human(sources.player_4)\
-\
-local count = (p2 and 1 or 0) + (p3 and 1 or 0) + (p4 and 1 or 0)\
-\
-if count == 1 then\
-    shift = { 234, 0 }\
-elseif count == 2 then\
-    shift = { 117, 0 }\
-else\
-    shift = { 0, 0 }\
-end\
-",
+shift = c",
 				kind = "code",
 			},
 			variables = {
@@ -3266,26 +3260,18 @@ visible = state.bdi and state.bdi.should_show(sources.player_3)",
 			save_name = "compact_player_panel_3",
 			screen_anchor = "bottom",
 			shift = {
-				body = "local function is_human(p)\
-    return p and p.state and p.state.exists and not p.state.bot\
+				body = "local p2, p3, p4 = sources.player_2, sources.player_3, sources.player_4\
+local h2 = p2 and p2.state and p2.state.exists and not p2.state.bot\
+local h3 = p3 and p3.state and p3.state.exists and not p3.state.bot\
+local h4 = p4 and p4.state and p4.state.exists and not p4.state.bot\
+local count = (h2 and 1 or 0) + (h3 and 1 or 0) + (h4 and 1 or 0)\
+local dx = count == 2 and (h2 and 117 or -117) or 0\
+local c = state.center\
+if not c or c[1] ~= dx then\
+\9c = { dx, 0 }\
+\9state.center = c\
 end\
-\
-local p2 = is_human(sources.player_2)\
-local p3 = is_human(sources.player_3)\
-local p4 = is_human(sources.player_4)\
-\
-local count = (p2 and 1 or 0) + (p3 and 1 or 0) + (p4 and 1 or 0)\
-\
-if count == 2 then\
-    if p2 then\
-        shift = { 117, 0 }\
-    else\
-        shift = { -117, 0 }\
-    end\
-else\
-    shift = { 0, 0 }\
-end\
-",
+shift = c",
 				kind = "code",
 			},
 			variables = {
@@ -4945,24 +4931,18 @@ visible = state.bdi and state.bdi.should_show(sources.player_4)",
 			save_name = "compact_player_panel_4",
 			screen_anchor = "bottom",
 			shift = {
-				body = "local function is_human(p)\
-    return p and p.state and p.state.exists and not p.state.bot\
+				body = "local p2, p3, p4 = sources.player_2, sources.player_3, sources.player_4\
+local h2 = p2 and p2.state and p2.state.exists and not p2.state.bot\
+local h3 = p3 and p3.state and p3.state.exists and not p3.state.bot\
+local h4 = p4 and p4.state and p4.state.exists and not p4.state.bot\
+local count = (h2 and 1 or 0) + (h3 and 1 or 0) + (h4 and 1 or 0)\
+local dx = count == 1 and -234 or count == 2 and -117 or 0\
+local c = state.center\
+if not c or c[1] ~= dx then\
+\9c = { dx, 0 }\
+\9state.center = c\
 end\
-\
-local p2 = is_human(sources.player_2)\
-local p3 = is_human(sources.player_3)\
-local p4 = is_human(sources.player_4)\
-\
-local count = (p2 and 1 or 0) + (p3 and 1 or 0) + (p4 and 1 or 0)\
-\
-if count == 1 then\
-    shift = { -234, 0 }\
-elseif count == 2 then\
-    shift = { -117, 0 }\
-else\
-    shift = { 0, 0 }\
-end\
-",
+shift = c",
 				kind = "code",
 			},
 			variables = {
@@ -5039,6 +5019,6 @@ end\
 	},
 	kind = "folder",
 	label = "Player Panels (Full Set)",
-	mod_version = 22,
+	mod_version = 23,
 	summary = "Full set of compact player panels for slots 2, 3, and 4. Status icons (downed, netted, pounced and more) need Player State Indicators.",
 }

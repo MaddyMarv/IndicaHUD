@@ -15,7 +15,7 @@ return {
 	library_label = "Hub Player 1",
 	localizations = {},
 	member_id = "player_1",
-	mod_version = 21,
+	mod_version = 22,
 	name = "player_1",
 	nodes = {
 		{
@@ -244,7 +244,6 @@ shift = c",
 local ab = p and p.ability\
 local has_ability = ab and (ab.is_equipped or (ab.secondary and ab.secondary.is_equipped))\
 local dx = has_ability and 0 or -62\
-local sec = ab and ab.secondary\
 local has_blitz = p and p.blitz and p.blitz.id\
 local dy = has_blitz and 0 or 22.5\
 local c = state.reflow_ClassInsignia\
@@ -905,7 +904,6 @@ shift = c",
 local ab = p and p.ability\
 local has_ability = ab and (ab.is_equipped or (ab.secondary and ab.secondary.is_equipped))\
 local dx = has_ability and 0 or -62\
-local sec = ab and ab.secondary\
 local has_blitz = p and p.blitz and p.blitz.id\
 local dy = has_blitz and 0 or 22.5\
 local c = state.reflow_InsigniaFrame\

@@ -1,16 +1,6 @@
 return {
 	blocks = {
 		{
-			classes = {
-				adamant = true,
-				broker = true,
-				cryptic = true,
-				dauntless = true,
-				ogryn = true,
-				psyker = true,
-				veteran = true,
-				zealot = true,
-			},
 			design_aspect = 1.7777777777777777,
 			design_hud_scale = 1,
 			design_resolution = {
@@ -2602,6 +2592,6 @@ return {
 	},
 	kind = "folder",
 	label = "Main HUD (Full Set)",
-	mod_version = 19,
+	mod_version = 20,
 	summary = "Full main HUD with health, toughness, and combat info.",
 }

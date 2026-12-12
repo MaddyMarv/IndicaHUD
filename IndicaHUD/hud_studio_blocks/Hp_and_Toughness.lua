@@ -1,14 +1,4 @@
 return {
-	classes = {
-		adamant = true,
-		broker = true,
-		cryptic = true,
-		dauntless = true,
-		ogryn = true,
-		psyker = true,
-		veteran = true,
-		zealot = true,
-	},
 	design_aspect = 1.7777777777777777,
 	design_hud_scale = 1,
 	design_resolution = {
@@ -25,7 +15,7 @@ return {
 	library_label = "Health & Toughness",
 	localizations = {},
 	member_id = "hp_and_toughness",
-	mod_version = 5,
+	mod_version = 6,
 	name = "hp_and_toughness",
 	nodes = {
 		{

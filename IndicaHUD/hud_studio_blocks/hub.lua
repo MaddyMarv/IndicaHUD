@@ -244,7 +244,6 @@ shift = c",
 local ab = p and p.ability\
 local has_ability = ab and (ab.is_equipped or (ab.secondary and ab.secondary.is_equipped))\
 local dx = has_ability and 0 or -62\
-local sec = ab and ab.secondary\
 local has_blitz = p and p.blitz and p.blitz.id\
 local dy = has_blitz and 0 or 22.5\
 local c = state.reflow_ClassInsignia\
@@ -905,7 +904,6 @@ shift = c",
 local ab = p and p.ability\
 local has_ability = ab and (ab.is_equipped or (ab.secondary and ab.secondary.is_equipped))\
 local dx = has_ability and 0 or -62\
-local sec = ab and ab.secondary\
 local has_blitz = p and p.blitz and p.blitz.id\
 local dy = has_blitz and 0 or 22.5\
 local c = state.reflow_InsigniaFrame\
@@ -1288,7 +1286,6 @@ shift = c",
 local ab = p and p.ability\
 local has_ability = ab and (ab.is_equipped or (ab.secondary and ab.secondary.is_equipped))\
 local dx = has_ability and 0 or -62\
-local sec = ab and ab.secondary\
 local has_blitz = p and p.blitz and p.blitz.id\
 local dy = has_blitz and 0 or 22.5\
 local c = state.reflow_ClassInsignia\
@@ -1949,7 +1946,6 @@ shift = c",
 local ab = p and p.ability\
 local has_ability = ab and (ab.is_equipped or (ab.secondary and ab.secondary.is_equipped))\
 local dx = has_ability and 0 or -62\
-local sec = ab and ab.secondary\
 local has_blitz = p and p.blitz and p.blitz.id\
 local dy = has_blitz and 0 or 22.5\
 local c = state.reflow_InsigniaFrame\
@@ -2085,23 +2081,18 @@ shift = c",
 			},
 			screen_anchor = "bottom_left",
 			shift = {
-				body = "local function is_human(p)\
-    return p and p.state and p.state.in_party and not p.state.bot\
+				body = "local p2, p3, p4 = sources.player_2, sources.player_3, sources.player_4\
+local h2 = p2 and p2.state and p2.state.in_party and not p2.state.bot\
+local h3 = p3 and p3.state and p3.state.in_party and not p3.state.bot\
+local h4 = p4 and p4.state and p4.state.in_party and not p4.state.bot\
+local count = (h2 and 1 or 0) + (h3 and 1 or 0) + (h4 and 1 or 0)\
+local dx = count == 1 and 311 or count == 2 and 155.5 or 0\
+local c = state.center\
+if not c or c[1] ~= dx then\
+\9c = { dx, 0 }\
+\9state.center = c\
 end\
-\
-local p2 = is_human(sources.player_2)\
-local p3 = is_human(sources.player_3)\
-local p4 = is_human(sources.player_4)\
-\
-local count = (p2 and 1 or 0) + (p3 and 1 or 0) + (p4 and 1 or 0)\
-\
-if count == 1 then\
-    shift = { 311, 0 }\
-elseif count == 2 then\
-    shift = { 155.5, 0 }\
-else\
-    shift = { 0, 0 }\
-end",
+shift = c",
 				kind = "code",
 			},
 			version = 9,
@@ -2353,7 +2344,6 @@ shift = c",
 local ab = p and p.ability\
 local has_ability = ab and (ab.is_equipped or (ab.secondary and ab.secondary.is_equipped))\
 local dx = has_ability and 0 or -62\
-local sec = ab and ab.secondary\
 local has_blitz = p and p.blitz and p.blitz.id\
 local dy = has_blitz and 0 or 22.5\
 local c = state.reflow_ClassInsignia\
@@ -3014,7 +3004,6 @@ shift = c",
 local ab = p and p.ability\
 local has_ability = ab and (ab.is_equipped or (ab.secondary and ab.secondary.is_equipped))\
 local dx = has_ability and 0 or -62\
-local sec = ab and ab.secondary\
 local has_blitz = p and p.blitz and p.blitz.id\
 local dy = has_blitz and 0 or 22.5\
 local c = state.reflow_InsigniaFrame\
@@ -3150,25 +3139,18 @@ shift = c",
 			},
 			screen_anchor = "bottom_left",
 			shift = {
-				body = "local function is_human(p)\
-    return p and p.state and p.state.in_party and not p.state.bot\
+				body = "local p2, p3, p4 = sources.player_2, sources.player_3, sources.player_4\
+local h2 = p2 and p2.state and p2.state.in_party and not p2.state.bot\
+local h3 = p3 and p3.state and p3.state.in_party and not p3.state.bot\
+local h4 = p4 and p4.state and p4.state.in_party and not p4.state.bot\
+local count = (h2 and 1 or 0) + (h3 and 1 or 0) + (h4 and 1 or 0)\
+local dx = count == 2 and (h2 and 155.5 or -155.5) or 0\
+local c = state.center\
+if not c or c[1] ~= dx then\
+\9c = { dx, 0 }\
+\9state.center = c\
 end\
-\
-local p2 = is_human(sources.player_2)\
-local p3 = is_human(sources.player_3)\
-local p4 = is_human(sources.player_4)\
-\
-local count = (p2 and 1 or 0) + (p3 and 1 or 0) + (p4 and 1 or 0)\
-\
-if count == 2 then\
-    if p2 then\
-        shift = { 155.5, 0 }\
-    else\
-        shift = { -155.5, 0 }\
-    end\
-else\
-    shift = { 0, 0 }\
-end",
+shift = c",
 				kind = "code",
 			},
 			version = 9,
@@ -3420,7 +3402,6 @@ shift = c",
 local ab = p and p.ability\
 local has_ability = ab and (ab.is_equipped or (ab.secondary and ab.secondary.is_equipped))\
 local dx = has_ability and 0 or -62\
-local sec = ab and ab.secondary\
 local has_blitz = p and p.blitz and p.blitz.id\
 local dy = has_blitz and 0 or 22.5\
 local c = state.reflow_ClassInsignia\
@@ -4081,7 +4062,6 @@ shift = c",
 local ab = p and p.ability\
 local has_ability = ab and (ab.is_equipped or (ab.secondary and ab.secondary.is_equipped))\
 local dx = has_ability and 0 or -62\
-local sec = ab and ab.secondary\
 local has_blitz = p and p.blitz and p.blitz.id\
 local dy = has_blitz and 0 or 22.5\
 local c = state.reflow_InsigniaFrame\
@@ -4217,24 +4197,18 @@ shift = c",
 			},
 			screen_anchor = "bottom_left",
 			shift = {
-				body = "local function is_human(p)\
-    return p and p.state and p.state.in_party and not p.state.bot\
+				body = "local p2, p3, p4 = sources.player_2, sources.player_3, sources.player_4\
+local h2 = p2 and p2.state and p2.state.in_party and not p2.state.bot\
+local h3 = p3 and p3.state and p3.state.in_party and not p3.state.bot\
+local h4 = p4 and p4.state and p4.state.in_party and not p4.state.bot\
+local count = (h2 and 1 or 0) + (h3 and 1 or 0) + (h4 and 1 or 0)\
+local dx = count == 1 and -311 or count == 2 and -155.5 or 0\
+local c = state.center\
+if not c or c[1] ~= dx then\
+\9c = { dx, 0 }\
+\9state.center = c\
 end\
-\
-local p2 = is_human(sources.player_2)\
-local p3 = is_human(sources.player_3)\
-local p4 = is_human(sources.player_4)\
-\
-local count = (p2 and 1 or 0) + (p3 and 1 or 0) + (p4 and 1 or 0)\
-\
-if count == 1 then\
-    shift = { -311, 0 }\
-elseif count == 2 then\
-    shift = { -155.5, 0 }\
-else\
-    shift = { 0, 0 }\
-end\
-",
+shift = c",
 				kind = "code",
 			},
 			version = 9,
@@ -4245,6 +4219,6 @@ end\
 	},
 	kind = "folder",
 	label = "Hub Portraits (Full Set)",
-	mod_version = 12,
+	mod_version = 13,
 	summary = "Mourningstar hub frames and portraits for you and your team.",
 }
