@@ -15,7 +15,7 @@ return {
 	library_label = "Health & Toughness",
 	localizations = {},
 	member_id = "hp_and_toughness",
-	mod_version = 6,
+	mod_version = 7,
 	name = "hp_and_toughness",
 	nodes = {
 		{
@@ -198,9 +198,34 @@ return {
 			callbacks = {
 				value = {
 					color = {
-						field = "status.toughness_color",
-						kind = "source",
-						source = "player_spectated",
+						kind = "thresholds",
+						thresholds = {
+							list = {
+								{
+									color = {
+										255,
+										120,
+										220,
+										255,
+									},
+									pct = 0,
+								},
+								{
+									color = {
+										255,
+										237,
+										170,
+										17,
+									},
+									pct = 101,
+								},
+							},
+							mirror = {
+								current = "current",
+								max = "max",
+							},
+							scale = "percent",
+						},
 					},
 					current = {
 						field = "status.toughness_percent",
