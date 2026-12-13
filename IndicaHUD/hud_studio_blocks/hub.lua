@@ -368,6 +368,22 @@ end\
 shift = c",
 								kind = "code",
 							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "ability.is_equipped",
+												kind = "source",
+												source = "player_1",
+											},
+											op = "true",
+										},
+									},
+								},
+								kind = "conditions",
+							},
 						},
 					},
 					id = "ability_icon_2",
@@ -393,6 +409,66 @@ shift = c",
 						clip_amount = 100,
 						clip_mode = "clip_center",
 					},
+				},
+				{
+					callbacks = {
+						value = {
+							material = {
+								field = "ability.secondary.icon",
+								kind = "source",
+								options = {
+									fill_behaviour = "full",
+									mask = "hexagon",
+								},
+								source = "player_1",
+							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "ability.is_equipped",
+												kind = "source",
+												source = "player_1",
+											},
+											op = "false",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "ability.secondary.is_equipped",
+												kind = "source",
+												source = "player_1",
+											},
+											op = "true",
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "icon_ability_solo",
+					label = "Solo Second Ability Icon",
+					offset = {
+						-869.5,
+						253,
+					},
+					style = {
+						color = {
+							255,
+							255,
+							255,
+							255,
+						},
+						size = {
+							70,
+							61,
+						},
+					},
+					type = "rect",
+					values = {},
 				},
 				{
 					callbacks = {
@@ -481,6 +557,24 @@ shift = c",
 											},
 											op = "false",
 										},
+										{
+											join = "or",
+											lhs = {
+												field = "ability.is_equipped",
+												kind = "source",
+												source = "player_1",
+											},
+											op = "false",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "ability.secondary.is_equipped",
+												kind = "source",
+												source = "player_1",
+											},
+											op = "true",
+										},
 									},
 								},
 								kind = "conditions",
@@ -537,6 +631,24 @@ shift = c",
 												source = "player_1",
 											},
 											op = "false",
+										},
+										{
+											join = "or",
+											lhs = {
+												field = "ability.is_equipped",
+												kind = "source",
+												source = "player_1",
+											},
+											op = "false",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "ability.secondary.is_equipped",
+												kind = "source",
+												source = "player_1",
+											},
+											op = "true",
 										},
 									},
 								},
@@ -760,6 +872,15 @@ shift = c",
 											},
 											op = "true",
 										},
+										{
+											join = "and",
+											lhs = {
+												field = "ability.is_equipped",
+												kind = "source",
+												source = "player_1",
+											},
+											op = "true",
+										},
 									},
 								},
 								kind = "conditions",
@@ -803,6 +924,15 @@ shift = c",
 											join = "and",
 											lhs = {
 												field = "ability.secondary.is_equipped",
+												kind = "source",
+												source = "player_1",
+											},
+											op = "true",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "ability.is_equipped",
 												kind = "source",
 												source = "player_1",
 											},
@@ -1410,6 +1540,22 @@ end\
 shift = c",
 								kind = "code",
 							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "ability.is_equipped",
+												kind = "source",
+												source = "player_2",
+											},
+											op = "true",
+										},
+									},
+								},
+								kind = "conditions",
+							},
 						},
 					},
 					id = "ability_icon_2",
@@ -1435,6 +1581,66 @@ shift = c",
 						clip_amount = 100,
 						clip_mode = "clip_center",
 					},
+				},
+				{
+					callbacks = {
+						value = {
+							material = {
+								field = "ability.secondary.icon",
+								kind = "source",
+								options = {
+									fill_behaviour = "full",
+									mask = "hexagon",
+								},
+								source = "player_2",
+							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "ability.is_equipped",
+												kind = "source",
+												source = "player_2",
+											},
+											op = "false",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "ability.secondary.is_equipped",
+												kind = "source",
+												source = "player_2",
+											},
+											op = "true",
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "icon_ability_solo",
+					label = "Solo Second Ability Icon",
+					offset = {
+						-869.5,
+						253,
+					},
+					style = {
+						color = {
+							255,
+							255,
+							255,
+							255,
+						},
+						size = {
+							70,
+							61,
+						},
+					},
+					type = "rect",
+					values = {},
 				},
 				{
 					callbacks = {
@@ -1523,6 +1729,24 @@ shift = c",
 											},
 											op = "false",
 										},
+										{
+											join = "or",
+											lhs = {
+												field = "ability.is_equipped",
+												kind = "source",
+												source = "player_2",
+											},
+											op = "false",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "ability.secondary.is_equipped",
+												kind = "source",
+												source = "player_2",
+											},
+											op = "true",
+										},
 									},
 								},
 								kind = "conditions",
@@ -1579,6 +1803,24 @@ shift = c",
 												source = "player_2",
 											},
 											op = "false",
+										},
+										{
+											join = "or",
+											lhs = {
+												field = "ability.is_equipped",
+												kind = "source",
+												source = "player_2",
+											},
+											op = "false",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "ability.secondary.is_equipped",
+												kind = "source",
+												source = "player_2",
+											},
+											op = "true",
 										},
 									},
 								},
@@ -1802,6 +2044,15 @@ shift = c",
 											},
 											op = "true",
 										},
+										{
+											join = "and",
+											lhs = {
+												field = "ability.is_equipped",
+												kind = "source",
+												source = "player_2",
+											},
+											op = "true",
+										},
 									},
 								},
 								kind = "conditions",
@@ -1845,6 +2096,15 @@ shift = c",
 											join = "and",
 											lhs = {
 												field = "ability.secondary.is_equipped",
+												kind = "source",
+												source = "player_2",
+											},
+											op = "true",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "ability.is_equipped",
 												kind = "source",
 												source = "player_2",
 											},
@@ -2468,6 +2728,22 @@ end\
 shift = c",
 								kind = "code",
 							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "ability.is_equipped",
+												kind = "source",
+												source = "player_3",
+											},
+											op = "true",
+										},
+									},
+								},
+								kind = "conditions",
+							},
 						},
 					},
 					id = "ability_icon_2",
@@ -2493,6 +2769,66 @@ shift = c",
 						clip_amount = 100,
 						clip_mode = "clip_center",
 					},
+				},
+				{
+					callbacks = {
+						value = {
+							material = {
+								field = "ability.secondary.icon",
+								kind = "source",
+								options = {
+									fill_behaviour = "full",
+									mask = "hexagon",
+								},
+								source = "player_3",
+							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "ability.is_equipped",
+												kind = "source",
+												source = "player_3",
+											},
+											op = "false",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "ability.secondary.is_equipped",
+												kind = "source",
+												source = "player_3",
+											},
+											op = "true",
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "icon_ability_solo",
+					label = "Solo Second Ability Icon",
+					offset = {
+						-869.5,
+						253,
+					},
+					style = {
+						color = {
+							255,
+							255,
+							255,
+							255,
+						},
+						size = {
+							70,
+							61,
+						},
+					},
+					type = "rect",
+					values = {},
 				},
 				{
 					callbacks = {
@@ -2581,6 +2917,24 @@ shift = c",
 											},
 											op = "false",
 										},
+										{
+											join = "or",
+											lhs = {
+												field = "ability.is_equipped",
+												kind = "source",
+												source = "player_3",
+											},
+											op = "false",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "ability.secondary.is_equipped",
+												kind = "source",
+												source = "player_3",
+											},
+											op = "true",
+										},
 									},
 								},
 								kind = "conditions",
@@ -2637,6 +2991,24 @@ shift = c",
 												source = "player_3",
 											},
 											op = "false",
+										},
+										{
+											join = "or",
+											lhs = {
+												field = "ability.is_equipped",
+												kind = "source",
+												source = "player_3",
+											},
+											op = "false",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "ability.secondary.is_equipped",
+												kind = "source",
+												source = "player_3",
+											},
+											op = "true",
 										},
 									},
 								},
@@ -2860,6 +3232,15 @@ shift = c",
 											},
 											op = "true",
 										},
+										{
+											join = "and",
+											lhs = {
+												field = "ability.is_equipped",
+												kind = "source",
+												source = "player_3",
+											},
+											op = "true",
+										},
 									},
 								},
 								kind = "conditions",
@@ -2903,6 +3284,15 @@ shift = c",
 											join = "and",
 											lhs = {
 												field = "ability.secondary.is_equipped",
+												kind = "source",
+												source = "player_3",
+											},
+											op = "true",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "ability.is_equipped",
 												kind = "source",
 												source = "player_3",
 											},
@@ -3526,6 +3916,22 @@ end\
 shift = c",
 								kind = "code",
 							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "ability.is_equipped",
+												kind = "source",
+												source = "player_4",
+											},
+											op = "true",
+										},
+									},
+								},
+								kind = "conditions",
+							},
 						},
 					},
 					id = "ability_icon_2",
@@ -3551,6 +3957,66 @@ shift = c",
 						clip_amount = 100,
 						clip_mode = "clip_center",
 					},
+				},
+				{
+					callbacks = {
+						value = {
+							material = {
+								field = "ability.secondary.icon",
+								kind = "source",
+								options = {
+									fill_behaviour = "full",
+									mask = "hexagon",
+								},
+								source = "player_4",
+							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "ability.is_equipped",
+												kind = "source",
+												source = "player_4",
+											},
+											op = "false",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "ability.secondary.is_equipped",
+												kind = "source",
+												source = "player_4",
+											},
+											op = "true",
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "icon_ability_solo",
+					label = "Solo Second Ability Icon",
+					offset = {
+						-869.5,
+						253,
+					},
+					style = {
+						color = {
+							255,
+							255,
+							255,
+							255,
+						},
+						size = {
+							70,
+							61,
+						},
+					},
+					type = "rect",
+					values = {},
 				},
 				{
 					callbacks = {
@@ -3639,6 +4105,24 @@ shift = c",
 											},
 											op = "false",
 										},
+										{
+											join = "or",
+											lhs = {
+												field = "ability.is_equipped",
+												kind = "source",
+												source = "player_4",
+											},
+											op = "false",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "ability.secondary.is_equipped",
+												kind = "source",
+												source = "player_4",
+											},
+											op = "true",
+										},
 									},
 								},
 								kind = "conditions",
@@ -3695,6 +4179,24 @@ shift = c",
 												source = "player_4",
 											},
 											op = "false",
+										},
+										{
+											join = "or",
+											lhs = {
+												field = "ability.is_equipped",
+												kind = "source",
+												source = "player_4",
+											},
+											op = "false",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "ability.secondary.is_equipped",
+												kind = "source",
+												source = "player_4",
+											},
+											op = "true",
 										},
 									},
 								},
@@ -3918,6 +4420,15 @@ shift = c",
 											},
 											op = "true",
 										},
+										{
+											join = "and",
+											lhs = {
+												field = "ability.is_equipped",
+												kind = "source",
+												source = "player_4",
+											},
+											op = "true",
+										},
 									},
 								},
 								kind = "conditions",
@@ -3961,6 +4472,15 @@ shift = c",
 											join = "and",
 											lhs = {
 												field = "ability.secondary.is_equipped",
+												kind = "source",
+												source = "player_4",
+											},
+											op = "true",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "ability.is_equipped",
 												kind = "source",
 												source = "player_4",
 											},
@@ -4219,6 +4739,6 @@ shift = c",
 	},
 	kind = "folder",
 	label = "Hub Portraits (Full Set)",
-	mod_version = 13,
+	mod_version = 14,
 	summary = "Mourningstar hub frames and portraits for you and your team.",
 }
