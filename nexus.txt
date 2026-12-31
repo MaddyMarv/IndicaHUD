@@ -48,5 +48,8 @@ IndicaHUD has no combat ability icon of its own, so use [url=https://www.nexusmo
 [b]Mod Settings / Commands:[/b]
 [spoiler][font=monospace]/indicahud[/font] - Show instructions for using IndicaHUD with HUD Studio.[/spoiler]
 
+[b]Credits:[/b]
+Wobin - the Weapons block is based on [url=https://www.nexusmods.com/warhammer40kdarktide/mods/663]A La Mode[/url].
+
 [b]Links:[/b]
 [url=https://github.com/MaddyMarv/IndicaHUD]Source Code[/url] | [url=https://www.nexusmods.com/profile/indicabunny]Nexus Mods Profile[/url] | [url=https://ko-fi.com/indicabunny]Support Me on Ko-fi[/url]

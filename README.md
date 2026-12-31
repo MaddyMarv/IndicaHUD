@@ -49,4 +49,6 @@ IndicaHUD has no combat ability icon of its own, so use [Combat Ability Timers](
 - `/indicahud` - Show instructions for using IndicaHUD with HUD Studio.
 </details>
 
+**Credits:** Wobin - the Weapons block is based on [A La Mode](https://www.nexusmods.com/warhammer40kdarktide/mods/663).
+
 🔗 **Links:** [Source Code](https://github.com/MaddyMarv/IndicaHUD) | [Nexus Mods Profile](https://www.nexusmods.com/profile/indicabunny) | [Support Me on Ko-fi](https://ko-fi.com/indicabunny)
