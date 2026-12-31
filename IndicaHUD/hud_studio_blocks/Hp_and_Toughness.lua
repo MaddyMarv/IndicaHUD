@@ -6,6 +6,7 @@ return {
 		1440,
 	},
 	gamemodes = {
+		expedition = true,
 		meatgrinder = true,
 		mission = true,
 	},
@@ -15,30 +16,195 @@ return {
 	library_label = "Health & Toughness",
 	localizations = {},
 	member_id = "hp_and_toughness",
-	mod_version = 7,
+	mod_version = 9,
 	name = "hp_and_toughness",
 	nodes = {
+		{
+			id = "deco_shade_1",
+			label = "Soft Shade 1",
+			offset = {
+				-162,
+				165,
+			},
+			style = {
+				color = {
+					100,
+					15,
+					12,
+					9,
+				},
+				size = {
+					230,
+					41,
+				},
+			},
+			type = "rect",
+			values = {
+				material = "content/ui/materials/masks/gradient_radial",
+			},
+		},
+		{
+			id = "deco_shade_2",
+			label = "Soft Shade 2",
+			offset = {
+				-112,
+				165,
+			},
+			style = {
+				color = {
+					100,
+					15,
+					12,
+					9,
+				},
+				size = {
+					230,
+					41,
+				},
+			},
+			type = "rect",
+			values = {
+				material = "content/ui/materials/masks/gradient_radial",
+			},
+		},
+		{
+			id = "deco_shade_3",
+			label = "Soft Shade 3",
+			offset = {
+				-62,
+				165,
+			},
+			style = {
+				color = {
+					100,
+					15,
+					12,
+					9,
+				},
+				size = {
+					230,
+					41,
+				},
+			},
+			type = "rect",
+			values = {
+				material = "content/ui/materials/masks/gradient_radial",
+			},
+		},
+		{
+			id = "deco_shade_4",
+			label = "Soft Shade 4",
+			offset = {
+				-12,
+				165,
+			},
+			style = {
+				color = {
+					100,
+					15,
+					12,
+					9,
+				},
+				size = {
+					230,
+					41,
+				},
+			},
+			type = "rect",
+			values = {
+				material = "content/ui/materials/masks/gradient_radial",
+			},
+		},
 		{
 			id = "rect_6",
 			label = "Backing Color",
 			offset = {
-				-76,
-				173,
+				-71.75,
+				172.75,
 			},
 			style = {
 				color = {
 					128,
-					11,
-					28,
+					15,
 					12,
+					9,
 				},
 				size = {
-					207,
-					26,
+					199.5,
+					26.25,
 				},
 			},
 			type = "rect",
 			values = {},
+		},
+		{
+			callbacks = {
+				value = {
+					segments = {
+						field = "status.wounds_max",
+						kind = "source",
+						source = "player_spectated",
+					},
+				},
+			},
+			id = "health_frame",
+			label = "Health Segment Frame",
+			offset = {
+				-71.75,
+				189.25,
+			},
+			style = {
+				bg_color = {
+					0,
+					0,
+					0,
+					0,
+				},
+				color = {
+					255,
+					111,
+					125,
+					103,
+				},
+				fill_shadow_color = {
+					255,
+					0,
+					0,
+					0,
+				},
+				size = {
+					199.5,
+					9.75,
+				},
+				thresholds = {
+					{
+						color = {
+							255,
+							243,
+							87,
+							87,
+						},
+						pct = 0,
+					},
+					{
+						color = {
+							255,
+							245,
+							245,
+							245,
+						},
+						pct = 25,
+					},
+				},
+				transition = {
+					fade_in = 0.20000000000000001,
+				},
+			},
+			type = "progress_bar",
+			values = {
+				current = 100,
+				max = 100,
+			},
 		},
 		{
 			callbacks = {
@@ -65,15 +231,15 @@ return {
 			id = "health_bar",
 			label = "Health Bar",
 			offset = {
-				-76,
-				189,
+				-71,
+				190,
 			},
 			style = {
 				bg_color = {
-					140,
-					0,
-					0,
-					0,
+					255,
+					30,
+					26,
+					22,
 				},
 				color = {
 					255,
@@ -87,9 +253,10 @@ return {
 					0,
 					0,
 				},
+				segment_gap = 4.5,
 				size = {
-					207,
-					10,
+					198,
+					8.25,
 				},
 				thresholds = {
 					{
@@ -145,8 +312,8 @@ return {
 			id = "corruption_bar",
 			label = "Corruption Bar",
 			offset = {
-				-76,
-				189,
+				-71,
+				190,
 			},
 			style = {
 				bg_color = {
@@ -168,10 +335,10 @@ return {
 					0,
 				},
 				orientation = "right_left",
-				segment_gap = 3,
+				segment_gap = 4.5,
 				size = {
-					207,
-					10,
+					198,
+					8.25,
 				},
 				thresholds = {
 					{
@@ -196,6 +363,40 @@ return {
 		},
 		{
 			callbacks = {
+				value = {},
+			},
+			id = "toughness_frame",
+			label = "Toughness Frame",
+			offset = {
+				-71.75,
+				172.75,
+			},
+			style = {
+				bg_color = {
+					0,
+					0,
+					0,
+					0,
+				},
+				color = {
+					255,
+					92,
+					126,
+					142,
+				},
+				size = {
+					199.5,
+					12,
+				},
+			},
+			type = "progress_bar",
+			values = {
+				current = 100,
+				max = 100,
+			},
+		},
+		{
+			callbacks = {
 				value = {
 					color = {
 						kind = "thresholds",
@@ -204,9 +405,9 @@ return {
 								{
 									color = {
 										255,
-										120,
-										220,
-										255,
+										112,
+										168,
+										190,
 									},
 									pct = 0,
 								},
@@ -240,21 +441,21 @@ return {
 			id = "progress_bar_1",
 			label = "Toughness Bar",
 			offset = {
-				-76,
-				173,
+				-71,
+				173.5,
 			},
 			style = {
 				bg_color = {
-					140,
-					0,
-					0,
-					0,
+					255,
+					20,
+					27,
+					31,
 				},
 				color = {
 					255,
-					125,
-					225,
-					234,
+					112,
+					168,
+					190,
 				},
 				fill_shadow_color = {
 					255,
@@ -263,8 +464,8 @@ return {
 					0,
 				},
 				size = {
-					207,
-					12,
+					198,
+					10.5,
 				},
 			},
 			type = "progress_bar",
@@ -273,10 +474,152 @@ return {
 				max = 100,
 			},
 		},
+		{
+			id = "deco_top_right",
+			label = "Accent Line Top Right",
+			offset = {
+				28,
+				169,
+			},
+			style = {
+				color = {
+					255,
+					169,
+					191,
+					153,
+				},
+				size = {
+					150,
+					2.25,
+				},
+			},
+			type = "rect",
+			values = {
+				material = "content/ui/materials/hud/backgrounds/fade_horizontal",
+			},
+		},
+		{
+			id = "deco_top_left",
+			label = "Accent Line Top Left",
+			offset = {
+				-122,
+				169,
+			},
+			style = {
+				color = {
+					255,
+					169,
+					191,
+					153,
+				},
+				size = {
+					150,
+					2.25,
+				},
+			},
+			type = "rect",
+			values = {
+				flip = "flip_x",
+				material = "content/ui/materials/hud/backgrounds/fade_horizontal",
+			},
+		},
+		{
+			id = "deco_bottom_right",
+			label = "Accent Line Bottom Right",
+			offset = {
+				28,
+				202,
+			},
+			style = {
+				color = {
+					255,
+					169,
+					191,
+					153,
+				},
+				size = {
+					150,
+					2.25,
+				},
+			},
+			type = "rect",
+			values = {
+				material = "content/ui/materials/hud/backgrounds/fade_horizontal",
+			},
+		},
+		{
+			id = "deco_bottom_left",
+			label = "Accent Line Bottom Left",
+			offset = {
+				-122,
+				202,
+			},
+			style = {
+				color = {
+					255,
+					169,
+					191,
+					153,
+				},
+				size = {
+					150,
+					2.25,
+				},
+			},
+			type = "rect",
+			values = {
+				flip = "flip_x",
+				material = "content/ui/materials/hud/backgrounds/fade_horizontal",
+			},
+		},
+		{
+			id = "deco_side_left",
+			label = "Side Divider Left",
+			offset = {
+				-77.75,
+				174.25,
+			},
+			style = {
+				color = {
+					255,
+					169,
+					191,
+					153,
+				},
+				size = {
+					1.5,
+					24,
+				},
+			},
+			type = "rect",
+			values = {},
+		},
+		{
+			id = "deco_side_right",
+			label = "Side Divider Right",
+			offset = {
+				132.25,
+				174.25,
+			},
+			style = {
+				color = {
+					255,
+					169,
+					191,
+					153,
+				},
+				size = {
+					1.5,
+					24,
+				},
+			},
+			type = "rect",
+			values = {},
+		},
 	},
 	offset = {
 		-28,
-		91,
+		92,
 	},
 	opacity = {
 		kind = "thresholds",
@@ -396,18 +739,34 @@ return {
 							0,
 						},
 					},
+					{
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "status.has_golden_health",
+										kind = "source",
+										source = "player_spectated",
+									},
+									op = "true",
+								},
+							},
+						},
+						value = {
+							255,
+							196,
+							195,
+							108,
+						},
+					},
 				},
 				kind = "cases",
-				read = {
-					field = "status.health_color",
-					kind = "source",
-					source = "player_spectated",
-				},
 				value = {
 					255,
-					209,
-					209,
-					209,
+					236,
+					224,
+					198,
 				},
 			},
 			id = "health_tint",
@@ -415,7 +774,7 @@ return {
 			type = "color",
 		},
 	},
-	version = 9,
+	version = 10,
 	visible = {
 		conditions = {
 			rows = {

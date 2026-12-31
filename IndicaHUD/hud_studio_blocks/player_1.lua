@@ -15,34 +15,175 @@ return {
 	library_label = "Hub Player 1",
 	localizations = {},
 	member_id = "player_1",
-	mod_version = 23,
+	mod_version = 24,
 	name = "player_1",
 	nodes = {
 		{
-			callbacks = {
-				value = {},
-			},
-			id = "background",
-			label = "Background",
+			id = "shade_1",
+			label = "Soft Shade 1",
 			offset = {
-				-955,
-				213,
+				-1065,
+				139,
 			},
 			style = {
 				color = {
-					255,
-					48,
-					119,
-					238,
+					150,
+					15,
+					12,
+					9,
 				},
 				size = {
-					315,
-					120,
+					290,
+					270,
 				},
 			},
 			type = "rect",
 			values = {
-				material = "content/ui/materials/buttons/background_selected",
+				material = "content/ui/materials/masks/gradient_radial",
+			},
+		},
+		{
+			id = "shade_2",
+			label = "Soft Shade 2",
+			offset = {
+				-1005,
+				139,
+			},
+			style = {
+				color = {
+					150,
+					15,
+					12,
+					9,
+				},
+				size = {
+					290,
+					270,
+				},
+			},
+			type = "rect",
+			values = {
+				material = "content/ui/materials/masks/gradient_radial",
+			},
+		},
+		{
+			id = "shade_3",
+			label = "Soft Shade 3",
+			offset = {
+				-945,
+				139,
+			},
+			style = {
+				color = {
+					150,
+					15,
+					12,
+					9,
+				},
+				size = {
+					290,
+					270,
+				},
+			},
+			type = "rect",
+			values = {
+				material = "content/ui/materials/masks/gradient_radial",
+			},
+		},
+		{
+			id = "shade_4",
+			label = "Soft Shade 4",
+			offset = {
+				-885,
+				139,
+			},
+			style = {
+				color = {
+					150,
+					15,
+					12,
+					9,
+				},
+				size = {
+					290,
+					270,
+				},
+			},
+			type = "rect",
+			values = {
+				material = "content/ui/materials/masks/gradient_radial",
+			},
+		},
+		{
+			id = "shade_5",
+			label = "Soft Shade 5",
+			offset = {
+				-830,
+				139,
+			},
+			style = {
+				color = {
+					150,
+					15,
+					12,
+					9,
+				},
+				size = {
+					290,
+					270,
+				},
+			},
+			type = "rect",
+			values = {
+				material = "content/ui/materials/masks/gradient_radial",
+			},
+		},
+		{
+			id = "name_line",
+			label = "Name Line",
+			offset = {
+				-952.75,
+				234.5,
+			},
+			style = {
+				color = {
+					255,
+					169,
+					191,
+					153,
+				},
+				size = {
+					292.5,
+					2.25,
+				},
+			},
+			type = "rect",
+			values = {
+				material = "content/ui/materials/hud/backgrounds/fade_horizontal",
+			},
+		},
+		{
+			id = "bottom_line",
+			label = "Bottom Line",
+			offset = {
+				-952.75,
+				329.75,
+			},
+			style = {
+				color = {
+					255,
+					169,
+					191,
+					153,
+				},
+				size = {
+					292.5,
+					2.25,
+				},
+			},
+			type = "rect",
+			values = {
+				material = "content/ui/materials/hud/backgrounds/fade_horizontal",
 			},
 		},
 		{
@@ -69,7 +210,7 @@ return {
 					255,
 				},
 				size = {
-					80,
+					80.25,
 					90,
 				},
 			},
@@ -99,7 +240,7 @@ return {
 			label = "True Level Name",
 			offset = {
 				-946,
-				210,
+				208.25,
 			},
 			players = {
 				player_1 = {
@@ -107,12 +248,12 @@ return {
 				},
 			},
 			style = {
-				align = "center_left",
+				align = "bottom_left",
 				color = {
 					255,
-					255,
-					255,
-					255,
+					236,
+					224,
+					198,
 				},
 				font_size = 18,
 				font_type = "proxima_nova_bold",
@@ -162,19 +303,19 @@ shift = c",
 			id = "icon_ranged",
 			label = "Ranged Icon",
 			offset = {
-				-795,
-				240,
+				-796,
+				241.25,
 			},
 			style = {
 				color = {
 					255,
-					255,
-					255,
-					255,
+					236,
+					224,
+					198,
 				},
 				size = {
-					100,
-					40,
+					94.5,
+					37.5,
 				},
 			},
 			type = "rect",
@@ -213,19 +354,19 @@ shift = c",
 			id = "icon_melee",
 			label = "Melee Icon",
 			offset = {
-				-795,
-				284,
+				-796,
+				284.75,
 			},
 			style = {
 				color = {
 					255,
-					255,
-					255,
-					255,
+					236,
+					224,
+					198,
 				},
 				size = {
-					100,
-					40,
+					94.5,
+					38.25,
 				},
 			},
 			type = "rect",
@@ -270,16 +411,16 @@ shift = c",
 			id = "class_insignia",
 			label = "Class Insignia",
 			offset = {
-				-691,
-				240,
+				-702.25,
+				239.75,
 			},
 			style = {
 				align = "center_center",
 				color = {
 					255,
-					255,
-					255,
-					255,
+					236,
+					224,
+					198,
 				},
 				font_size = 30,
 				shadow = true,
@@ -321,19 +462,19 @@ shift = c",
 			id = "icon_blitz",
 			label = "Blitz Icon",
 			offset = {
-				-691,
+				-702.25,
 				284,
 			},
 			style = {
 				color = {
 					255,
-					255,
-					255,
-					255,
+					236,
+					224,
+					198,
 				},
 				size = {
-					40,
-					40,
+					39.75,
+					39.75,
 				},
 			},
 			type = "rect",
@@ -389,8 +530,8 @@ shift = c",
 			id = "ability_icon_2",
 			label = "Second Ability Icon",
 			offset = {
-				-860,
-				284.5,
+				-857.5,
+				285.875,
 			},
 			style = {
 				color = {
@@ -400,8 +541,8 @@ shift = c",
 					255,
 				},
 				size = {
-					51,
-					45,
+					45.75,
+					39.75,
 				},
 			},
 			type = "rect",
@@ -452,8 +593,8 @@ shift = c",
 			id = "icon_ability_solo",
 			label = "Solo Second Ability Icon",
 			offset = {
-				-869.5,
-				253,
+				-868.75,
+				252.5,
 			},
 			style = {
 				color = {
@@ -463,8 +604,8 @@ shift = c",
 					255,
 				},
 				size = {
-					70,
-					61,
+					68.25,
+					59.25,
 				},
 			},
 			type = "rect",
@@ -512,8 +653,8 @@ shift = c",
 			id = "icon_ability",
 			label = "Ability Icon",
 			offset = {
-				-869.5,
-				253,
+				-868.75,
+				252.5,
 			},
 			style = {
 				color = {
@@ -523,8 +664,8 @@ shift = c",
 					255,
 				},
 				size = {
-					70,
-					61,
+					68.25,
+					59.25,
 				},
 			},
 			type = "rect",
@@ -584,99 +725,24 @@ shift = c",
 			id = "frame_ability",
 			label = "Ability Frame",
 			offset = {
-				-872,
-				251,
+				-881.5,
+				234.5,
 			},
 			style = {
 				color = {
 					255,
-					255,
-					140,
-					30,
+					169,
+					191,
+					153,
 				},
 				size = {
-					75,
-					65,
+					94.5,
+					94.5,
 				},
 			},
 			type = "rect",
 			values = {
-				material = "content/ui/materials/icons/talents/menu/frame_combat_highlight",
-				rotation = 0,
-			},
-		},
-		{
-			callbacks = {
-				value = {
-					material = {
-						kind = "fixed",
-					},
-					visible = {
-						conditions = {
-							rows = {
-								{
-									join = "and",
-									lhs = {
-										field = "ability.is_equipped",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "true",
-								},
-								{
-									join = "and",
-									lhs = {
-										field = "ability.secondary.is_equipped",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "false",
-								},
-								{
-									join = "or",
-									lhs = {
-										field = "ability.is_equipped",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "false",
-								},
-								{
-									join = "and",
-									lhs = {
-										field = "ability.secondary.is_equipped",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "true",
-								},
-							},
-						},
-						kind = "conditions",
-					},
-				},
-			},
-			id = "highlight_ability",
-			label = "Ability Highlight",
-			offset = {
-				-872,
-				251,
-			},
-			style = {
-				color = {
-					255,
-					255,
-					140,
-					30,
-				},
-				size = {
-					75,
-					65,
-				},
-			},
-			type = "rect",
-			values = {
-				material = "content/ui/materials/icons/talents/menu/frame_combat_highlight",
+				material = "content/ui/materials/icons/talents/hud/combat_frame_inner",
 				rotation = 0,
 			},
 		},
@@ -722,8 +788,8 @@ shift = c",
 			id = "icon_ability_small",
 			label = "Small Ability Icon",
 			offset = {
-				-860,
-				238.5,
+				-857.5,
+				240.875,
 			},
 			style = {
 				color = {
@@ -733,8 +799,8 @@ shift = c",
 					255,
 				},
 				size = {
-					51,
-					45,
+					45.75,
+					39.75,
 				},
 			},
 			type = "rect",
@@ -776,81 +842,24 @@ shift = c",
 			id = "frame_ability_small",
 			label = "Small Ability Frame",
 			offset = {
-				-862,
-				237,
+				-866.5,
+				228.875,
 			},
 			style = {
 				color = {
 					255,
-					255,
-					140,
-					30,
+					169,
+					191,
+					153,
 				},
 				size = {
-					55,
-					48,
+					63.75,
+					63.75,
 				},
 			},
 			type = "rect",
 			values = {
-				material = "content/ui/materials/icons/talents/menu/frame_combat_highlight",
-				rotation = 0,
-			},
-		},
-		{
-			callbacks = {
-				value = {
-					material = {
-						kind = "fixed",
-					},
-					visible = {
-						conditions = {
-							rows = {
-								{
-									join = "and",
-									lhs = {
-										field = "ability.is_equipped",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "true",
-								},
-								{
-									join = "and",
-									lhs = {
-										field = "ability.secondary.is_equipped",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "true",
-								},
-							},
-						},
-						kind = "conditions",
-					},
-				},
-			},
-			id = "highlight_ability_small",
-			label = "Small Ability Highlight",
-			offset = {
-				-862,
-				237,
-			},
-			style = {
-				color = {
-					255,
-					255,
-					140,
-					30,
-				},
-				size = {
-					55,
-					48,
-				},
-			},
-			type = "rect",
-			values = {
-				material = "content/ui/materials/icons/talents/menu/frame_combat_highlight",
+				material = "content/ui/materials/icons/talents/hud/combat_frame_inner",
 				rotation = 0,
 			},
 		},
@@ -890,81 +899,24 @@ shift = c",
 			id = "frame_ability_2",
 			label = "Second Ability Frame",
 			offset = {
-				-862,
-				283,
+				-866.5,
+				273.875,
 			},
 			style = {
 				color = {
 					255,
-					255,
-					140,
-					30,
+					169,
+					191,
+					153,
 				},
 				size = {
-					55,
-					48,
+					63.75,
+					63.75,
 				},
 			},
 			type = "rect",
 			values = {
-				material = "content/ui/materials/icons/talents/menu/frame_combat_highlight",
-				rotation = 0,
-			},
-		},
-		{
-			callbacks = {
-				value = {
-					material = {
-						kind = "fixed",
-					},
-					visible = {
-						conditions = {
-							rows = {
-								{
-									join = "and",
-									lhs = {
-										field = "ability.secondary.is_equipped",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "true",
-								},
-								{
-									join = "and",
-									lhs = {
-										field = "ability.is_equipped",
-										kind = "source",
-										source = "player_1",
-									},
-									op = "true",
-								},
-							},
-						},
-						kind = "conditions",
-					},
-				},
-			},
-			id = "highlight_ability_2",
-			label = "Second Ability Highlight",
-			offset = {
-				-862,
-				283,
-			},
-			style = {
-				color = {
-					255,
-					255,
-					140,
-					30,
-				},
-				size = {
-					55,
-					48,
-				},
-			},
-			type = "rect",
-			values = {
-				material = "content/ui/materials/icons/talents/menu/frame_combat_highlight",
+				material = "content/ui/materials/icons/talents/hud/combat_frame_inner",
 				rotation = 0,
 			},
 		},
@@ -977,10 +929,130 @@ local ab = p and p.ability\
 local has_ability = ab and (ab.is_equipped or (ab.secondary and ab.secondary.is_equipped))\
 local dx = has_ability and 0 or -62\
 local dy = 0\
-local c = state.reflow_BlitzFrame\
+local c = state.reflow_RangedFrame\
 if not c or c[1] ~= dx or c[2] ~= dy then\
 \9c = { dx, dy }\
-\9state.reflow_BlitzFrame = c\
+\9state.reflow_RangedFrame = c\
+end\
+shift = c",
+						kind = "code",
+					},
+				},
+			},
+			id = "divider",
+			label = "Divider",
+			offset = {
+				-700.75,
+				244.25,
+			},
+			style = {
+				color = {
+					150,
+					169,
+					191,
+					153,
+				},
+				size = {
+					1.5,
+					75.75,
+				},
+			},
+			type = "rect",
+			values = {},
+		},
+		{
+			callbacks = {
+				value = {
+					shift = {
+						body = "local p = sources.player_1\
+local ab = p and p.ability\
+local has_ability = ab and (ab.is_equipped or (ab.secondary and ab.secondary.is_equipped))\
+local dx = has_ability and 0 or -62\
+local dy = 0\
+local c = state.reflow_RangedFrame\
+if not c or c[1] ~= dx or c[2] ~= dy then\
+\9c = { dx, dy }\
+\9state.reflow_RangedFrame = c\
+end\
+shift = c",
+						kind = "code",
+					},
+				},
+			},
+			id = "divider_ability",
+			label = "Ability Divider",
+			offset = {
+				-798.25,
+				244.25,
+			},
+			style = {
+				color = {
+					150,
+					169,
+					191,
+					153,
+				},
+				size = {
+					1.5,
+					75.75,
+				},
+			},
+			type = "rect",
+			values = {},
+		},
+		{
+			callbacks = {
+				value = {
+					shift = {
+						body = "local p = sources.player_1\
+local ab = p and p.ability\
+local has_ability = ab and (ab.is_equipped or (ab.secondary and ab.secondary.is_equipped))\
+local dx = has_ability and 0 or -62\
+local dy = 0\
+local c = state.reflow_RangedFrame\
+if not c or c[1] ~= dx or c[2] ~= dy then\
+\9c = { dx, dy }\
+\9state.reflow_RangedFrame = c\
+end\
+shift = c",
+						kind = "code",
+					},
+				},
+			},
+			id = "divider_weapons",
+			label = "Weapon Divider",
+			offset = {
+				-792.25,
+				281,
+			},
+			style = {
+				color = {
+					150,
+					169,
+					191,
+					153,
+				},
+				size = {
+					87,
+					1.5,
+				},
+			},
+			type = "rect",
+			values = {},
+		},
+		{
+			callbacks = {
+				value = {
+					shift = {
+						body = "local p = sources.player_1\
+local ab = p and p.ability\
+local has_ability = ab and (ab.is_equipped or (ab.secondary and ab.secondary.is_equipped))\
+local dx = has_ability and 0 or -62\
+local dy = 0\
+local c = state.reflow_RangedFrame\
+if not c or c[1] ~= dx or c[2] ~= dy then\
+\9c = { dx, dy }\
+\9state.reflow_RangedFrame = c\
 end\
 shift = c",
 						kind = "code",
@@ -1003,155 +1075,26 @@ shift = c",
 					},
 				},
 			},
-			id = "frame_blitz",
-			label = "Blitz Frame",
+			id = "divider_blitz",
+			label = "Blitz Divider",
 			offset = {
-				-703,
-				272,
+				-694.75,
+				281,
 			},
 			style = {
 				color = {
-					255,
-					80,
-					145,
-					255,
+					150,
+					169,
+					191,
+					153,
 				},
 				size = {
-					65,
-					65,
+					24.75,
+					1.5,
 				},
 			},
 			type = "rect",
-			values = {
-				material = "content/ui/materials/mission_board/mission_frame_selected_corner",
-			},
-		},
-		{
-			callbacks = {
-				value = {
-					shift = {
-						body = "local p = sources.player_1\
-local ab = p and p.ability\
-local has_ability = ab and (ab.is_equipped or (ab.secondary and ab.secondary.is_equipped))\
-local dx = has_ability and 0 or -62\
-local has_blitz = p and p.blitz and p.blitz.id\
-local dy = has_blitz and 0 or 22.5\
-local c = state.reflow_InsigniaFrame\
-if not c or c[1] ~= dx or c[2] ~= dy then\
-\9c = { dx, dy }\
-\9state.reflow_InsigniaFrame = c\
-end\
-shift = c",
-						kind = "code",
-					},
-				},
-			},
-			id = "frame_insignia",
-			label = "Insignia Frame",
-			offset = {
-				-703,
-				227,
-			},
-			style = {
-				color = {
-					255,
-					80,
-					145,
-					255,
-				},
-				size = {
-					65,
-					65,
-				},
-			},
-			type = "rect",
-			values = {
-				material = "content/ui/materials/mission_board/mission_frame_selected_corner",
-			},
-		},
-		{
-			callbacks = {
-				value = {
-					shift = {
-						body = "local p = sources.player_1\
-local ab = p and p.ability\
-local has_ability = ab and (ab.is_equipped or (ab.secondary and ab.secondary.is_equipped))\
-local dx = has_ability and 0 or -62\
-local dy = 0\
-local c = state.reflow_MeleeFrame\
-if not c or c[1] ~= dx or c[2] ~= dy then\
-\9c = { dx, dy }\
-\9state.reflow_MeleeFrame = c\
-end\
-shift = c",
-						kind = "code",
-					},
-				},
-			},
-			id = "frame_melee",
-			label = "Melee Frame",
-			offset = {
-				-805,
-				272,
-			},
-			style = {
-				color = {
-					255,
-					80,
-					145,
-					255,
-				},
-				size = {
-					120,
-					65,
-				},
-			},
-			type = "rect",
-			values = {
-				material = "content/ui/materials/mission_board/mission_frame_selected_corner",
-			},
-		},
-		{
-			callbacks = {
-				value = {
-					shift = {
-						body = "local p = sources.player_1\
-local ab = p and p.ability\
-local has_ability = ab and (ab.is_equipped or (ab.secondary and ab.secondary.is_equipped))\
-local dx = has_ability and 0 or -62\
-local dy = 0\
-local c = state.reflow_RangedFrame\
-if not c or c[1] ~= dx or c[2] ~= dy then\
-\9c = { dx, dy }\
-\9state.reflow_RangedFrame = c\
-end\
-shift = c",
-						kind = "code",
-					},
-				},
-			},
-			id = "frame_ranged",
-			label = "Ranged Frame",
-			offset = {
-				-805,
-				227,
-			},
-			style = {
-				color = {
-					255,
-					80,
-					145,
-					255,
-				},
-				size = {
-					120,
-					65,
-				},
-			},
-			type = "rect",
-			values = {
-				material = "content/ui/materials/mission_board/mission_frame_selected_corner",
-			},
+			values = {},
 		},
 	},
 	offset = {
@@ -1168,7 +1111,7 @@ shift = c",
 	},
 	screen_anchor = "bottom_left",
 	summary = "Mourningstar hub portrait and frame for your own character.",
-	version = 9,
+	version = 10,
 	visible = {
 		kind = "conditions",
 	},

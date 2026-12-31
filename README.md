@@ -37,8 +37,9 @@ Take a look at [HUD Studio's Nexus page](https://www.nexusmods.com/warhammer40kd
 #### Hide the Vanilla HUD
 IndicaHUD replaces parts of the game's own HUD, so turn those off so they don't show twice:
 1. With the editor open, click **Toggle Vanilla Elements** in the Blocks panel toolbar (hover the buttons to find it)
-2. Click these on the preview to turn them off: **Player 1**, **Player 2**, **Player 3**, **Player 4**, **Peril**, **Ability** and **Equipment**
-3. Leave everything else on
+2. Click these on the preview to turn them off: **Player 1**, **Player 2**, **Player 3**, **Player 4**, **Peril**, **Ability**, **Equipment** and **Dodge / Stamina**
+3. Move **Buffs** to just under your health bars
+4. Leave everything else on
 
 IndicaHUD has no combat ability icon of its own, so use [Combat Ability Timers](https://www.nexusmods.com/warhammer40kdarktide/mods/673) to see your ability cooldown.
 

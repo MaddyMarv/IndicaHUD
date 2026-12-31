@@ -8,6 +8,7 @@ return {
 				1440,
 			},
 			gamemodes = {
+				expedition = true,
 				mission = true,
 			},
 			grid_cols = 0,
@@ -19,26 +20,288 @@ return {
 			name = "compact_player_panel_2",
 			nodes = {
 				{
-					id = "rect_6",
-					label = "Backing Color",
+					id = "shade_1",
+					label = "Soft Shade 1",
 					offset = {
-						-70,
-						173,
+						-188,
+						95,
 					},
 					style = {
 						color = {
-							128,
-							11,
-							28,
+							120,
+							15,
 							12,
+							9,
 						},
 						size = {
-							114,
-							26,
+							205,
+							195,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/masks/gradient_radial",
+					},
+				},
+				{
+					id = "shade_2",
+					label = "Soft Shade 2",
+					offset = {
+						-167,
+						95,
+					},
+					style = {
+						color = {
+							120,
+							15,
+							12,
+							9,
+						},
+						size = {
+							205,
+							195,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/masks/gradient_radial",
+					},
+				},
+				{
+					id = "shade_3",
+					label = "Soft Shade 3",
+					offset = {
+						-146,
+						95,
+					},
+					style = {
+						color = {
+							120,
+							15,
+							12,
+							9,
+						},
+						size = {
+							205,
+							195,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/masks/gradient_radial",
+					},
+				},
+				{
+					id = "shade_4",
+					label = "Soft Shade 4",
+					offset = {
+						-125,
+						95,
+					},
+					style = {
+						color = {
+							120,
+							15,
+							12,
+							9,
+						},
+						size = {
+							205,
+							195,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/masks/gradient_radial",
+					},
+				},
+				{
+					id = "row_line",
+					label = "Weapon Row Line",
+					offset = {
+						-154.25,
+						223.75,
+					},
+					style = {
+						color = {
+							150,
+							169,
+							191,
+							153,
+						},
+						size = {
+							198,
+							1.5,
 						},
 					},
 					type = "rect",
 					values = {},
+				},
+				{
+					id = "weapon_divider",
+					label = "Weapon Divider",
+					offset = {
+						-56,
+						229,
+					},
+					style = {
+						color = {
+							150,
+							169,
+							191,
+							153,
+						},
+						size = {
+							1.5,
+							26.25,
+						},
+					},
+					type = "rect",
+					values = {},
+				},
+				{
+					id = "rect_6",
+					label = "Backing Color",
+					offset = {
+						-70.25,
+						172.75,
+					},
+					style = {
+						color = {
+							128,
+							15,
+							12,
+							9,
+						},
+						size = {
+							114,
+							23.25,
+						},
+					},
+					type = "rect",
+					values = {},
+				},
+				{
+					id = "accent_line",
+					label = "Accent Line",
+					offset = {
+						-70.25,
+						196.75,
+					},
+					style = {
+						color = {
+							255,
+							169,
+							191,
+							153,
+						},
+						size = {
+							114,
+							1.5,
+						},
+					},
+					type = "rect",
+					values = {},
+				},
+				{
+					id = "name_line",
+					label = "Name Line",
+					offset = {
+						-70.25,
+						169.75,
+					},
+					style = {
+						color = {
+							255,
+							169,
+							191,
+							153,
+						},
+						size = {
+							114,
+							1.5,
+						},
+					},
+					type = "rect",
+					values = {},
+				},
+				{
+					callbacks = {
+						value = {
+							segments = {
+								field = "status.wounds_max",
+								kind = "source",
+								source = "player_2",
+							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "state.in_play",
+												kind = "source",
+												source = "player_2",
+											},
+											op = "true",
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "health_frame",
+					label = "Health Segment Frame",
+					offset = {
+						-70.25,
+						186.25,
+					},
+					style = {
+						bg_color = {
+							0,
+							0,
+							0,
+							0,
+						},
+						color = {
+							255,
+							111,
+							125,
+							103,
+						},
+						rotation = 0,
+						segment_gap = 4,
+						size = {
+							114,
+							9.75,
+						},
+						thresholds = {
+							{
+								color = {
+									255,
+									243,
+									87,
+									87,
+								},
+								pct = 0,
+							},
+							{
+								color = {
+									255,
+									245,
+									245,
+									245,
+								},
+								pct = 25,
+							},
+						},
+					},
+					type = "progress_bar",
+					values = {
+						current = 100,
+						max = 100,
+					},
 				},
 				{
 					callbacks = {
@@ -60,20 +323,36 @@ return {
 								kind = "source",
 								source = "player_2",
 							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "state.in_play",
+												kind = "source",
+												source = "player_2",
+											},
+											op = "true",
+										},
+									},
+								},
+								kind = "conditions",
+							},
 						},
 					},
 					id = "health_bar",
 					label = "Health Bar",
 					offset = {
-						-70,
-						189,
+						-69.5,
+						187,
 					},
 					style = {
 						bg_color = {
-							140,
-							0,
-							0,
-							0,
+							255,
+							30,
+							26,
+							22,
 						},
 						color = {
 							255,
@@ -82,10 +361,10 @@ return {
 							255,
 						},
 						rotation = 0,
-						segment_gap = 4,
+						segment_gap = 5.5,
 						size = {
-							114,
-							10,
+							112.5,
+							8.25,
 						},
 						thresholds = {
 							{
@@ -117,6 +396,63 @@ return {
 				{
 					callbacks = {
 						value = {
+							segments = {
+								field = "ability.max_charges",
+								kind = "source",
+								source = "player_2",
+							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "state.in_play",
+												kind = "source",
+												source = "player_2",
+											},
+											op = "true",
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "charge_frame",
+					label = "Ability Charge Frame",
+					offset = {
+						-70.25,
+						172.75,
+					},
+					style = {
+						bg_color = {
+							0,
+							0,
+							0,
+							0,
+						},
+						color = {
+							255,
+							111,
+							125,
+							103,
+						},
+						segment_gap = 3,
+						size = {
+							114,
+							4.5,
+						},
+					},
+					type = "progress_bar",
+					values = {
+						current = 100,
+						max = 100,
+					},
+				},
+				{
+					callbacks = {
+						value = {
 							color = {
 								field = "identity.slot_color",
 								kind = "source",
@@ -138,20 +474,36 @@ return {
 							thresholds = {
 								kind = "fixed",
 							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "state.in_play",
+												kind = "source",
+												source = "player_2",
+											},
+											op = "true",
+										},
+									},
+								},
+								kind = "conditions",
+							},
 						},
 					},
 					id = "ability_charge_bar",
 					label = "Ability Charge Bar",
 					offset = {
-						-70,
-						173,
+						-69.5,
+						173.5,
 					},
 					style = {
 						bg_color = {
-							140,
-							0,
-							0,
-							0,
+							255,
+							28,
+							25,
+							21,
 						},
 						color = {
 							255,
@@ -159,10 +511,10 @@ return {
 							223,
 							186,
 						},
-						segment_gap = 3,
+						segment_gap = 4.5,
 						size = {
-							114,
-							4,
+							112.5,
+							3,
 						},
 						thresholds = {
 							{
@@ -201,13 +553,29 @@ return {
 								kind = "source",
 								source = "player_2",
 							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "state.in_play",
+												kind = "source",
+												source = "player_2",
+											},
+											op = "true",
+										},
+									},
+								},
+								kind = "conditions",
+							},
 						},
 					},
 					id = "corruption_bar",
 					label = "Corruption Bar",
 					offset = {
-						-70,
-						189,
+						-69.5,
+						187,
 					},
 					style = {
 						bg_color = {
@@ -224,10 +592,10 @@ return {
 						},
 						orientation = "right_left",
 						rotation = 0,
-						segment_gap = 4,
+						segment_gap = 5.5,
 						size = {
-							114,
-							10,
+							112.5,
+							8.25,
 						},
 						thresholds = {
 							{
@@ -250,6 +618,58 @@ return {
 				{
 					callbacks = {
 						value = {
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "state.in_play",
+												kind = "source",
+												source = "player_2",
+											},
+											op = "true",
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "toughness_frame",
+					label = "Toughness Frame",
+					offset = {
+						-70.25,
+						178.75,
+					},
+					style = {
+						bg_color = {
+							0,
+							0,
+							0,
+							0,
+						},
+						color = {
+							255,
+							92,
+							126,
+							142,
+						},
+						segment_gap = 4,
+						size = {
+							114,
+							6,
+						},
+					},
+					type = "progress_bar",
+					values = {
+						current = 100,
+						max = 100,
+					},
+				},
+				{
+					callbacks = {
+						value = {
 							color = {
 								kind = "thresholds",
 								thresholds = {
@@ -257,9 +677,9 @@ return {
 										{
 											color = {
 												255,
-												120,
-												220,
-												255,
+												112,
+												168,
+												190,
 											},
 											pct = 0,
 										},
@@ -288,31 +708,47 @@ return {
 							max = {
 								kind = "fixed",
 							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "state.in_play",
+												kind = "source",
+												source = "player_2",
+											},
+											op = "true",
+										},
+									},
+								},
+								kind = "conditions",
+							},
 						},
 					},
 					id = "progress_bar_1",
 					label = "Toughness Bar",
 					offset = {
-						-70,
-						180,
+						-69.5,
+						179.5,
 					},
 					style = {
 						bg_color = {
-							140,
-							0,
-							0,
-							0,
+							255,
+							20,
+							27,
+							31,
 						},
 						color = {
 							255,
-							125,
-							225,
-							234,
+							112,
+							168,
+							190,
 						},
 						segment_gap = 4,
 						size = {
-							114,
-							6,
+							112.5,
+							4.5,
 						},
 					},
 					type = "progress_bar",
@@ -337,21 +773,85 @@ return {
 								kind = "source",
 								source = "player_2",
 							},
-							text2 = {
-								kind = "fixed",
-							},
-							text3 = {
-								field = "profile.name",
+						},
+					},
+					id = "class_icon",
+					label = "Class Icon",
+					offset = {
+						-70.25,
+						150.25,
+					},
+					style = {
+						align = "center_center",
+						color = {
+							255,
+							255,
+							255,
+							255,
+						},
+						font_size = 15,
+						font_type = "proxima_nova_bold",
+						segment_order = {
+							1,
+						},
+						shadow = true,
+						size = {
+							16,
+							19,
+						},
+					},
+					type = "text",
+					values = {
+						mode = "fixed",
+						text = "Text",
+						value_mode = "chain",
+					},
+				},
+				{
+					callbacks = {
+						value = {
+							color = {
+								field = "identity.slot_color",
 								kind = "source",
 								source = "player_2",
+							},
+							font_size = {
+								kind = "fixed",
+							},
+							text = {
+								body = "local p = sources.player_2\
+local name = p and p.profile and p.profile.name or \"\"\
+if state.full_name ~= name then\
+\9state.full_name = name\
+\9local plain = name:gsub(\"{#[^}]*}\", \"\")\
+\9local _, length = plain:gsub(\"[^\\128-\\191]\", \"\")\
+\9if length > 22 then\
+\9\9local count, last = 0, #plain\
+\9\9for i = 1, #plain do\
+\9\9\9local byte = plain:byte(i)\
+\9\9\9if byte < 128 or byte > 191 then\
+\9\9\9\9count = count + 1\
+\9\9\9\9if count == 21 then\
+\9\9\9\9\9last = i - 1\
+\9\9\9\9\9break\
+\9\9\9\9end\
+\9\9\9end\
+\9\9end\
+\9\9state.cut_name = plain:sub(1, last):gsub(\"%s+$\", \"\") .. \"...\"\
+\9else\
+\9\9state.cut_name = name\
+\9end\
+end\
+text = state.cut_name",
+								kind = "code",
 							},
 						},
 					},
 					id = "character_name",
 					label = "Character Name",
 					offset = {
-						-71,
-						152,
+						-52.25,
+						149.5,
 					},
 					style = {
 						align = "center_left",
@@ -361,27 +861,22 @@ return {
 							255,
 							255,
 						},
-						font_size = 16,
+						font_size = 14,
 						font_type = "proxima_nova_bold",
 						segment_order = {
 							1,
-							2,
-							3,
 						},
 						shadow = true,
 						shrink_to_fit = true,
 						size = {
-							127,
+							96,
 							19,
 						},
 					},
 					type = "text",
 					values = {
 						mode = "fixed",
-						mode2 = "fixed",
-						mode3 = "fixed",
 						text = "Text",
-						text2 = " ",
 						value_mode = "chain",
 					},
 				},
@@ -395,9 +890,95 @@ return {
 								kind = "fixed",
 							},
 							text = {
-								field = "profile.account_name",
+								field = "profile.platform_icon",
 								kind = "source",
 								source = "player_2",
+							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "profile.account_name",
+												kind = "source",
+												source = "player_2",
+											},
+											op = "true",
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "account_icon",
+					label = "Account Icon",
+					offset = {
+						-70.25,
+						132.75,
+					},
+					style = {
+						align = "center_center",
+						color = {
+							190,
+							236,
+							224,
+							198,
+						},
+						font_size = 12,
+						font_type = "proxima_nova_bold",
+						segment_order = {
+							1,
+						},
+						shadow = true,
+						size = {
+							16,
+							19,
+						},
+					},
+					type = "text",
+					values = {
+						mode = "fixed",
+						text = "",
+						value_mode = "chain",
+					},
+				},
+				{
+					callbacks = {
+						value = {
+							color = {
+								kind = "fixed",
+							},
+							font_size = {
+								kind = "fixed",
+							},
+							text = {
+								body = "local p = sources.player_2\
+local name = p and p.profile and p.profile.account_name or \"\"\
+if state.full_account_name ~= name then\
+\9state.full_account_name = name\
+\9local plain = name:gsub(\"{#[^}]*}\", \"\")\
+\9local _, length = plain:gsub(\"[^\\128-\\191]\", \"\")\
+\9if length > 22 then\
+\9\9local count, last = 0, #plain\
+\9\9for i = 1, #plain do\
+\9\9\9local byte = plain:byte(i)\
+\9\9\9if byte < 128 or byte > 191 then\
+\9\9\9\9count = count + 1\
+\9\9\9\9if count == 21 then\
+\9\9\9\9\9last = i - 1\
+\9\9\9\9\9break\
+\9\9\9\9end\
+\9\9\9end\
+\9\9end\
+\9\9state.cut_account_name = plain:sub(1, last):gsub(\"%s+$\", \"\") .. \"...\"\
+\9else\
+\9\9state.cut_account_name = name\
+\9end\
+end\
+text = state.cut_account_name",
+								kind = "code",
 							},
 							visible = {
 								conditions = {
@@ -420,30 +1001,28 @@ return {
 					id = "account_name",
 					label = "Account Name",
 					offset = {
-						-58,
-						136,
+						-52.25,
+						133.5,
 					},
 					style = {
-						align = "center_right",
+						align = "center_left",
 						color = {
-							255,
-							235,
-							235,
-							235,
+							190,
+							236,
+							224,
+							198,
 						},
-						font_size = 14,
+						font_size = 11,
 						font_type = "proxima_nova_bold",
-						prefix = "( ",
 						segment_order = {
 							1,
 						},
 						shadow = true,
 						shrink_to_fit = true,
 						size = {
-							127,
+							96,
 							19,
 						},
-						suffix = ")",
 					},
 					type = "text",
 					values = {
@@ -476,7 +1055,7 @@ return {
 					label = "Pocketable Icon",
 					offset = {
 						-71,
-						203,
+						200.5,
 					},
 					style = {
 						color = {
@@ -529,8 +1108,8 @@ return {
 					id = "stimm_icon",
 					label = "Stimm Icon",
 					offset = {
-						-54,
-						203,
+						-53.75,
+						200.5,
 					},
 					style = {
 						color = {
@@ -599,9 +1178,9 @@ return {
 										{
 											color = {
 												255,
-												80,
-												145,
-												255,
+												236,
+												224,
+												198,
 											},
 											pct = 100,
 										},
@@ -639,16 +1218,16 @@ return {
 					id = "ability_icon_2_count",
 					label = "Second Ability Count",
 					offset = {
-						33,
-						206,
+						16.75,
+						201.25,
 					},
 					style = {
-						align = "left",
+						align = "right",
 						color = {
 							255,
-							214,
-							231,
-							207,
+							236,
+							224,
+							198,
 						},
 						decimals = 0,
 						font_size = 16,
@@ -699,8 +1278,8 @@ return {
 					id = "ability_icon_2",
 					label = "Second Ability Icon",
 					offset = {
-						7,
-						200,
+						7.75,
+						198.25,
 					},
 					style = {
 						color = {
@@ -710,8 +1289,8 @@ return {
 							255,
 						},
 						size = {
-							25,
-							23,
+							21.75,
+							20.25,
 						},
 					},
 					type = "rect",
@@ -763,9 +1342,9 @@ return {
 										{
 											color = {
 												255,
-												80,
-												145,
-												255,
+												236,
+												224,
+												198,
 											},
 											pct = 100,
 										},
@@ -808,16 +1387,16 @@ return {
 					id = "nades",
 					label = "Blitz Count",
 					offset = {
-						33,
-						206,
+						16.75,
+						201.25,
 					},
 					style = {
-						align = "left",
+						align = "right",
 						color = {
 							255,
-							214,
-							231,
-							207,
+							236,
+							224,
+							198,
 						},
 						decimals = 0,
 						font_size = 16,
@@ -866,8 +1445,8 @@ return {
 					id = "blitz_icon",
 					label = "Blitz Icon",
 					offset = {
-						7,
-						200,
+						2.5,
+						196,
 					},
 					style = {
 						color = {
@@ -877,8 +1456,8 @@ return {
 							255,
 						},
 						size = {
-							25,
-							23,
+							25.5,
+							24,
 						},
 					},
 					type = "rect",
@@ -903,27 +1482,27 @@ return {
 										{
 											color = {
 												255,
-												80,
-												145,
-												255,
+												236,
+												224,
+												198,
 											},
 											pct = 0,
 										},
 										{
 											color = {
-												255,
-												255,
-												255,
-												255,
+												105,
+												169,
+												191,
+												153,
 											},
 											pct = 25,
 										},
 										{
 											color = {
-												255,
-												255,
-												255,
-												255,
+												105,
+												169,
+												191,
+												153,
 											},
 											pct = 50,
 										},
@@ -956,19 +1535,19 @@ return {
 					id = "ranged_icon",
 					label = "Ranged Icon",
 					offset = {
-						-57,
-						221,
+						-50.75,
+						224.5,
 					},
 					style = {
 						color = {
 							255,
-							255,
-							255,
-							255,
+							236,
+							224,
+							198,
 						},
 						size = {
-							100,
-							40,
+							91.5,
+							36.75,
 						},
 					},
 					type = "rect",
@@ -995,27 +1574,27 @@ return {
 										{
 											color = {
 												255,
-												80,
-												145,
-												255,
+												236,
+												224,
+												198,
 											},
 											pct = 0,
 										},
 										{
 											color = {
-												255,
-												255,
-												255,
-												255,
+												105,
+												169,
+												191,
+												153,
 											},
 											pct = 25,
 										},
 										{
 											color = {
-												255,
-												255,
-												255,
-												255,
+												105,
+												169,
+												191,
+												153,
 											},
 											pct = 50,
 										},
@@ -1049,19 +1628,19 @@ return {
 					id = "melee_icon",
 					label = "Melee Icon",
 					offset = {
-						-156,
-						221,
+						-151.25,
+						224.5,
 					},
 					style = {
 						color = {
 							255,
-							255,
-							255,
-							255,
+							236,
+							224,
+							198,
 						},
 						size = {
-							100,
-							40,
+							92.25,
+							36.75,
 						},
 					},
 					type = "rect",
@@ -1115,9 +1694,9 @@ return {
 										{
 											color = {
 												255,
-												80,
-												145,
-												255,
+												236,
+												224,
+												198,
 											},
 											pct = 100,
 										},
@@ -1156,8 +1735,8 @@ return {
 					id = "ammo_percent",
 					label = "Ammo %",
 					offset = {
-						-34,
-						200,
+						-34.25,
+						198.25,
 					},
 					style = {
 						font_size = 16,
@@ -1199,7 +1778,7 @@ return {
 					label = "Rescue In...",
 					offset = {
 						-71,
-						180,
+						178.75,
 					},
 					players = {
 						player_2 = {
@@ -1261,8 +1840,8 @@ return {
 					id = "hogtied",
 					label = "Hogtied",
 					offset = {
-						-66,
-						180,
+						-65.75,
+						178.75,
 					},
 					style = {
 						align = "top_center",
@@ -1313,7 +1892,7 @@ return {
 					id = "ability_placeholder",
 					label = "Ability Placeholder",
 					offset = {
-						-154,
+						-154.25,
 						151,
 					},
 					style = {
@@ -1324,8 +1903,8 @@ return {
 							10,
 						},
 						size = {
-							82,
-							70,
+							82.5,
+							69.75,
 						},
 					},
 					type = "rect",
@@ -1352,7 +1931,7 @@ visible = not (p and p.ability and p.ability.icon) and not (state.bdi and state.
 					id = "ability_placeholder_glyph",
 					label = "Ability Placeholder Glyph",
 					offset = {
-						-154,
+						-154.25,
 						151,
 					},
 					style = {
@@ -1399,7 +1978,7 @@ visible = not (p and p.ability and p.ability.icon) and not (state.bdi and state.
 					label = "Ability Icon",
 					offset = {
 						-149,
-						155,
+						154.75,
 					},
 					style = {
 						color = {
@@ -1410,7 +1989,7 @@ visible = not (p and p.ability and p.ability.icon) and not (state.bdi and state.
 						},
 						size = {
 							72,
-							62,
+							62.25,
 						},
 					},
 					type = "rect",
@@ -1431,7 +2010,7 @@ visible = state.bdi and state.bdi.should_show(sources.player_2)",
 					id = "rect_1",
 					label = "Hexagon Backing",
 					offset = {
-						-154,
+						-154.25,
 						151,
 					},
 					style = {
@@ -1442,8 +2021,8 @@ visible = state.bdi and state.bdi.should_show(sources.player_2)",
 							0,
 						},
 						size = {
-							82,
-							70,
+							82.5,
+							69.75,
 						},
 					},
 					type = "rect",
@@ -1475,7 +2054,7 @@ visible = state.bdi and state.bdi.should_show(sources.player_2)",
 					label = "Status Icon",
 					offset = {
 						-143,
-						156,
+						156.25,
 					},
 					style = {
 						color = {
@@ -1516,18 +2095,18 @@ visible = state.bdi and state.bdi.should_show(sources.player_2)",
 					label = "Ability Ready Glow",
 					offset = {
 						-158,
-						144,
+						144.25,
 					},
 					style = {
 						color = {
-							255,
-							204,
-							119,
-							0,
+							150,
+							169,
+							191,
+							153,
 						},
 						size = {
-							91,
-							83,
+							90.75,
+							82.5,
 						},
 						transition = {
 							fade_in = 0.20000000000000001,
@@ -1541,11 +2120,6 @@ visible = state.bdi and state.bdi.should_show(sources.player_2)",
 				{
 					callbacks = {
 						value = {
-							color = {
-								field = "identity.slot_color",
-								kind = "source",
-								source = "player_2",
-							},
 							material = {
 								kind = "fixed",
 							},
@@ -1554,19 +2128,19 @@ visible = state.bdi and state.bdi.should_show(sources.player_2)",
 					id = "combat_frame_inner",
 					label = "Combat Frame Inner",
 					offset = {
-						-162,
+						-161.75,
 						136,
 					},
 					style = {
 						color = {
 							255,
-							255,
-							255,
-							255,
+							169,
+							191,
+							153,
 						},
 						size = {
-							100,
-							100,
+							99.75,
+							99.75,
 						},
 					},
 					type = "rect",
@@ -1628,18 +2202,34 @@ shift = c",
 									31,
 								},
 							},
+							{
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "status.has_golden_health",
+												kind = "source",
+												source = "player_2",
+											},
+											op = "true",
+										},
+									},
+								},
+								value = {
+									255,
+									196,
+									195,
+									108,
+								},
+							},
 						},
 						kind = "cases",
-						read = {
-							field = "status.health_color",
-							kind = "source",
-							source = "player_2",
-						},
 						value = {
 							255,
-							210,
-							210,
-							210,
+							236,
+							224,
+							198,
 						},
 					},
 					id = "health_tint",
@@ -1647,7 +2237,7 @@ shift = c",
 					type = "color",
 				},
 			},
-			version = 9,
+			version = 10,
 			visible = {
 				conditions = {
 					rows = {
@@ -1682,6 +2272,7 @@ shift = c",
 				1440,
 			},
 			gamemodes = {
+				expedition = true,
 				mission = true,
 			},
 			grid_cols = 0,
@@ -1693,26 +2284,288 @@ shift = c",
 			name = "compact_player_panel_3",
 			nodes = {
 				{
-					id = "rect_6",
-					label = "Backing Color",
+					id = "shade_1",
+					label = "Soft Shade 1",
 					offset = {
-						-70,
-						173,
+						-188,
+						95,
 					},
 					style = {
 						color = {
-							128,
-							11,
-							28,
+							120,
+							15,
 							12,
+							9,
 						},
 						size = {
-							114,
-							26,
+							205,
+							195,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/masks/gradient_radial",
+					},
+				},
+				{
+					id = "shade_2",
+					label = "Soft Shade 2",
+					offset = {
+						-167,
+						95,
+					},
+					style = {
+						color = {
+							120,
+							15,
+							12,
+							9,
+						},
+						size = {
+							205,
+							195,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/masks/gradient_radial",
+					},
+				},
+				{
+					id = "shade_3",
+					label = "Soft Shade 3",
+					offset = {
+						-146,
+						95,
+					},
+					style = {
+						color = {
+							120,
+							15,
+							12,
+							9,
+						},
+						size = {
+							205,
+							195,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/masks/gradient_radial",
+					},
+				},
+				{
+					id = "shade_4",
+					label = "Soft Shade 4",
+					offset = {
+						-125,
+						95,
+					},
+					style = {
+						color = {
+							120,
+							15,
+							12,
+							9,
+						},
+						size = {
+							205,
+							195,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/masks/gradient_radial",
+					},
+				},
+				{
+					id = "row_line",
+					label = "Weapon Row Line",
+					offset = {
+						-154.25,
+						223.75,
+					},
+					style = {
+						color = {
+							150,
+							169,
+							191,
+							153,
+						},
+						size = {
+							198,
+							1.5,
 						},
 					},
 					type = "rect",
 					values = {},
+				},
+				{
+					id = "weapon_divider",
+					label = "Weapon Divider",
+					offset = {
+						-56,
+						229,
+					},
+					style = {
+						color = {
+							150,
+							169,
+							191,
+							153,
+						},
+						size = {
+							1.5,
+							26.25,
+						},
+					},
+					type = "rect",
+					values = {},
+				},
+				{
+					id = "rect_6",
+					label = "Backing Color",
+					offset = {
+						-70.25,
+						172.75,
+					},
+					style = {
+						color = {
+							128,
+							15,
+							12,
+							9,
+						},
+						size = {
+							114,
+							23.25,
+						},
+					},
+					type = "rect",
+					values = {},
+				},
+				{
+					id = "accent_line",
+					label = "Accent Line",
+					offset = {
+						-70.25,
+						196.75,
+					},
+					style = {
+						color = {
+							255,
+							169,
+							191,
+							153,
+						},
+						size = {
+							114,
+							1.5,
+						},
+					},
+					type = "rect",
+					values = {},
+				},
+				{
+					id = "name_line",
+					label = "Name Line",
+					offset = {
+						-70.25,
+						169.75,
+					},
+					style = {
+						color = {
+							255,
+							169,
+							191,
+							153,
+						},
+						size = {
+							114,
+							1.5,
+						},
+					},
+					type = "rect",
+					values = {},
+				},
+				{
+					callbacks = {
+						value = {
+							segments = {
+								field = "status.wounds_max",
+								kind = "source",
+								source = "player_3",
+							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "state.in_play",
+												kind = "source",
+												source = "player_3",
+											},
+											op = "true",
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "health_frame",
+					label = "Health Segment Frame",
+					offset = {
+						-70.25,
+						186.25,
+					},
+					style = {
+						bg_color = {
+							0,
+							0,
+							0,
+							0,
+						},
+						color = {
+							255,
+							111,
+							125,
+							103,
+						},
+						rotation = 0,
+						segment_gap = 4,
+						size = {
+							114,
+							9.75,
+						},
+						thresholds = {
+							{
+								color = {
+									255,
+									243,
+									87,
+									87,
+								},
+								pct = 0,
+							},
+							{
+								color = {
+									255,
+									245,
+									245,
+									245,
+								},
+								pct = 25,
+							},
+						},
+					},
+					type = "progress_bar",
+					values = {
+						current = 100,
+						max = 100,
+					},
 				},
 				{
 					callbacks = {
@@ -1734,20 +2587,36 @@ shift = c",
 								kind = "source",
 								source = "player_3",
 							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "state.in_play",
+												kind = "source",
+												source = "player_3",
+											},
+											op = "true",
+										},
+									},
+								},
+								kind = "conditions",
+							},
 						},
 					},
 					id = "health_bar",
 					label = "Health Bar",
 					offset = {
-						-70,
-						189,
+						-69.5,
+						187,
 					},
 					style = {
 						bg_color = {
-							140,
-							0,
-							0,
-							0,
+							255,
+							30,
+							26,
+							22,
 						},
 						color = {
 							255,
@@ -1756,10 +2625,10 @@ shift = c",
 							255,
 						},
 						rotation = 0,
-						segment_gap = 4,
+						segment_gap = 5.5,
 						size = {
-							114,
-							10,
+							112.5,
+							8.25,
 						},
 						thresholds = {
 							{
@@ -1791,6 +2660,63 @@ shift = c",
 				{
 					callbacks = {
 						value = {
+							segments = {
+								field = "ability.max_charges",
+								kind = "source",
+								source = "player_3",
+							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "state.in_play",
+												kind = "source",
+												source = "player_3",
+											},
+											op = "true",
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "charge_frame",
+					label = "Ability Charge Frame",
+					offset = {
+						-70.25,
+						172.75,
+					},
+					style = {
+						bg_color = {
+							0,
+							0,
+							0,
+							0,
+						},
+						color = {
+							255,
+							111,
+							125,
+							103,
+						},
+						segment_gap = 3,
+						size = {
+							114,
+							4.5,
+						},
+					},
+					type = "progress_bar",
+					values = {
+						current = 100,
+						max = 100,
+					},
+				},
+				{
+					callbacks = {
+						value = {
 							color = {
 								field = "identity.slot_color",
 								kind = "source",
@@ -1812,20 +2738,36 @@ shift = c",
 							thresholds = {
 								kind = "fixed",
 							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "state.in_play",
+												kind = "source",
+												source = "player_3",
+											},
+											op = "true",
+										},
+									},
+								},
+								kind = "conditions",
+							},
 						},
 					},
 					id = "ability_charge_bar",
 					label = "Ability Charge Bar",
 					offset = {
-						-70,
-						173,
+						-69.5,
+						173.5,
 					},
 					style = {
 						bg_color = {
-							140,
-							0,
-							0,
-							0,
+							255,
+							28,
+							25,
+							21,
 						},
 						color = {
 							255,
@@ -1833,10 +2775,10 @@ shift = c",
 							223,
 							186,
 						},
-						segment_gap = 3,
+						segment_gap = 4.5,
 						size = {
-							114,
-							4,
+							112.5,
+							3,
 						},
 						thresholds = {
 							{
@@ -1875,13 +2817,29 @@ shift = c",
 								kind = "source",
 								source = "player_3",
 							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "state.in_play",
+												kind = "source",
+												source = "player_3",
+											},
+											op = "true",
+										},
+									},
+								},
+								kind = "conditions",
+							},
 						},
 					},
 					id = "corruption_bar",
 					label = "Corruption Bar",
 					offset = {
-						-70,
-						189,
+						-69.5,
+						187,
 					},
 					style = {
 						bg_color = {
@@ -1898,10 +2856,10 @@ shift = c",
 						},
 						orientation = "right_left",
 						rotation = 0,
-						segment_gap = 4,
+						segment_gap = 5.5,
 						size = {
-							114,
-							10,
+							112.5,
+							8.25,
 						},
 						thresholds = {
 							{
@@ -1924,6 +2882,58 @@ shift = c",
 				{
 					callbacks = {
 						value = {
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "state.in_play",
+												kind = "source",
+												source = "player_3",
+											},
+											op = "true",
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "toughness_frame",
+					label = "Toughness Frame",
+					offset = {
+						-70.25,
+						178.75,
+					},
+					style = {
+						bg_color = {
+							0,
+							0,
+							0,
+							0,
+						},
+						color = {
+							255,
+							92,
+							126,
+							142,
+						},
+						segment_gap = 4,
+						size = {
+							114,
+							6,
+						},
+					},
+					type = "progress_bar",
+					values = {
+						current = 100,
+						max = 100,
+					},
+				},
+				{
+					callbacks = {
+						value = {
 							color = {
 								kind = "thresholds",
 								thresholds = {
@@ -1931,9 +2941,9 @@ shift = c",
 										{
 											color = {
 												255,
-												120,
-												220,
-												255,
+												112,
+												168,
+												190,
 											},
 											pct = 0,
 										},
@@ -1962,31 +2972,47 @@ shift = c",
 							max = {
 								kind = "fixed",
 							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "state.in_play",
+												kind = "source",
+												source = "player_3",
+											},
+											op = "true",
+										},
+									},
+								},
+								kind = "conditions",
+							},
 						},
 					},
 					id = "progress_bar_1",
 					label = "Toughness Bar",
 					offset = {
-						-70,
-						180,
+						-69.5,
+						179.5,
 					},
 					style = {
 						bg_color = {
-							140,
-							0,
-							0,
-							0,
+							255,
+							20,
+							27,
+							31,
 						},
 						color = {
 							255,
-							125,
-							225,
-							234,
+							112,
+							168,
+							190,
 						},
 						segment_gap = 4,
 						size = {
-							114,
-							6,
+							112.5,
+							4.5,
 						},
 					},
 					type = "progress_bar",
@@ -2011,21 +3037,85 @@ shift = c",
 								kind = "source",
 								source = "player_3",
 							},
-							text2 = {
-								kind = "fixed",
-							},
-							text3 = {
-								field = "profile.name",
+						},
+					},
+					id = "class_icon",
+					label = "Class Icon",
+					offset = {
+						-70.25,
+						150.25,
+					},
+					style = {
+						align = "center_center",
+						color = {
+							255,
+							255,
+							255,
+							255,
+						},
+						font_size = 15,
+						font_type = "proxima_nova_bold",
+						segment_order = {
+							1,
+						},
+						shadow = true,
+						size = {
+							16,
+							19,
+						},
+					},
+					type = "text",
+					values = {
+						mode = "fixed",
+						text = "Text",
+						value_mode = "chain",
+					},
+				},
+				{
+					callbacks = {
+						value = {
+							color = {
+								field = "identity.slot_color",
 								kind = "source",
 								source = "player_3",
+							},
+							font_size = {
+								kind = "fixed",
+							},
+							text = {
+								body = "local p = sources.player_3\
+local name = p and p.profile and p.profile.name or \"\"\
+if state.full_name ~= name then\
+\9state.full_name = name\
+\9local plain = name:gsub(\"{#[^}]*}\", \"\")\
+\9local _, length = plain:gsub(\"[^\\128-\\191]\", \"\")\
+\9if length > 22 then\
+\9\9local count, last = 0, #plain\
+\9\9for i = 1, #plain do\
+\9\9\9local byte = plain:byte(i)\
+\9\9\9if byte < 128 or byte > 191 then\
+\9\9\9\9count = count + 1\
+\9\9\9\9if count == 21 then\
+\9\9\9\9\9last = i - 1\
+\9\9\9\9\9break\
+\9\9\9\9end\
+\9\9\9end\
+\9\9end\
+\9\9state.cut_name = plain:sub(1, last):gsub(\"%s+$\", \"\") .. \"...\"\
+\9else\
+\9\9state.cut_name = name\
+\9end\
+end\
+text = state.cut_name",
+								kind = "code",
 							},
 						},
 					},
 					id = "character_name",
 					label = "Character Name",
 					offset = {
-						-71,
-						152,
+						-52.25,
+						149.5,
 					},
 					style = {
 						align = "center_left",
@@ -2035,27 +3125,22 @@ shift = c",
 							255,
 							255,
 						},
-						font_size = 16,
+						font_size = 14,
 						font_type = "proxima_nova_bold",
 						segment_order = {
 							1,
-							2,
-							3,
 						},
 						shadow = true,
 						shrink_to_fit = true,
 						size = {
-							127,
+							96,
 							19,
 						},
 					},
 					type = "text",
 					values = {
 						mode = "fixed",
-						mode2 = "fixed",
-						mode3 = "fixed",
 						text = "Text",
-						text2 = " ",
 						value_mode = "chain",
 					},
 				},
@@ -2069,9 +3154,95 @@ shift = c",
 								kind = "fixed",
 							},
 							text = {
-								field = "profile.account_name",
+								field = "profile.platform_icon",
 								kind = "source",
 								source = "player_3",
+							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "profile.account_name",
+												kind = "source",
+												source = "player_3",
+											},
+											op = "true",
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "account_icon",
+					label = "Account Icon",
+					offset = {
+						-70.25,
+						132.75,
+					},
+					style = {
+						align = "center_center",
+						color = {
+							190,
+							236,
+							224,
+							198,
+						},
+						font_size = 12,
+						font_type = "proxima_nova_bold",
+						segment_order = {
+							1,
+						},
+						shadow = true,
+						size = {
+							16,
+							19,
+						},
+					},
+					type = "text",
+					values = {
+						mode = "fixed",
+						text = "",
+						value_mode = "chain",
+					},
+				},
+				{
+					callbacks = {
+						value = {
+							color = {
+								kind = "fixed",
+							},
+							font_size = {
+								kind = "fixed",
+							},
+							text = {
+								body = "local p = sources.player_3\
+local name = p and p.profile and p.profile.account_name or \"\"\
+if state.full_account_name ~= name then\
+\9state.full_account_name = name\
+\9local plain = name:gsub(\"{#[^}]*}\", \"\")\
+\9local _, length = plain:gsub(\"[^\\128-\\191]\", \"\")\
+\9if length > 22 then\
+\9\9local count, last = 0, #plain\
+\9\9for i = 1, #plain do\
+\9\9\9local byte = plain:byte(i)\
+\9\9\9if byte < 128 or byte > 191 then\
+\9\9\9\9count = count + 1\
+\9\9\9\9if count == 21 then\
+\9\9\9\9\9last = i - 1\
+\9\9\9\9\9break\
+\9\9\9\9end\
+\9\9\9end\
+\9\9end\
+\9\9state.cut_account_name = plain:sub(1, last):gsub(\"%s+$\", \"\") .. \"...\"\
+\9else\
+\9\9state.cut_account_name = name\
+\9end\
+end\
+text = state.cut_account_name",
+								kind = "code",
 							},
 							visible = {
 								conditions = {
@@ -2094,30 +3265,28 @@ shift = c",
 					id = "account_name",
 					label = "Account Name",
 					offset = {
-						-58,
-						136,
+						-52.25,
+						133.5,
 					},
 					style = {
-						align = "center_right",
+						align = "center_left",
 						color = {
-							255,
-							235,
-							235,
-							235,
+							190,
+							236,
+							224,
+							198,
 						},
-						font_size = 14,
+						font_size = 11,
 						font_type = "proxima_nova_bold",
-						prefix = "( ",
 						segment_order = {
 							1,
 						},
 						shadow = true,
 						shrink_to_fit = true,
 						size = {
-							127,
+							96,
 							19,
 						},
-						suffix = ")",
 					},
 					type = "text",
 					values = {
@@ -2150,7 +3319,7 @@ shift = c",
 					label = "Pocketable Icon",
 					offset = {
 						-71,
-						203,
+						200.5,
 					},
 					style = {
 						color = {
@@ -2203,8 +3372,8 @@ shift = c",
 					id = "stimm_icon",
 					label = "Stimm Icon",
 					offset = {
-						-54,
-						203,
+						-53.75,
+						200.5,
 					},
 					style = {
 						color = {
@@ -2273,9 +3442,9 @@ shift = c",
 										{
 											color = {
 												255,
-												80,
-												145,
-												255,
+												236,
+												224,
+												198,
 											},
 											pct = 100,
 										},
@@ -2313,16 +3482,16 @@ shift = c",
 					id = "ability_icon_2_count",
 					label = "Second Ability Count",
 					offset = {
-						33,
-						206,
+						16.75,
+						201.25,
 					},
 					style = {
-						align = "left",
+						align = "right",
 						color = {
 							255,
-							214,
-							231,
-							207,
+							236,
+							224,
+							198,
 						},
 						decimals = 0,
 						font_size = 16,
@@ -2373,8 +3542,8 @@ shift = c",
 					id = "ability_icon_2",
 					label = "Second Ability Icon",
 					offset = {
-						7,
-						200,
+						7.75,
+						198.25,
 					},
 					style = {
 						color = {
@@ -2384,8 +3553,8 @@ shift = c",
 							255,
 						},
 						size = {
-							25,
-							23,
+							21.75,
+							20.25,
 						},
 					},
 					type = "rect",
@@ -2437,9 +3606,9 @@ shift = c",
 										{
 											color = {
 												255,
-												80,
-												145,
-												255,
+												236,
+												224,
+												198,
 											},
 											pct = 100,
 										},
@@ -2482,16 +3651,16 @@ shift = c",
 					id = "nades",
 					label = "Blitz Count",
 					offset = {
-						33,
-						206,
+						16.75,
+						201.25,
 					},
 					style = {
-						align = "left",
+						align = "right",
 						color = {
 							255,
-							214,
-							231,
-							207,
+							236,
+							224,
+							198,
 						},
 						decimals = 0,
 						font_size = 16,
@@ -2540,8 +3709,8 @@ shift = c",
 					id = "blitz_icon",
 					label = "Blitz Icon",
 					offset = {
-						7,
-						200,
+						2.5,
+						196,
 					},
 					style = {
 						color = {
@@ -2551,8 +3720,8 @@ shift = c",
 							255,
 						},
 						size = {
-							25,
-							23,
+							25.5,
+							24,
 						},
 					},
 					type = "rect",
@@ -2577,27 +3746,27 @@ shift = c",
 										{
 											color = {
 												255,
-												80,
-												145,
-												255,
+												236,
+												224,
+												198,
 											},
 											pct = 0,
 										},
 										{
 											color = {
-												255,
-												255,
-												255,
-												255,
+												105,
+												169,
+												191,
+												153,
 											},
 											pct = 25,
 										},
 										{
 											color = {
-												255,
-												255,
-												255,
-												255,
+												105,
+												169,
+												191,
+												153,
 											},
 											pct = 50,
 										},
@@ -2630,19 +3799,19 @@ shift = c",
 					id = "ranged_icon",
 					label = "Ranged Icon",
 					offset = {
-						-57,
-						221,
+						-50.75,
+						224.5,
 					},
 					style = {
 						color = {
 							255,
-							255,
-							255,
-							255,
+							236,
+							224,
+							198,
 						},
 						size = {
-							100,
-							40,
+							91.5,
+							36.75,
 						},
 					},
 					type = "rect",
@@ -2669,27 +3838,27 @@ shift = c",
 										{
 											color = {
 												255,
-												80,
-												145,
-												255,
+												236,
+												224,
+												198,
 											},
 											pct = 0,
 										},
 										{
 											color = {
-												255,
-												255,
-												255,
-												255,
+												105,
+												169,
+												191,
+												153,
 											},
 											pct = 25,
 										},
 										{
 											color = {
-												255,
-												255,
-												255,
-												255,
+												105,
+												169,
+												191,
+												153,
 											},
 											pct = 50,
 										},
@@ -2723,19 +3892,19 @@ shift = c",
 					id = "melee_icon",
 					label = "Melee Icon",
 					offset = {
-						-156,
-						221,
+						-151.25,
+						224.5,
 					},
 					style = {
 						color = {
 							255,
-							255,
-							255,
-							255,
+							236,
+							224,
+							198,
 						},
 						size = {
-							100,
-							40,
+							92.25,
+							36.75,
 						},
 					},
 					type = "rect",
@@ -2789,9 +3958,9 @@ shift = c",
 										{
 											color = {
 												255,
-												80,
-												145,
-												255,
+												236,
+												224,
+												198,
 											},
 											pct = 100,
 										},
@@ -2830,8 +3999,8 @@ shift = c",
 					id = "ammo_percent",
 					label = "Ammo %",
 					offset = {
-						-34,
-						200,
+						-34.25,
+						198.25,
 					},
 					style = {
 						font_size = 16,
@@ -2873,7 +4042,7 @@ shift = c",
 					label = "Rescue In...",
 					offset = {
 						-71,
-						180,
+						178.75,
 					},
 					players = {
 						player_3 = {
@@ -2935,8 +4104,8 @@ shift = c",
 					id = "hogtied",
 					label = "Hogtied",
 					offset = {
-						-66,
-						180,
+						-65.75,
+						178.75,
 					},
 					style = {
 						align = "top_center",
@@ -2987,7 +4156,7 @@ shift = c",
 					id = "ability_placeholder",
 					label = "Ability Placeholder",
 					offset = {
-						-154,
+						-154.25,
 						151,
 					},
 					style = {
@@ -2998,8 +4167,8 @@ shift = c",
 							10,
 						},
 						size = {
-							82,
-							70,
+							82.5,
+							69.75,
 						},
 					},
 					type = "rect",
@@ -3026,7 +4195,7 @@ visible = not (p and p.ability and p.ability.icon) and not (state.bdi and state.
 					id = "ability_placeholder_glyph",
 					label = "Ability Placeholder Glyph",
 					offset = {
-						-154,
+						-154.25,
 						151,
 					},
 					style = {
@@ -3073,7 +4242,7 @@ visible = not (p and p.ability and p.ability.icon) and not (state.bdi and state.
 					label = "Ability Icon",
 					offset = {
 						-149,
-						155,
+						154.75,
 					},
 					style = {
 						color = {
@@ -3084,7 +4253,7 @@ visible = not (p and p.ability and p.ability.icon) and not (state.bdi and state.
 						},
 						size = {
 							72,
-							62,
+							62.25,
 						},
 					},
 					type = "rect",
@@ -3105,7 +4274,7 @@ visible = state.bdi and state.bdi.should_show(sources.player_3)",
 					id = "rect_1",
 					label = "Hexagon Backing",
 					offset = {
-						-154,
+						-154.25,
 						151,
 					},
 					style = {
@@ -3116,8 +4285,8 @@ visible = state.bdi and state.bdi.should_show(sources.player_3)",
 							0,
 						},
 						size = {
-							82,
-							70,
+							82.5,
+							69.75,
 						},
 					},
 					type = "rect",
@@ -3149,7 +4318,7 @@ visible = state.bdi and state.bdi.should_show(sources.player_3)",
 					label = "Status Icon",
 					offset = {
 						-143,
-						156,
+						156.25,
 					},
 					style = {
 						color = {
@@ -3190,18 +4359,18 @@ visible = state.bdi and state.bdi.should_show(sources.player_3)",
 					label = "Ability Ready Glow",
 					offset = {
 						-158,
-						144,
+						144.25,
 					},
 					style = {
 						color = {
-							255,
-							204,
-							119,
-							0,
+							150,
+							169,
+							191,
+							153,
 						},
 						size = {
-							91,
-							83,
+							90.75,
+							82.5,
 						},
 						transition = {
 							fade_in = 0.20000000000000001,
@@ -3215,11 +4384,6 @@ visible = state.bdi and state.bdi.should_show(sources.player_3)",
 				{
 					callbacks = {
 						value = {
-							color = {
-								field = "identity.slot_color",
-								kind = "source",
-								source = "player_3",
-							},
 							material = {
 								kind = "fixed",
 							},
@@ -3228,19 +4392,19 @@ visible = state.bdi and state.bdi.should_show(sources.player_3)",
 					id = "combat_frame_inner",
 					label = "Combat Frame Inner",
 					offset = {
-						-162,
+						-161.75,
 						136,
 					},
 					style = {
 						color = {
 							255,
-							255,
-							255,
-							255,
+							169,
+							191,
+							153,
 						},
 						size = {
-							100,
-							100,
+							99.75,
+							99.75,
 						},
 					},
 					type = "rect",
@@ -3299,18 +4463,34 @@ shift = c",
 									31,
 								},
 							},
+							{
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "status.has_golden_health",
+												kind = "source",
+												source = "player_3",
+											},
+											op = "true",
+										},
+									},
+								},
+								value = {
+									255,
+									196,
+									195,
+									108,
+								},
+							},
 						},
 						kind = "cases",
-						read = {
-							field = "status.health_color",
-							kind = "source",
-							source = "player_3",
-						},
 						value = {
 							255,
-							210,
-							210,
-							210,
+							236,
+							224,
+							198,
 						},
 					},
 					id = "health_tint",
@@ -3318,7 +4498,7 @@ shift = c",
 					type = "color",
 				},
 			},
-			version = 9,
+			version = 10,
 			visible = {
 				conditions = {
 					rows = {
@@ -3353,6 +4533,7 @@ shift = c",
 				1440,
 			},
 			gamemodes = {
+				expedition = true,
 				mission = true,
 			},
 			grid_cols = 0,
@@ -3364,26 +4545,288 @@ shift = c",
 			name = "compact_player_panel_4",
 			nodes = {
 				{
-					id = "rect_6",
-					label = "Backing Color",
+					id = "shade_1",
+					label = "Soft Shade 1",
 					offset = {
-						-70,
-						173,
+						-188,
+						95,
 					},
 					style = {
 						color = {
-							128,
-							11,
-							28,
+							120,
+							15,
 							12,
+							9,
 						},
 						size = {
-							114,
-							26,
+							205,
+							195,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/masks/gradient_radial",
+					},
+				},
+				{
+					id = "shade_2",
+					label = "Soft Shade 2",
+					offset = {
+						-167,
+						95,
+					},
+					style = {
+						color = {
+							120,
+							15,
+							12,
+							9,
+						},
+						size = {
+							205,
+							195,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/masks/gradient_radial",
+					},
+				},
+				{
+					id = "shade_3",
+					label = "Soft Shade 3",
+					offset = {
+						-146,
+						95,
+					},
+					style = {
+						color = {
+							120,
+							15,
+							12,
+							9,
+						},
+						size = {
+							205,
+							195,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/masks/gradient_radial",
+					},
+				},
+				{
+					id = "shade_4",
+					label = "Soft Shade 4",
+					offset = {
+						-125,
+						95,
+					},
+					style = {
+						color = {
+							120,
+							15,
+							12,
+							9,
+						},
+						size = {
+							205,
+							195,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/masks/gradient_radial",
+					},
+				},
+				{
+					id = "row_line",
+					label = "Weapon Row Line",
+					offset = {
+						-154.25,
+						223.75,
+					},
+					style = {
+						color = {
+							150,
+							169,
+							191,
+							153,
+						},
+						size = {
+							198,
+							1.5,
 						},
 					},
 					type = "rect",
 					values = {},
+				},
+				{
+					id = "weapon_divider",
+					label = "Weapon Divider",
+					offset = {
+						-56,
+						229,
+					},
+					style = {
+						color = {
+							150,
+							169,
+							191,
+							153,
+						},
+						size = {
+							1.5,
+							26.25,
+						},
+					},
+					type = "rect",
+					values = {},
+				},
+				{
+					id = "rect_6",
+					label = "Backing Color",
+					offset = {
+						-70.25,
+						172.75,
+					},
+					style = {
+						color = {
+							128,
+							15,
+							12,
+							9,
+						},
+						size = {
+							114,
+							23.25,
+						},
+					},
+					type = "rect",
+					values = {},
+				},
+				{
+					id = "accent_line",
+					label = "Accent Line",
+					offset = {
+						-70.25,
+						196.75,
+					},
+					style = {
+						color = {
+							255,
+							169,
+							191,
+							153,
+						},
+						size = {
+							114,
+							1.5,
+						},
+					},
+					type = "rect",
+					values = {},
+				},
+				{
+					id = "name_line",
+					label = "Name Line",
+					offset = {
+						-70.25,
+						169.75,
+					},
+					style = {
+						color = {
+							255,
+							169,
+							191,
+							153,
+						},
+						size = {
+							114,
+							1.5,
+						},
+					},
+					type = "rect",
+					values = {},
+				},
+				{
+					callbacks = {
+						value = {
+							segments = {
+								field = "status.wounds_max",
+								kind = "source",
+								source = "player_4",
+							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "state.in_play",
+												kind = "source",
+												source = "player_4",
+											},
+											op = "true",
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "health_frame",
+					label = "Health Segment Frame",
+					offset = {
+						-70.25,
+						186.25,
+					},
+					style = {
+						bg_color = {
+							0,
+							0,
+							0,
+							0,
+						},
+						color = {
+							255,
+							111,
+							125,
+							103,
+						},
+						rotation = 0,
+						segment_gap = 4,
+						size = {
+							114,
+							9.75,
+						},
+						thresholds = {
+							{
+								color = {
+									255,
+									243,
+									87,
+									87,
+								},
+								pct = 0,
+							},
+							{
+								color = {
+									255,
+									245,
+									245,
+									245,
+								},
+								pct = 25,
+							},
+						},
+					},
+					type = "progress_bar",
+					values = {
+						current = 100,
+						max = 100,
+					},
 				},
 				{
 					callbacks = {
@@ -3405,20 +4848,36 @@ shift = c",
 								kind = "source",
 								source = "player_4",
 							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "state.in_play",
+												kind = "source",
+												source = "player_4",
+											},
+											op = "true",
+										},
+									},
+								},
+								kind = "conditions",
+							},
 						},
 					},
 					id = "health_bar",
 					label = "Health Bar",
 					offset = {
-						-70,
-						189,
+						-69.5,
+						187,
 					},
 					style = {
 						bg_color = {
-							140,
-							0,
-							0,
-							0,
+							255,
+							30,
+							26,
+							22,
 						},
 						color = {
 							255,
@@ -3427,10 +4886,10 @@ shift = c",
 							255,
 						},
 						rotation = 0,
-						segment_gap = 4,
+						segment_gap = 5.5,
 						size = {
-							114,
-							10,
+							112.5,
+							8.25,
 						},
 						thresholds = {
 							{
@@ -3462,6 +4921,63 @@ shift = c",
 				{
 					callbacks = {
 						value = {
+							segments = {
+								field = "ability.max_charges",
+								kind = "source",
+								source = "player_4",
+							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "state.in_play",
+												kind = "source",
+												source = "player_4",
+											},
+											op = "true",
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "charge_frame",
+					label = "Ability Charge Frame",
+					offset = {
+						-70.25,
+						172.75,
+					},
+					style = {
+						bg_color = {
+							0,
+							0,
+							0,
+							0,
+						},
+						color = {
+							255,
+							111,
+							125,
+							103,
+						},
+						segment_gap = 3,
+						size = {
+							114,
+							4.5,
+						},
+					},
+					type = "progress_bar",
+					values = {
+						current = 100,
+						max = 100,
+					},
+				},
+				{
+					callbacks = {
+						value = {
 							color = {
 								field = "identity.slot_color",
 								kind = "source",
@@ -3483,20 +4999,36 @@ shift = c",
 							thresholds = {
 								kind = "fixed",
 							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "state.in_play",
+												kind = "source",
+												source = "player_4",
+											},
+											op = "true",
+										},
+									},
+								},
+								kind = "conditions",
+							},
 						},
 					},
 					id = "ability_charge_bar",
 					label = "Ability Charge Bar",
 					offset = {
-						-70,
-						173,
+						-69.5,
+						173.5,
 					},
 					style = {
 						bg_color = {
-							140,
-							0,
-							0,
-							0,
+							255,
+							28,
+							25,
+							21,
 						},
 						color = {
 							255,
@@ -3504,10 +5036,10 @@ shift = c",
 							223,
 							186,
 						},
-						segment_gap = 3,
+						segment_gap = 4.5,
 						size = {
-							114,
-							4,
+							112.5,
+							3,
 						},
 						thresholds = {
 							{
@@ -3546,13 +5078,29 @@ shift = c",
 								kind = "source",
 								source = "player_4",
 							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "state.in_play",
+												kind = "source",
+												source = "player_4",
+											},
+											op = "true",
+										},
+									},
+								},
+								kind = "conditions",
+							},
 						},
 					},
 					id = "corruption_bar",
 					label = "Corruption Bar",
 					offset = {
-						-70,
-						189,
+						-69.5,
+						187,
 					},
 					style = {
 						bg_color = {
@@ -3569,10 +5117,10 @@ shift = c",
 						},
 						orientation = "right_left",
 						rotation = 0,
-						segment_gap = 4,
+						segment_gap = 5.5,
 						size = {
-							114,
-							10,
+							112.5,
+							8.25,
 						},
 						thresholds = {
 							{
@@ -3595,6 +5143,58 @@ shift = c",
 				{
 					callbacks = {
 						value = {
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "state.in_play",
+												kind = "source",
+												source = "player_4",
+											},
+											op = "true",
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "toughness_frame",
+					label = "Toughness Frame",
+					offset = {
+						-70.25,
+						178.75,
+					},
+					style = {
+						bg_color = {
+							0,
+							0,
+							0,
+							0,
+						},
+						color = {
+							255,
+							92,
+							126,
+							142,
+						},
+						segment_gap = 4,
+						size = {
+							114,
+							6,
+						},
+					},
+					type = "progress_bar",
+					values = {
+						current = 100,
+						max = 100,
+					},
+				},
+				{
+					callbacks = {
+						value = {
 							color = {
 								kind = "thresholds",
 								thresholds = {
@@ -3602,9 +5202,9 @@ shift = c",
 										{
 											color = {
 												255,
-												120,
-												220,
-												255,
+												112,
+												168,
+												190,
 											},
 											pct = 0,
 										},
@@ -3633,31 +5233,47 @@ shift = c",
 							max = {
 								kind = "fixed",
 							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "state.in_play",
+												kind = "source",
+												source = "player_4",
+											},
+											op = "true",
+										},
+									},
+								},
+								kind = "conditions",
+							},
 						},
 					},
 					id = "progress_bar_1",
 					label = "Toughness Bar",
 					offset = {
-						-70,
-						180,
+						-69.5,
+						179.5,
 					},
 					style = {
 						bg_color = {
-							140,
-							0,
-							0,
-							0,
+							255,
+							20,
+							27,
+							31,
 						},
 						color = {
 							255,
-							125,
-							225,
-							234,
+							112,
+							168,
+							190,
 						},
 						segment_gap = 4,
 						size = {
-							114,
-							6,
+							112.5,
+							4.5,
 						},
 					},
 					type = "progress_bar",
@@ -3682,21 +5298,85 @@ shift = c",
 								kind = "source",
 								source = "player_4",
 							},
-							text2 = {
-								kind = "fixed",
-							},
-							text3 = {
-								field = "profile.name",
+						},
+					},
+					id = "class_icon",
+					label = "Class Icon",
+					offset = {
+						-70.25,
+						150.25,
+					},
+					style = {
+						align = "center_center",
+						color = {
+							255,
+							255,
+							255,
+							255,
+						},
+						font_size = 15,
+						font_type = "proxima_nova_bold",
+						segment_order = {
+							1,
+						},
+						shadow = true,
+						size = {
+							16,
+							19,
+						},
+					},
+					type = "text",
+					values = {
+						mode = "fixed",
+						text = "Text",
+						value_mode = "chain",
+					},
+				},
+				{
+					callbacks = {
+						value = {
+							color = {
+								field = "identity.slot_color",
 								kind = "source",
 								source = "player_4",
+							},
+							font_size = {
+								kind = "fixed",
+							},
+							text = {
+								body = "local p = sources.player_4\
+local name = p and p.profile and p.profile.name or \"\"\
+if state.full_name ~= name then\
+\9state.full_name = name\
+\9local plain = name:gsub(\"{#[^}]*}\", \"\")\
+\9local _, length = plain:gsub(\"[^\\128-\\191]\", \"\")\
+\9if length > 22 then\
+\9\9local count, last = 0, #plain\
+\9\9for i = 1, #plain do\
+\9\9\9local byte = plain:byte(i)\
+\9\9\9if byte < 128 or byte > 191 then\
+\9\9\9\9count = count + 1\
+\9\9\9\9if count == 21 then\
+\9\9\9\9\9last = i - 1\
+\9\9\9\9\9break\
+\9\9\9\9end\
+\9\9\9end\
+\9\9end\
+\9\9state.cut_name = plain:sub(1, last):gsub(\"%s+$\", \"\") .. \"...\"\
+\9else\
+\9\9state.cut_name = name\
+\9end\
+end\
+text = state.cut_name",
+								kind = "code",
 							},
 						},
 					},
 					id = "character_name",
 					label = "Character Name",
 					offset = {
-						-71,
-						152,
+						-52.25,
+						149.5,
 					},
 					style = {
 						align = "center_left",
@@ -3706,27 +5386,22 @@ shift = c",
 							255,
 							255,
 						},
-						font_size = 16,
+						font_size = 14,
 						font_type = "proxima_nova_bold",
 						segment_order = {
 							1,
-							2,
-							3,
 						},
 						shadow = true,
 						shrink_to_fit = true,
 						size = {
-							127,
+							96,
 							19,
 						},
 					},
 					type = "text",
 					values = {
 						mode = "fixed",
-						mode2 = "fixed",
-						mode3 = "fixed",
 						text = "Text",
-						text2 = " ",
 						value_mode = "chain",
 					},
 				},
@@ -3740,9 +5415,95 @@ shift = c",
 								kind = "fixed",
 							},
 							text = {
-								field = "profile.account_name",
+								field = "profile.platform_icon",
 								kind = "source",
 								source = "player_4",
+							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "profile.account_name",
+												kind = "source",
+												source = "player_4",
+											},
+											op = "true",
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "account_icon",
+					label = "Account Icon",
+					offset = {
+						-70.25,
+						132.75,
+					},
+					style = {
+						align = "center_center",
+						color = {
+							190,
+							236,
+							224,
+							198,
+						},
+						font_size = 12,
+						font_type = "proxima_nova_bold",
+						segment_order = {
+							1,
+						},
+						shadow = true,
+						size = {
+							16,
+							19,
+						},
+					},
+					type = "text",
+					values = {
+						mode = "fixed",
+						text = "",
+						value_mode = "chain",
+					},
+				},
+				{
+					callbacks = {
+						value = {
+							color = {
+								kind = "fixed",
+							},
+							font_size = {
+								kind = "fixed",
+							},
+							text = {
+								body = "local p = sources.player_4\
+local name = p and p.profile and p.profile.account_name or \"\"\
+if state.full_account_name ~= name then\
+\9state.full_account_name = name\
+\9local plain = name:gsub(\"{#[^}]*}\", \"\")\
+\9local _, length = plain:gsub(\"[^\\128-\\191]\", \"\")\
+\9if length > 22 then\
+\9\9local count, last = 0, #plain\
+\9\9for i = 1, #plain do\
+\9\9\9local byte = plain:byte(i)\
+\9\9\9if byte < 128 or byte > 191 then\
+\9\9\9\9count = count + 1\
+\9\9\9\9if count == 21 then\
+\9\9\9\9\9last = i - 1\
+\9\9\9\9\9break\
+\9\9\9\9end\
+\9\9\9end\
+\9\9end\
+\9\9state.cut_account_name = plain:sub(1, last):gsub(\"%s+$\", \"\") .. \"...\"\
+\9else\
+\9\9state.cut_account_name = name\
+\9end\
+end\
+text = state.cut_account_name",
+								kind = "code",
 							},
 							visible = {
 								conditions = {
@@ -3765,30 +5526,28 @@ shift = c",
 					id = "account_name",
 					label = "Account Name",
 					offset = {
-						-58,
-						136,
+						-52.25,
+						133.5,
 					},
 					style = {
-						align = "center_right",
+						align = "center_left",
 						color = {
-							255,
-							235,
-							235,
-							235,
+							190,
+							236,
+							224,
+							198,
 						},
-						font_size = 14,
+						font_size = 11,
 						font_type = "proxima_nova_bold",
-						prefix = "( ",
 						segment_order = {
 							1,
 						},
 						shadow = true,
 						shrink_to_fit = true,
 						size = {
-							127,
+							96,
 							19,
 						},
-						suffix = ")",
 					},
 					type = "text",
 					values = {
@@ -3821,7 +5580,7 @@ shift = c",
 					label = "Pocketable Icon",
 					offset = {
 						-71,
-						203,
+						200.5,
 					},
 					style = {
 						color = {
@@ -3874,8 +5633,8 @@ shift = c",
 					id = "stimm_icon",
 					label = "Stimm Icon",
 					offset = {
-						-54,
-						203,
+						-53.75,
+						200.5,
 					},
 					style = {
 						color = {
@@ -3944,9 +5703,9 @@ shift = c",
 										{
 											color = {
 												255,
-												80,
-												145,
-												255,
+												236,
+												224,
+												198,
 											},
 											pct = 100,
 										},
@@ -3984,16 +5743,16 @@ shift = c",
 					id = "ability_icon_2_count",
 					label = "Second Ability Count",
 					offset = {
-						33,
-						206,
+						16.75,
+						201.25,
 					},
 					style = {
-						align = "left",
+						align = "right",
 						color = {
 							255,
-							214,
-							231,
-							207,
+							236,
+							224,
+							198,
 						},
 						decimals = 0,
 						font_size = 16,
@@ -4044,8 +5803,8 @@ shift = c",
 					id = "ability_icon_2",
 					label = "Second Ability Icon",
 					offset = {
-						7,
-						200,
+						7.75,
+						198.25,
 					},
 					style = {
 						color = {
@@ -4055,8 +5814,8 @@ shift = c",
 							255,
 						},
 						size = {
-							25,
-							23,
+							21.75,
+							20.25,
 						},
 					},
 					type = "rect",
@@ -4108,9 +5867,9 @@ shift = c",
 										{
 											color = {
 												255,
-												80,
-												145,
-												255,
+												236,
+												224,
+												198,
 											},
 											pct = 100,
 										},
@@ -4153,16 +5912,16 @@ shift = c",
 					id = "nades",
 					label = "Blitz Count",
 					offset = {
-						33,
-						206,
+						16.75,
+						201.25,
 					},
 					style = {
-						align = "left",
+						align = "right",
 						color = {
 							255,
-							214,
-							231,
-							207,
+							236,
+							224,
+							198,
 						},
 						decimals = 0,
 						font_size = 16,
@@ -4211,8 +5970,8 @@ shift = c",
 					id = "blitz_icon",
 					label = "Blitz Icon",
 					offset = {
-						7,
-						200,
+						2.5,
+						196,
 					},
 					style = {
 						color = {
@@ -4222,8 +5981,8 @@ shift = c",
 							255,
 						},
 						size = {
-							25,
-							23,
+							25.5,
+							24,
 						},
 					},
 					type = "rect",
@@ -4248,27 +6007,27 @@ shift = c",
 										{
 											color = {
 												255,
-												80,
-												145,
-												255,
+												236,
+												224,
+												198,
 											},
 											pct = 0,
 										},
 										{
 											color = {
-												255,
-												255,
-												255,
-												255,
+												105,
+												169,
+												191,
+												153,
 											},
 											pct = 25,
 										},
 										{
 											color = {
-												255,
-												255,
-												255,
-												255,
+												105,
+												169,
+												191,
+												153,
 											},
 											pct = 50,
 										},
@@ -4301,19 +6060,19 @@ shift = c",
 					id = "ranged_icon",
 					label = "Ranged Icon",
 					offset = {
-						-57,
-						221,
+						-50.75,
+						224.5,
 					},
 					style = {
 						color = {
 							255,
-							255,
-							255,
-							255,
+							236,
+							224,
+							198,
 						},
 						size = {
-							100,
-							40,
+							91.5,
+							36.75,
 						},
 					},
 					type = "rect",
@@ -4340,27 +6099,27 @@ shift = c",
 										{
 											color = {
 												255,
-												80,
-												145,
-												255,
+												236,
+												224,
+												198,
 											},
 											pct = 0,
 										},
 										{
 											color = {
-												255,
-												255,
-												255,
-												255,
+												105,
+												169,
+												191,
+												153,
 											},
 											pct = 25,
 										},
 										{
 											color = {
-												255,
-												255,
-												255,
-												255,
+												105,
+												169,
+												191,
+												153,
 											},
 											pct = 50,
 										},
@@ -4394,19 +6153,19 @@ shift = c",
 					id = "melee_icon",
 					label = "Melee Icon",
 					offset = {
-						-156,
-						221,
+						-151.25,
+						224.5,
 					},
 					style = {
 						color = {
 							255,
-							255,
-							255,
-							255,
+							236,
+							224,
+							198,
 						},
 						size = {
-							100,
-							40,
+							92.25,
+							36.75,
 						},
 					},
 					type = "rect",
@@ -4460,9 +6219,9 @@ shift = c",
 										{
 											color = {
 												255,
-												80,
-												145,
-												255,
+												236,
+												224,
+												198,
 											},
 											pct = 100,
 										},
@@ -4501,8 +6260,8 @@ shift = c",
 					id = "ammo_percent",
 					label = "Ammo %",
 					offset = {
-						-34,
-						200,
+						-34.25,
+						198.25,
 					},
 					style = {
 						font_size = 16,
@@ -4544,7 +6303,7 @@ shift = c",
 					label = "Rescue In...",
 					offset = {
 						-71,
-						180,
+						178.75,
 					},
 					players = {
 						player_4 = {
@@ -4606,8 +6365,8 @@ shift = c",
 					id = "hogtied",
 					label = "Hogtied",
 					offset = {
-						-66,
-						180,
+						-65.75,
+						178.75,
 					},
 					style = {
 						align = "top_center",
@@ -4658,7 +6417,7 @@ shift = c",
 					id = "ability_placeholder",
 					label = "Ability Placeholder",
 					offset = {
-						-154,
+						-154.25,
 						151,
 					},
 					style = {
@@ -4669,8 +6428,8 @@ shift = c",
 							10,
 						},
 						size = {
-							82,
-							70,
+							82.5,
+							69.75,
 						},
 					},
 					type = "rect",
@@ -4697,7 +6456,7 @@ visible = not (p and p.ability and p.ability.icon) and not (state.bdi and state.
 					id = "ability_placeholder_glyph",
 					label = "Ability Placeholder Glyph",
 					offset = {
-						-154,
+						-154.25,
 						151,
 					},
 					style = {
@@ -4744,7 +6503,7 @@ visible = not (p and p.ability and p.ability.icon) and not (state.bdi and state.
 					label = "Ability Icon",
 					offset = {
 						-149,
-						155,
+						154.75,
 					},
 					style = {
 						color = {
@@ -4755,7 +6514,7 @@ visible = not (p and p.ability and p.ability.icon) and not (state.bdi and state.
 						},
 						size = {
 							72,
-							62,
+							62.25,
 						},
 					},
 					type = "rect",
@@ -4776,7 +6535,7 @@ visible = state.bdi and state.bdi.should_show(sources.player_4)",
 					id = "rect_1",
 					label = "Hexagon Backing",
 					offset = {
-						-154,
+						-154.25,
 						151,
 					},
 					style = {
@@ -4787,8 +6546,8 @@ visible = state.bdi and state.bdi.should_show(sources.player_4)",
 							0,
 						},
 						size = {
-							82,
-							70,
+							82.5,
+							69.75,
 						},
 					},
 					type = "rect",
@@ -4820,7 +6579,7 @@ visible = state.bdi and state.bdi.should_show(sources.player_4)",
 					label = "Status Icon",
 					offset = {
 						-143,
-						156,
+						156.25,
 					},
 					style = {
 						color = {
@@ -4861,18 +6620,18 @@ visible = state.bdi and state.bdi.should_show(sources.player_4)",
 					label = "Ability Ready Glow",
 					offset = {
 						-158,
-						144,
+						144.25,
 					},
 					style = {
 						color = {
-							255,
-							204,
-							119,
-							0,
+							150,
+							169,
+							191,
+							153,
 						},
 						size = {
-							91,
-							83,
+							90.75,
+							82.5,
 						},
 						transition = {
 							fade_in = 0.20000000000000001,
@@ -4886,11 +6645,6 @@ visible = state.bdi and state.bdi.should_show(sources.player_4)",
 				{
 					callbacks = {
 						value = {
-							color = {
-								field = "identity.slot_color",
-								kind = "source",
-								source = "player_4",
-							},
 							material = {
 								kind = "fixed",
 							},
@@ -4899,19 +6653,19 @@ visible = state.bdi and state.bdi.should_show(sources.player_4)",
 					id = "combat_frame_inner",
 					label = "Combat Frame Inner",
 					offset = {
-						-162,
+						-161.75,
 						136,
 					},
 					style = {
 						color = {
 							255,
-							255,
-							255,
-							255,
+							169,
+							191,
+							153,
 						},
 						size = {
-							100,
-							100,
+							99.75,
+							99.75,
 						},
 					},
 					type = "rect",
@@ -4970,18 +6724,34 @@ shift = c",
 									31,
 								},
 							},
+							{
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "status.has_golden_health",
+												kind = "source",
+												source = "player_4",
+											},
+											op = "true",
+										},
+									},
+								},
+								value = {
+									255,
+									196,
+									195,
+									108,
+								},
+							},
 						},
 						kind = "cases",
-						read = {
-							field = "status.health_color",
-							kind = "source",
-							source = "player_4",
-						},
 						value = {
 							255,
-							210,
-							210,
-							210,
+							236,
+							224,
+							198,
 						},
 					},
 					id = "health_tint",
@@ -4989,7 +6759,7 @@ shift = c",
 					type = "color",
 				},
 			},
-			version = 9,
+			version = 10,
 			visible = {
 				conditions = {
 					rows = {
@@ -5019,6 +6789,6 @@ shift = c",
 	},
 	kind = "folder",
 	label = "Player Panels (Full Set)",
-	mod_version = 23,
+	mod_version = 25,
 	summary = "Full set of compact player panels for slots 2, 3, and 4. Status icons (downed, netted, pounced and more) need Player State Indicators.",
 }

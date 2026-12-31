@@ -6,6 +6,7 @@ return {
 		1440,
 	},
 	gamemodes = {
+		expedition = true,
 		meatgrinder = true,
 		mission = true,
 	},
@@ -15,9 +16,196 @@ return {
 	library_label = "Coherency Aura",
 	localizations = {},
 	member_id = "coherency",
-	mod_version = 3,
+	mod_version = 5,
 	name = "coherency",
 	nodes = {
+		{
+			callbacks = {
+				value = {
+					visible = {
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "state.in_your_coherency",
+										kind = "source",
+										source = "player_2",
+									},
+									op = "true",
+								},
+								{
+									join = "or",
+									lhs = {
+										field = "state.in_your_coherency",
+										kind = "source",
+										source = "player_3",
+									},
+									op = "true",
+								},
+								{
+									join = "or",
+									lhs = {
+										field = "state.in_your_coherency",
+										kind = "source",
+										source = "player_4",
+									},
+									op = "true",
+								},
+							},
+						},
+						kind = "conditions",
+					},
+				},
+			},
+			id = "deco_shade",
+			label = "Soft Shade",
+			offset = {
+				-105,
+				70,
+			},
+			style = {
+				color = {
+					140,
+					15,
+					12,
+					9,
+				},
+				size = {
+					150,
+					56,
+				},
+			},
+			type = "rect",
+			values = {
+				material = "content/ui/materials/masks/gradient_radial",
+			},
+		},
+		{
+			callbacks = {
+				value = {
+					visible = {
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "state.in_your_coherency",
+										kind = "source",
+										source = "player_2",
+									},
+									op = "true",
+								},
+								{
+									join = "or",
+									lhs = {
+										field = "state.in_your_coherency",
+										kind = "source",
+										source = "player_3",
+									},
+									op = "true",
+								},
+								{
+									join = "or",
+									lhs = {
+										field = "state.in_your_coherency",
+										kind = "source",
+										source = "player_4",
+									},
+									op = "true",
+								},
+							},
+						},
+						kind = "conditions",
+					},
+				},
+			},
+			id = "deco_line_right",
+			label = "Accent Line Right",
+			offset = {
+				-30,
+				112,
+			},
+			style = {
+				color = {
+					255,
+					169,
+					191,
+					153,
+				},
+				size = {
+					60,
+					2.25,
+				},
+			},
+			type = "rect",
+			values = {
+				material = "content/ui/materials/hud/backgrounds/fade_horizontal",
+			},
+		},
+		{
+			callbacks = {
+				value = {
+					visible = {
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "state.in_your_coherency",
+										kind = "source",
+										source = "player_2",
+									},
+									op = "true",
+								},
+								{
+									join = "or",
+									lhs = {
+										field = "state.in_your_coherency",
+										kind = "source",
+										source = "player_3",
+									},
+									op = "true",
+								},
+								{
+									join = "or",
+									lhs = {
+										field = "state.in_your_coherency",
+										kind = "source",
+										source = "player_4",
+									},
+									op = "true",
+								},
+							},
+						},
+						kind = "conditions",
+					},
+				},
+			},
+			id = "deco_line_left",
+			label = "Accent Line Left",
+			offset = {
+				-90,
+				112,
+			},
+			style = {
+				color = {
+					255,
+					169,
+					191,
+					153,
+				},
+				size = {
+					60,
+					2.25,
+				},
+			},
+			type = "rect",
+			values = {
+				flip = "flip_x",
+				material = "content/ui/materials/hud/backgrounds/fade_horizontal",
+			},
+		},
 		{
 			callbacks = {
 				value = {
@@ -28,6 +216,24 @@ return {
 					},
 					offset = {
 						kind = "fixed",
+					},
+					shift = {
+						body = "local n, at = 0, 0\
+for k = 2, 4 do\
+  local p = sources[\"player_\" .. k]\
+  if p and p.state and p.state.in_your_coherency then\
+    n = n + 1\
+    if k == 2 then at = n end\
+  end\
+end\
+local dx = at > 0 and (at - (n + 1) / 2) * 33 - -33 or 0\
+local c = state.center\
+if not c or c[1] ~= dx then\
+  c = { dx, 0 }\
+  state.center = c\
+end\
+shift = c",
+						kind = "code",
 					},
 					text = {
 						field = "identity.text_icon",
@@ -63,7 +269,7 @@ return {
 			},
 			style = {
 				align = "center",
-				font_size = 31,
+				font_size = 28,
 				shadow = true,
 			},
 			type = "text",
@@ -84,6 +290,24 @@ return {
 					},
 					offset = {
 						kind = "fixed",
+					},
+					shift = {
+						body = "local n, at = 0, 0\
+for k = 2, 4 do\
+  local p = sources[\"player_\" .. k]\
+  if p and p.state and p.state.in_your_coherency then\
+    n = n + 1\
+    if k == 3 then at = n end\
+  end\
+end\
+local dx = at > 0 and (at - (n + 1) / 2) * 33 - 0 or 0\
+local c = state.center\
+if not c or c[1] ~= dx then\
+  c = { dx, 0 }\
+  state.center = c\
+end\
+shift = c",
+						kind = "code",
 					},
 					text = {
 						field = "identity.text_icon",
@@ -119,7 +343,7 @@ return {
 			},
 			style = {
 				align = "center",
-				font_size = 31,
+				font_size = 28,
 				shadow = true,
 			},
 			type = "text",
@@ -140,6 +364,24 @@ return {
 					},
 					offset = {
 						kind = "fixed",
+					},
+					shift = {
+						body = "local n, at = 0, 0\
+for k = 2, 4 do\
+  local p = sources[\"player_\" .. k]\
+  if p and p.state and p.state.in_your_coherency then\
+    n = n + 1\
+    if k == 4 then at = n end\
+  end\
+end\
+local dx = at > 0 and (at - (n + 1) / 2) * 33 - 33 or 0\
+local c = state.center\
+if not c or c[1] ~= dx then\
+  c = { dx, 0 }\
+  state.center = c\
+end\
+shift = c",
+						kind = "code",
 					},
 					text = {
 						field = "identity.text_icon",
@@ -175,7 +417,7 @@ return {
 			},
 			style = {
 				align = "center",
-				font_size = 31,
+				font_size = 28,
 				shadow = true,
 			},
 			type = "text",
@@ -272,8 +514,9 @@ return {
 		offer = false,
 	},
 	save_name = "coherency",
+	screen_anchor = "bottom",
 	summary = "Shows who is in your coherency aura.",
-	version = 9,
+	version = 10,
 	visible = {
 		conditions = {
 			rows = {

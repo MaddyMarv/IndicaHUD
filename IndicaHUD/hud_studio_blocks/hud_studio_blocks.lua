@@ -11,6 +11,7 @@ return {
 		"hud_studio_blocks/player_1",
 		"hud_studio_blocks/player_hub",
 		"hud_studio_blocks/compact_player_panel",
+		"hud_studio_blocks/stamina",
 	},
 	functions = {},
 	generated_by = "hud_studio",
