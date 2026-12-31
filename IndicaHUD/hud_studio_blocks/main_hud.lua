@@ -709,7 +709,7 @@ return {
 				value = 1,
 			},
 			save_name = "hp_and_toughness",
-			screen_anchor = "bottom",
+			screen_anchor = "bottom_right",
 			transition = {
 				fade_in = 0.20000000000000001,
 				fade_out = 0.20000000000000001,
@@ -773,6 +773,22 @@ return {
 					id = "health_tint",
 					label = "Health Tint",
 					type = "color",
+				},
+				{
+					binding = {
+						body = "local player = Managers.player and Managers.player:local_player_safe(1)\
+local unit = player and player.player_unit\
+local interactor = unit and ScriptUnit.has_extension(unit, \"interactor_system\")\
+local target = interactor and (interactor:target_unit() or interactor:focus_unit())\
+local interactee = target and ScriptUnit.has_extension(target, \"interactee_system\")\
+value = interactee ~= nil and interactee ~= false and interactee:interaction_type() == \"health_station\"",
+						kind = "code",
+						value = false,
+					},
+					id = "at_med_station",
+					label = "Looking At Med Station",
+					type = "bool",
+					value = false,
 				},
 			},
 			version = 10,
@@ -845,6 +861,58 @@ return {
 								kind = "fixed",
 								value = 60,
 							},
+						},
+						{
+							join = "or",
+							lhs = {
+								field = "stimms.stimm_is_equipped",
+								kind = "source",
+								source = "player_spectated",
+							},
+							op = "true",
+						},
+						{
+							join = "and",
+							lhs = {
+								field = "stimms.id",
+								kind = "source",
+								source = "player_spectated",
+							},
+							op = "==",
+							rhs = {
+								kind = "fixed",
+								value = "syringe_corruption_pocketable",
+							},
+						},
+						{
+							join = "or",
+							lhs = {
+								field = "pocketables.is_equipped",
+								kind = "source",
+								source = "player_spectated",
+							},
+							op = "true",
+						},
+						{
+							join = "and",
+							lhs = {
+								field = "pocketables.id",
+								kind = "source",
+								source = "player_spectated",
+							},
+							op = "==",
+							rhs = {
+								kind = "fixed",
+								value = "medical_crate_pocketable",
+							},
+						},
+						{
+							join = "or",
+							lhs = {
+								kind = "variable",
+								variable = "at_med_station",
+							},
+							op = "true",
 						},
 					},
 				},
@@ -1100,6 +1168,54 @@ return {
 											},
 											op = "true",
 										},
+										{
+											join = "or",
+											lhs = {
+												kind = "variable",
+												variable = "ammo_picked_up",
+											},
+											op = "true",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.ranged_uses_ammo",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "true",
+										},
+										{
+											join = "or",
+											lhs = {
+												field = "pocketables.is_equipped",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "true",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "pocketables.id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "==",
+											rhs = {
+												kind = "fixed",
+												value = "ammo_cache_pocketable",
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.ranged_uses_ammo",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "true",
+										},
 									},
 								},
 								kind = "conditions",
@@ -1245,6 +1361,54 @@ return {
 											rhs = {
 												kind = "fixed",
 												value = 25,
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.ranged_uses_ammo",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "true",
+										},
+										{
+											join = "or",
+											lhs = {
+												kind = "variable",
+												variable = "ammo_picked_up",
+											},
+											op = "true",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.ranged_uses_ammo",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "true",
+										},
+										{
+											join = "or",
+											lhs = {
+												field = "pocketables.is_equipped",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "true",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "pocketables.id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "==",
+											rhs = {
+												kind = "fixed",
+												value = "ammo_cache_pocketable",
 											},
 										},
 										{
@@ -1405,6 +1569,54 @@ return {
 											rhs = {
 												kind = "fixed",
 												value = 25,
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.ranged_uses_ammo",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "true",
+										},
+										{
+											join = "or",
+											lhs = {
+												kind = "variable",
+												variable = "ammo_picked_up",
+											},
+											op = "true",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.ranged_uses_ammo",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "true",
+										},
+										{
+											join = "or",
+											lhs = {
+												field = "pocketables.is_equipped",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "true",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "pocketables.id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "==",
+											rhs = {
+												kind = "fixed",
+												value = "ammo_cache_pocketable",
 											},
 										},
 										{
@@ -2970,6 +3182,23 @@ shift = b and b.icon and t[b.icon] or state.other",
 											},
 											op = "true",
 										},
+										{
+											join = "or",
+											lhs = {
+												kind = "variable",
+												variable = "nades_picked_up",
+											},
+											op = "true",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "blitz.uses_charges",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "true",
+										},
 									},
 								},
 								kind = "conditions",
@@ -3144,6 +3373,23 @@ shift = b and b.icon and t[b.icon] or state.other",
 												kind = "fixed",
 												value = 25,
 											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "blitz.uses_charges",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "true",
+										},
+										{
+											join = "or",
+											lhs = {
+												kind = "variable",
+												variable = "nades_picked_up",
+											},
+											op = "true",
 										},
 										{
 											join = "and",
@@ -3466,6 +3712,54 @@ shift = b and b.icon and t[b.icon] or state.other",
 											},
 											op = "true",
 										},
+										{
+											join = "or",
+											lhs = {
+												kind = "variable",
+												variable = "ammo_picked_up",
+											},
+											op = "true",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.ranged_uses_ammo",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "true",
+										},
+										{
+											join = "or",
+											lhs = {
+												field = "pocketables.is_equipped",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "true",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "pocketables.id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "==",
+											rhs = {
+												kind = "fixed",
+												value = "ammo_cache_pocketable",
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.ranged_uses_ammo",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "true",
+										},
 									},
 								},
 								kind = "conditions",
@@ -3628,7 +3922,7 @@ shift = b and b.icon and t[b.icon] or state.other",
 				value = 1,
 			},
 			save_name = "main_hud_info_for_me",
-			screen_anchor = "bottom",
+			screen_anchor = "bottom_right",
 			variables = {
 				{
 					binding = {
@@ -3853,6 +4147,46 @@ shift = b and b.icon and t[b.icon] or state.other",
 					id = "crate_tint",
 					label = "Crate Tint",
 					type = "color",
+				},
+				{
+					binding = {
+						body = "local p = sources.player_spectated\
+local e = p.equipment\
+local who, id, max, n = p.profile.name, e.ranged_id, e.ammo_reserve_max, e.ammo_rounds_remaining or 0\
+if state.who ~= who or state.id ~= id or state.max ~= max then\
+\9state.at = nil\
+elseif n > state.n then\
+\9state.at = t\
+end\
+state.who, state.id, state.max, state.n = who, id, max, n\
+value = state.at ~= nil and t - state.at < 3",
+						kind = "code",
+						value = false,
+					},
+					id = "ammo_picked_up",
+					label = "Ammo Picked Up",
+					type = "bool",
+					value = false,
+				},
+				{
+					binding = {
+						body = "local p = sources.player_spectated\
+local b = p.blitz\
+local who, max, n = p.profile.name, b.max_count, b.count or 0\
+if state.who ~= who or state.max ~= max then\
+\9state.at = nil\
+elseif n > state.n then\
+\9state.at = t\
+end\
+state.who, state.max, state.n = who, max, n\
+value = state.at ~= nil and t - state.at < 3",
+						kind = "code",
+						value = false,
+					},
+					id = "nades_picked_up",
+					label = "Grenades Picked Up",
+					type = "bool",
+					value = false,
 				},
 			},
 			version = 10,
@@ -4375,7 +4709,7 @@ shift = c",
 				value = 1,
 			},
 			save_name = "coherency",
-			screen_anchor = "bottom",
+			screen_anchor = "bottom_right",
 			version = 10,
 			visible = {
 				conditions = {
@@ -4935,7 +5269,7 @@ current = f * 100",
 				value = 1,
 			},
 			save_name = "stamina",
-			screen_anchor = "bottom",
+			screen_anchor = "bottom_right",
 			transition = {
 				fade_in = 0.10000000000000001,
 				fade_out = 0.59999999999999998,
@@ -5046,9 +5380,2102 @@ current = f * 100",
 				kind = "conditions",
 			},
 		},
+		{
+			design_aspect = 1.7777777777777777,
+			design_hud_scale = 1,
+			design_resolution = {
+				2560,
+				1440,
+			},
+			gamemodes = {
+				expedition = true,
+				meatgrinder = true,
+				mission = true,
+			},
+			grid_cols = 0,
+			grid_rows = 0,
+			label = "Weapons",
+			library_label = "Weapons",
+			localizations = {},
+			member_id = "weapons",
+			name = "weapons",
+			nodes = {
+				{
+					id = "weap_shade_1",
+					label = "Soft Shade 1",
+					offset = {
+						690,
+						400,
+					},
+					style = {
+						color = {
+							95,
+							15,
+							12,
+							9,
+						},
+						size = {
+							240,
+							150,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/masks/gradient_radial",
+					},
+				},
+				{
+					id = "weap_shade_2",
+					label = "Soft Shade 2",
+					offset = {
+						740,
+						400,
+					},
+					style = {
+						color = {
+							95,
+							15,
+							12,
+							9,
+						},
+						size = {
+							240,
+							150,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/masks/gradient_radial",
+					},
+				},
+				{
+					id = "weap_shade_3",
+					label = "Soft Shade 3",
+					offset = {
+						785,
+						400,
+					},
+					style = {
+						color = {
+							95,
+							15,
+							12,
+							9,
+						},
+						size = {
+							240,
+							150,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/masks/gradient_radial",
+					},
+				},
+				{
+					id = "weap_bottom",
+					label = "Line bottom",
+					offset = {
+						738,
+						526.5,
+					},
+					style = {
+						color = {
+							255,
+							169,
+							191,
+							153,
+						},
+						size = {
+							200.25,
+							2.25,
+						},
+					},
+					type = "rect",
+					values = {
+						flip = "flip_x",
+						material = "content/ui/materials/hud/backgrounds/fade_horizontal",
+					},
+				},
+				{
+					id = "weap_side",
+					label = "Line side",
+					offset = {
+						886.875,
+						477.375,
+					},
+					style = {
+						color = {
+							255,
+							169,
+							191,
+							153,
+						},
+						size = {
+							100.5,
+							2.25,
+						},
+					},
+					type = "rect",
+					values = {
+						material = "content/ui/materials/hud/backgrounds/fade_horizontal",
+						rotation = 90,
+					},
+				},
+				{
+					callbacks = {
+						value = {
+							color = {
+								kind = "variable",
+								variable = "melee_color",
+							},
+							material = {
+								field = "equipment.icon",
+								kind = "source",
+								options = {
+									weapon = "melee",
+								},
+								source = "player_spectated",
+							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "true",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.icon",
+												kind = "source",
+												source = "player_spectated",
+											},
+											negate = true,
+											op = "==",
+											rhs = {
+												field = "equipment.icon",
+												kind = "source",
+												options = {
+													weapon = "ranged",
+												},
+												source = "player_spectated",
+											},
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "weap_melee_icon_big",
+					label = "Melee Icon",
+					offset = {
+						778.5,
+						463.5,
+					},
+					style = {
+						color = {
+							255,
+							236,
+							224,
+							198,
+						},
+						size = {
+							150,
+							60,
+						},
+					},
+					type = "rect",
+					values = {},
+				},
+				{
+					callbacks = {
+						value = {
+							color = {
+								kind = "variable",
+								variable = "melee_gauge",
+							},
+							current = {
+								field = "equipment.melee_overheat_percent",
+								kind = "source",
+								source = "player_spectated",
+							},
+							fill_material = {
+								field = "equipment.icon",
+								kind = "source",
+								options = {
+									weapon = "melee",
+								},
+								source = "player_spectated",
+							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "match",
+											rhs = {
+												kind = "fixed",
+												value = "powersword_p2_|powersword_2h_p1_",
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.icon",
+												kind = "source",
+												source = "player_spectated",
+											},
+											negate = true,
+											op = "==",
+											rhs = {
+												field = "equipment.icon",
+												kind = "source",
+												options = {
+													weapon = "ranged",
+												},
+												source = "player_spectated",
+											},
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "weap_melee_gauge_heat_big",
+					label = "Melee Heat Gauge",
+					offset = {
+						778.5,
+						463.5,
+					},
+					style = {
+						bg_color = {
+							0,
+							0,
+							0,
+							0,
+						},
+						color = {
+							255,
+							255,
+							255,
+							0,
+						},
+						orientation = "right_left",
+						size = {
+							150,
+							60,
+						},
+					},
+					type = "progress_bar",
+					values = {
+						current = 60,
+						max = 100,
+					},
+				},
+				{
+					callbacks = {
+						value = {
+							color = {
+								kind = "variable",
+								variable = "melee_gauge",
+							},
+							current = {
+								field = "equipment.progress_percent_to_melee_special_charge",
+								kind = "source",
+								source = "player_spectated",
+							},
+							fill_material = {
+								field = "equipment.icon",
+								kind = "source",
+								options = {
+									weapon = "melee",
+								},
+								source = "player_spectated",
+							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "match",
+											rhs = {
+												kind = "fixed",
+												value = "powermaul_2h_p1_m2|ogryn_powermaul_p1_m1",
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_special_charges",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "<",
+											rhs = {
+												kind = "fixed",
+												value = 1,
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.icon",
+												kind = "source",
+												source = "player_spectated",
+											},
+											negate = true,
+											op = "==",
+											rhs = {
+												field = "equipment.icon",
+												kind = "source",
+												options = {
+													weapon = "ranged",
+												},
+												source = "player_spectated",
+											},
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "weap_melee_gauge_cooldown_big",
+					label = "Melee Cooldown Gauge",
+					offset = {
+						778.5,
+						463.5,
+					},
+					style = {
+						bg_color = {
+							0,
+							0,
+							0,
+							0,
+						},
+						color = {
+							255,
+							255,
+							255,
+							0,
+						},
+						orientation = "right_left",
+						size = {
+							150,
+							60,
+						},
+					},
+					type = "progress_bar",
+					values = {
+						current = 60,
+						max = 100,
+					},
+				},
+				{
+					callbacks = {
+						value = {
+							color = {
+								kind = "variable",
+								variable = "melee_gauge",
+							},
+							current = {
+								field = "equipment.progress_percent_to_melee_special_charges",
+								kind = "source",
+								source = "player_spectated",
+							},
+							fill_material = {
+								field = "equipment.icon",
+								kind = "source",
+								options = {
+									weapon = "melee",
+								},
+								source = "player_spectated",
+							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "match",
+											rhs = {
+												kind = "fixed",
+												value = "forcesword_2h_p1_|powermaul_p3_m1|powersword_p3_m1|maul_2h_p1_m1|powermaul_shield_p1_",
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.icon",
+												kind = "source",
+												source = "player_spectated",
+											},
+											negate = true,
+											op = "==",
+											rhs = {
+												field = "equipment.icon",
+												kind = "source",
+												options = {
+													weapon = "ranged",
+												},
+												source = "player_spectated",
+											},
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "weap_melee_gauge_charge_big",
+					label = "Melee Charge Gauge",
+					offset = {
+						778.5,
+						463.5,
+					},
+					style = {
+						bg_color = {
+							0,
+							0,
+							0,
+							0,
+						},
+						color = {
+							255,
+							255,
+							255,
+							0,
+						},
+						orientation = "right_left",
+						size = {
+							150,
+							60,
+						},
+					},
+					type = "progress_bar",
+					values = {
+						current = 60,
+						max = 100,
+					},
+				},
+				{
+					callbacks = {
+						value = {
+							color = {
+								kind = "variable",
+								variable = "ranged_color",
+							},
+							material = {
+								field = "equipment.icon",
+								kind = "source",
+								options = {
+									weapon = "ranged",
+								},
+								source = "player_spectated",
+							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.ranged_id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "true",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.icon",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "==",
+											rhs = {
+												field = "equipment.icon",
+												kind = "source",
+												options = {
+													weapon = "ranged",
+												},
+												source = "player_spectated",
+											},
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "weap_ranged_icon_big",
+					label = "Ranged Icon",
+					offset = {
+						778.5,
+						463.5,
+					},
+					style = {
+						color = {
+							255,
+							236,
+							224,
+							198,
+						},
+						size = {
+							150,
+							60,
+						},
+					},
+					type = "rect",
+					values = {},
+				},
+				{
+					callbacks = {
+						value = {
+							color = {
+								kind = "variable",
+								variable = "ranged_gauge",
+							},
+							current = {
+								field = "equipment.progress_percent_to_ranged_special_charges",
+								kind = "source",
+								source = "player_spectated",
+							},
+							fill_material = {
+								field = "equipment.icon",
+								kind = "source",
+								options = {
+									weapon = "ranged",
+								},
+								source = "player_spectated",
+							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.ranged_id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "match",
+											rhs = {
+												kind = "fixed",
+												value = "shotgun_p4_",
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.icon",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "==",
+											rhs = {
+												field = "equipment.icon",
+												kind = "source",
+												options = {
+													weapon = "ranged",
+												},
+												source = "player_spectated",
+											},
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "weap_ranged_gauge_charge_big",
+					label = "Ranged Charge Gauge",
+					offset = {
+						778.5,
+						463.5,
+					},
+					style = {
+						bg_color = {
+							0,
+							0,
+							0,
+							0,
+						},
+						color = {
+							255,
+							255,
+							255,
+							0,
+						},
+						orientation = "right_left",
+						size = {
+							150,
+							60,
+						},
+					},
+					type = "progress_bar",
+					values = {
+						current = 60,
+						max = 100,
+					},
+				},
+				{
+					callbacks = {
+						value = {
+							color = {
+								kind = "variable",
+								variable = "melee_color",
+							},
+							material = {
+								field = "equipment.icon",
+								kind = "source",
+								options = {
+									weapon = "melee",
+								},
+								source = "player_spectated",
+							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "true",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.icon",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "==",
+											rhs = {
+												field = "equipment.icon",
+												kind = "source",
+												options = {
+													weapon = "ranged",
+												},
+												source = "player_spectated",
+											},
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "weap_melee_icon_small",
+					label = "Melee Icon",
+					offset = {
+						843,
+						427.5,
+					},
+					style = {
+						color = {
+							255,
+							236,
+							224,
+							198,
+						},
+						size = {
+							85.5,
+							33.75,
+						},
+					},
+					type = "rect",
+					values = {},
+				},
+				{
+					callbacks = {
+						value = {
+							color = {
+								kind = "variable",
+								variable = "melee_gauge",
+							},
+							current = {
+								field = "equipment.melee_overheat_percent",
+								kind = "source",
+								source = "player_spectated",
+							},
+							fill_material = {
+								field = "equipment.icon",
+								kind = "source",
+								options = {
+									weapon = "melee",
+								},
+								source = "player_spectated",
+							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "match",
+											rhs = {
+												kind = "fixed",
+												value = "powersword_p2_|powersword_2h_p1_",
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.icon",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "==",
+											rhs = {
+												field = "equipment.icon",
+												kind = "source",
+												options = {
+													weapon = "ranged",
+												},
+												source = "player_spectated",
+											},
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "weap_melee_gauge_heat_small",
+					label = "Melee Heat Gauge",
+					offset = {
+						843,
+						427.5,
+					},
+					style = {
+						bg_color = {
+							0,
+							0,
+							0,
+							0,
+						},
+						color = {
+							255,
+							255,
+							255,
+							0,
+						},
+						orientation = "right_left",
+						size = {
+							85.5,
+							33.75,
+						},
+					},
+					type = "progress_bar",
+					values = {
+						current = 60,
+						max = 100,
+					},
+				},
+				{
+					callbacks = {
+						value = {
+							color = {
+								kind = "variable",
+								variable = "melee_gauge",
+							},
+							current = {
+								field = "equipment.progress_percent_to_melee_special_charge",
+								kind = "source",
+								source = "player_spectated",
+							},
+							fill_material = {
+								field = "equipment.icon",
+								kind = "source",
+								options = {
+									weapon = "melee",
+								},
+								source = "player_spectated",
+							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "match",
+											rhs = {
+												kind = "fixed",
+												value = "powermaul_2h_p1_m2|ogryn_powermaul_p1_m1",
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_special_charges",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "<",
+											rhs = {
+												kind = "fixed",
+												value = 1,
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.icon",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "==",
+											rhs = {
+												field = "equipment.icon",
+												kind = "source",
+												options = {
+													weapon = "ranged",
+												},
+												source = "player_spectated",
+											},
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "weap_melee_gauge_cooldown_small",
+					label = "Melee Cooldown Gauge",
+					offset = {
+						843,
+						427.5,
+					},
+					style = {
+						bg_color = {
+							0,
+							0,
+							0,
+							0,
+						},
+						color = {
+							255,
+							255,
+							255,
+							0,
+						},
+						orientation = "right_left",
+						size = {
+							85.5,
+							33.75,
+						},
+					},
+					type = "progress_bar",
+					values = {
+						current = 60,
+						max = 100,
+					},
+				},
+				{
+					callbacks = {
+						value = {
+							color = {
+								kind = "variable",
+								variable = "melee_gauge",
+							},
+							current = {
+								field = "equipment.progress_percent_to_melee_special_charges",
+								kind = "source",
+								source = "player_spectated",
+							},
+							fill_material = {
+								field = "equipment.icon",
+								kind = "source",
+								options = {
+									weapon = "melee",
+								},
+								source = "player_spectated",
+							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "match",
+											rhs = {
+												kind = "fixed",
+												value = "forcesword_2h_p1_|powermaul_p3_m1|powersword_p3_m1|maul_2h_p1_m1|powermaul_shield_p1_",
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.icon",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "==",
+											rhs = {
+												field = "equipment.icon",
+												kind = "source",
+												options = {
+													weapon = "ranged",
+												},
+												source = "player_spectated",
+											},
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "weap_melee_gauge_charge_small",
+					label = "Melee Charge Gauge",
+					offset = {
+						843,
+						427.5,
+					},
+					style = {
+						bg_color = {
+							0,
+							0,
+							0,
+							0,
+						},
+						color = {
+							255,
+							255,
+							255,
+							0,
+						},
+						orientation = "right_left",
+						size = {
+							85.5,
+							33.75,
+						},
+					},
+					type = "progress_bar",
+					values = {
+						current = 60,
+						max = 100,
+					},
+				},
+				{
+					callbacks = {
+						value = {
+							color = {
+								kind = "variable",
+								variable = "ranged_color",
+							},
+							material = {
+								field = "equipment.icon",
+								kind = "source",
+								options = {
+									weapon = "ranged",
+								},
+								source = "player_spectated",
+							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.ranged_id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "true",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.icon",
+												kind = "source",
+												source = "player_spectated",
+											},
+											negate = true,
+											op = "==",
+											rhs = {
+												field = "equipment.icon",
+												kind = "source",
+												options = {
+													weapon = "ranged",
+												},
+												source = "player_spectated",
+											},
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "weap_ranged_icon_small",
+					label = "Ranged Icon",
+					offset = {
+						843,
+						427.5,
+					},
+					style = {
+						color = {
+							255,
+							236,
+							224,
+							198,
+						},
+						size = {
+							85.5,
+							33.75,
+						},
+					},
+					type = "rect",
+					values = {},
+				},
+				{
+					callbacks = {
+						value = {
+							color = {
+								kind = "variable",
+								variable = "ranged_gauge",
+							},
+							current = {
+								field = "equipment.progress_percent_to_ranged_special_charges",
+								kind = "source",
+								source = "player_spectated",
+							},
+							fill_material = {
+								field = "equipment.icon",
+								kind = "source",
+								options = {
+									weapon = "ranged",
+								},
+								source = "player_spectated",
+							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.ranged_id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "match",
+											rhs = {
+												kind = "fixed",
+												value = "shotgun_p4_",
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.icon",
+												kind = "source",
+												source = "player_spectated",
+											},
+											negate = true,
+											op = "==",
+											rhs = {
+												field = "equipment.icon",
+												kind = "source",
+												options = {
+													weapon = "ranged",
+												},
+												source = "player_spectated",
+											},
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "weap_ranged_gauge_charge_small",
+					label = "Ranged Charge Gauge",
+					offset = {
+						843,
+						427.5,
+					},
+					style = {
+						bg_color = {
+							0,
+							0,
+							0,
+							0,
+						},
+						color = {
+							255,
+							255,
+							255,
+							0,
+						},
+						orientation = "right_left",
+						size = {
+							85.5,
+							33.75,
+						},
+					},
+					type = "progress_bar",
+					values = {
+						current = 60,
+						max = 100,
+					},
+				},
+				{
+					callbacks = {
+						value = {
+							color = {
+								kind = "variable",
+								variable = "melee_color",
+							},
+							text = {
+								body = "text = \"x\" .. (sources.player_spectated.equipment.melee_special_charges or 0)",
+								kind = "code",
+							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "match",
+											rhs = {
+												kind = "fixed",
+												value = "dual_shivs_p1_",
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.icon",
+												kind = "source",
+												source = "player_spectated",
+											},
+											negate = true,
+											op = "==",
+											rhs = {
+												field = "equipment.icon",
+												kind = "source",
+												options = {
+													weapon = "ranged",
+												},
+												source = "player_spectated",
+											},
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "weap_melee_count_big",
+					label = "Melee Charge Count big",
+					offset = {
+						888,
+						506.25,
+					},
+					style = {
+						align = "right",
+						color = {
+							255,
+							236,
+							224,
+							198,
+						},
+						font_size = 15,
+						font_type = "mono_tide_bold",
+						shadow = true,
+						size = {
+							40.5,
+							17.25,
+						},
+					},
+					type = "text",
+					values = {
+						mode = "fixed",
+						text = "x3",
+					},
+				},
+				{
+					callbacks = {
+						value = {
+							color = {
+								kind = "variable",
+								variable = "melee_color",
+							},
+							text = {
+								body = "text = \"x\" .. (sources.player_spectated.equipment.melee_special_charges or 0)",
+								kind = "code",
+							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "match",
+											rhs = {
+												kind = "fixed",
+												value = "dual_shivs_p1_",
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.icon",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "==",
+											rhs = {
+												field = "equipment.icon",
+												kind = "source",
+												options = {
+													weapon = "ranged",
+												},
+												source = "player_spectated",
+											},
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "weap_melee_count_small",
+					label = "Melee Charge Count small",
+					offset = {
+						897,
+						449.25,
+					},
+					style = {
+						align = "right",
+						color = {
+							255,
+							236,
+							224,
+							198,
+						},
+						font_size = 12,
+						font_type = "mono_tide_bold",
+						shadow = true,
+						size = {
+							31.5,
+							13.5,
+						},
+					},
+					type = "text",
+					values = {
+						mode = "fixed",
+						text = "x3",
+					},
+				},
+			},
+			offset = {
+				0,
+				0,
+			},
+			save_name = "weapons",
+			screen_anchor = "bottom_right",
+			variables = {
+				{
+					binding = {
+						cases = {
+							{
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "match",
+											rhs = {
+												kind = "fixed",
+												value = "combatsword_p4_m1",
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "buffs.is_active",
+												kind = "source",
+												options = {
+													buff_id = "melee_power_bonus_on_bless",
+												},
+												source = "player_spectated",
+											},
+											op = "true",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_special_active",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "true",
+										},
+									},
+								},
+								value = {
+									255,
+									236,
+									200,
+									96,
+								},
+							},
+							{
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "match",
+											rhs = {
+												kind = "fixed",
+												value = "combatsword_p4_m1",
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "buffs.is_active",
+												kind = "source",
+												options = {
+													buff_id = "melee_power_bonus_on_bless",
+												},
+												source = "player_spectated",
+											},
+											op = "true",
+										},
+									},
+								},
+								value = {
+									255,
+									115,
+									205,
+									220,
+								},
+							},
+							{
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "match",
+											rhs = {
+												kind = "fixed",
+												value = "combatsword_shield_p1_",
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "buffs.is_active",
+												kind = "source",
+												options = {
+													buff_id = "block_cost_reduction_on_bless",
+												},
+												source = "player_spectated",
+											},
+											op = "true",
+										},
+									},
+								},
+								value = {
+									255,
+									115,
+									205,
+									220,
+								},
+							},
+							{
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "match",
+											rhs = {
+												kind = "fixed",
+												value = "powersword_p2_|powersword_2h_p1_",
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_overheat_lockout",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "true",
+										},
+									},
+								},
+								value = {
+									255,
+									160,
+									55,
+									50,
+								},
+							},
+							{
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "match",
+											rhs = {
+												kind = "fixed",
+												value = "powermaul_2h_p1_m2|ogryn_powermaul_p1_m1",
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_special_active",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "false",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_special_charges",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "<",
+											rhs = {
+												kind = "fixed",
+												value = 1,
+											},
+										},
+									},
+								},
+								value = {
+									255,
+									228,
+									82,
+									72,
+								},
+							},
+							{
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "match",
+											rhs = {
+												kind = "fixed",
+												value = "forcesword_2h_p1_|powermaul_p3_m1|powersword_p3_m1|powersword_p2_|powersword_2h_p1_",
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_special_active",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "true",
+										},
+									},
+								},
+								value = {
+									255,
+									70,
+									150,
+									155,
+								},
+							},
+							{
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "match",
+											rhs = {
+												kind = "fixed",
+												value = "saw_p1_m1|crowbar_p1_m1|combataxe_p3_m2|combataxe_p3_m3|ogryn_club_p1_m2|ogryn_club_p1_m3|transonic_sword",
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_special_active",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "true",
+										},
+									},
+								},
+								value = {
+									255,
+									205,
+									125,
+									215,
+								},
+							},
+							{
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "match",
+											rhs = {
+												kind = "fixed",
+												value = "chainsword_|chainaxe_|powersword_|forcesword_|thunderhammer_2h_|powermaul_2h_p1_|ogryn_powermaul_p1_m1|powermaul_p3_m1|combatsword_p4_m1",
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_special_active",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "true",
+										},
+									},
+								},
+								value = {
+									255,
+									115,
+									205,
+									220,
+								},
+							},
+							{
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "match",
+											rhs = {
+												kind = "fixed",
+												value = "saw_p1_m1",
+											},
+										},
+									},
+								},
+								value = {
+									255,
+									236,
+									200,
+									96,
+								},
+							},
+							{
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_is_equipped",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "false",
+										},
+									},
+								},
+								value = {
+									185,
+									169,
+									191,
+									153,
+								},
+							},
+						},
+						kind = "cases",
+						value = {
+							255,
+							236,
+							224,
+							198,
+						},
+					},
+					id = "melee_color",
+					label = "Melee Icon Color",
+					type = "color",
+					value = {
+						255,
+						236,
+						224,
+						198,
+					},
+				},
+				{
+					binding = {
+						cases = {
+							{
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.ranged_id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "match",
+											rhs = {
+												kind = "fixed",
+												value = "shotgun_p4_",
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.ranged_special_active",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "true",
+										},
+									},
+								},
+								value = {
+									255,
+									70,
+									150,
+									155,
+								},
+							},
+							{
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.ranged_id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "match",
+											rhs = {
+												kind = "fixed",
+												value = "flamer_pistol_p1_m1",
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.ranged_is_equipped",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "true",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "state.aiming",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "true",
+										},
+									},
+								},
+								value = {
+									255,
+									205,
+									125,
+									215,
+								},
+							},
+							{
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.ranged_id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "match",
+											rhs = {
+												kind = "fixed",
+												value = "shotgun_p1_|crossbow_p1_m1|needlepistol_p1_",
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.ranged_special_active",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "true",
+										},
+									},
+								},
+								value = {
+									255,
+									115,
+									205,
+									220,
+								},
+							},
+							{
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.ranged_id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "match",
+											rhs = {
+												kind = "fixed",
+												value = "needlepistol_p1_",
+											},
+										},
+									},
+								},
+								value = {
+									255,
+									236,
+									200,
+									96,
+								},
+							},
+							{
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.ranged_is_equipped",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "false",
+										},
+									},
+								},
+								value = {
+									185,
+									169,
+									191,
+									153,
+								},
+							},
+						},
+						kind = "cases",
+						value = {
+							255,
+							236,
+							224,
+							198,
+						},
+					},
+					id = "ranged_color",
+					label = "Ranged Icon Color",
+					type = "color",
+					value = {
+						255,
+						236,
+						224,
+						198,
+					},
+				},
+				{
+					binding = {
+						cases = {
+							{
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "match",
+											rhs = {
+												kind = "fixed",
+												value = "powersword_p2_|powersword_2h_p1_",
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_overheat_lockout",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "true",
+										},
+									},
+								},
+								value = {
+									255,
+									228,
+									82,
+									72,
+								},
+							},
+							{
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "match",
+											rhs = {
+												kind = "fixed",
+												value = "forcesword_2h_p1_|powermaul_p3_m1|powersword_p3_m1|powersword_p2_|powersword_2h_p1_",
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_special_active",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "true",
+										},
+									},
+								},
+								value = {
+									255,
+									115,
+									205,
+									220,
+								},
+							},
+							{
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "match",
+											rhs = {
+												kind = "fixed",
+												value = "^maul_2h_p1_m1",
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_special_thresholds_current",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = ">=",
+											rhs = {
+												kind = "fixed",
+												value = 3,
+											},
+										},
+									},
+								},
+								value = {
+									255,
+									228,
+									82,
+									72,
+								},
+							},
+							{
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "match",
+											rhs = {
+												kind = "fixed",
+												value = "maul_2h_p1_m1|powermaul_shield_p1_",
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_special_thresholds_current",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = ">=",
+											rhs = {
+												kind = "fixed",
+												value = 2,
+											},
+										},
+									},
+								},
+								value = {
+									255,
+									255,
+									165,
+									0,
+								},
+							},
+						},
+						kind = "cases",
+						value = {
+							255,
+							236,
+							200,
+							96,
+						},
+					},
+					id = "melee_gauge",
+					label = "Melee Gauge Color",
+					type = "color",
+				},
+				{
+					binding = {
+						cases = {
+							{
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.ranged_special_active",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "true",
+										},
+									},
+								},
+								value = {
+									255,
+									115,
+									205,
+									220,
+								},
+							},
+						},
+						kind = "cases",
+						value = {
+							255,
+							236,
+							200,
+							96,
+						},
+					},
+					id = "ranged_gauge",
+					label = "Ranged Gauge Color",
+					type = "color",
+				},
+			},
+			version = 10,
+		},
 	},
 	kind = "folder",
 	label = "Main HUD (Full Set)",
-	mod_version = 33,
+	mod_version = 37,
 	summary = "Full main HUD with health, toughness, and combat info.",
 }

@@ -1,5 +1,17 @@
 local mod = get_mod("IndicaHUD")
 
+local os_date, os_time = os.date, os.time
+local clock_text, clock_time = "", 0
+
+mod.clock_text = function()
+	local now = os_time()
+	if now ~= clock_time then
+		clock_time = now
+		clock_text = os_date("%I:%M %p"):gsub("^0", "")
+	end
+	return clock_text
+end
+
 local function show_help()
 	mod:echo(mod:localize("msg_chat_help"))
 end

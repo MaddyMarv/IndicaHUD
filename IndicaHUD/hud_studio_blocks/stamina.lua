@@ -16,7 +16,7 @@ return {
 	library_label = "Stamina",
 	localizations = {},
 	member_id = "stamina",
-	mod_version = 3,
+	mod_version = 7,
 	name = "stamina",
 	nodes = {
 		{

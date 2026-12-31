@@ -15,7 +15,7 @@ return {
 	library_label = "Compact Player Panel",
 	localizations = {},
 	member_id = "compact_player_panel",
-	mod_version = 16,
+	mod_version = 20,
 	name = "compact_player_panel",
 	nodes = {
 		{

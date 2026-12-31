@@ -16,7 +16,7 @@ return {
 	library_label = "Health & Toughness",
 	localizations = {},
 	member_id = "hp_and_toughness",
-	mod_version = 11,
+	mod_version = 15,
 	name = "hp_and_toughness",
 	nodes = {
 		{
@@ -773,6 +773,22 @@ return {
 			label = "Health Tint",
 			type = "color",
 		},
+		{
+			binding = {
+				body = "local player = Managers.player and Managers.player:local_player_safe(1)\
+local unit = player and player.player_unit\
+local interactor = unit and ScriptUnit.has_extension(unit, \"interactor_system\")\
+local target = interactor and (interactor:target_unit() or interactor:focus_unit())\
+local interactee = target and ScriptUnit.has_extension(target, \"interactee_system\")\
+value = interactee ~= nil and interactee ~= false and interactee:interaction_type() == \"health_station\"",
+				kind = "code",
+				value = false,
+			},
+			id = "at_med_station",
+			label = "Looking At Med Station",
+			type = "bool",
+			value = false,
+		},
 	},
 	version = 10,
 	visible = {
@@ -844,6 +860,58 @@ return {
 						kind = "fixed",
 						value = 60,
 					},
+				},
+				{
+					join = "or",
+					lhs = {
+						field = "stimms.stimm_is_equipped",
+						kind = "source",
+						source = "player_spectated",
+					},
+					op = "true",
+				},
+				{
+					join = "and",
+					lhs = {
+						field = "stimms.id",
+						kind = "source",
+						source = "player_spectated",
+					},
+					op = "==",
+					rhs = {
+						kind = "fixed",
+						value = "syringe_corruption_pocketable",
+					},
+				},
+				{
+					join = "or",
+					lhs = {
+						field = "pocketables.is_equipped",
+						kind = "source",
+						source = "player_spectated",
+					},
+					op = "true",
+				},
+				{
+					join = "and",
+					lhs = {
+						field = "pocketables.id",
+						kind = "source",
+						source = "player_spectated",
+					},
+					op = "==",
+					rhs = {
+						kind = "fixed",
+						value = "medical_crate_pocketable",
+					},
+				},
+				{
+					join = "or",
+					lhs = {
+						kind = "variable",
+						variable = "at_med_station",
+					},
+					op = "true",
 				},
 			},
 		},
