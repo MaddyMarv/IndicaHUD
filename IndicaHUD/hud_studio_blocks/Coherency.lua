@@ -16,7 +16,7 @@ return {
 	library_label = "Coherency Aura",
 	localizations = {},
 	member_id = "coherency",
-	mod_version = 5,
+	mod_version = 7,
 	name = "coherency",
 	nodes = {
 		{
@@ -66,7 +66,7 @@ return {
 			},
 			style = {
 				color = {
-					140,
+					70,
 					15,
 					12,
 					9,

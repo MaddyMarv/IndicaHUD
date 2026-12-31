@@ -16,7 +16,7 @@ return {
 	library_label = "Health & Toughness",
 	localizations = {},
 	member_id = "hp_and_toughness",
-	mod_version = 9,
+	mod_version = 11,
 	name = "hp_and_toughness",
 	nodes = {
 		{
@@ -28,7 +28,7 @@ return {
 			},
 			style = {
 				color = {
-					100,
+					50,
 					15,
 					12,
 					9,
@@ -52,7 +52,7 @@ return {
 			},
 			style = {
 				color = {
-					100,
+					50,
 					15,
 					12,
 					9,
@@ -76,7 +76,7 @@ return {
 			},
 			style = {
 				color = {
-					100,
+					50,
 					15,
 					12,
 					9,
@@ -100,7 +100,7 @@ return {
 			},
 			style = {
 				color = {
-					100,
+					50,
 					15,
 					12,
 					9,
@@ -124,7 +124,7 @@ return {
 			},
 			style = {
 				color = {
-					128,
+					96,
 					15,
 					12,
 					9,
@@ -167,7 +167,7 @@ return {
 					103,
 				},
 				fill_shadow_color = {
-					255,
+					158,
 					0,
 					0,
 					0,
@@ -248,7 +248,7 @@ return {
 					255,
 				},
 				fill_shadow_color = {
-					255,
+					158,
 					0,
 					0,
 					0,
@@ -329,7 +329,7 @@ return {
 					220,
 				},
 				fill_shadow_color = {
-					255,
+					158,
 					0,
 					0,
 					0,
@@ -458,7 +458,7 @@ return {
 					190,
 				},
 				fill_shadow_color = {
-					255,
+					158,
 					0,
 					0,
 					0,

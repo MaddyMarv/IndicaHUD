@@ -29,7 +29,7 @@ return {
 					},
 					style = {
 						color = {
-							100,
+							50,
 							15,
 							12,
 							9,
@@ -53,7 +53,7 @@ return {
 					},
 					style = {
 						color = {
-							100,
+							50,
 							15,
 							12,
 							9,
@@ -77,7 +77,7 @@ return {
 					},
 					style = {
 						color = {
-							100,
+							50,
 							15,
 							12,
 							9,
@@ -101,7 +101,7 @@ return {
 					},
 					style = {
 						color = {
-							100,
+							50,
 							15,
 							12,
 							9,
@@ -125,7 +125,7 @@ return {
 					},
 					style = {
 						color = {
-							128,
+							96,
 							15,
 							12,
 							9,
@@ -168,7 +168,7 @@ return {
 							103,
 						},
 						fill_shadow_color = {
-							255,
+							158,
 							0,
 							0,
 							0,
@@ -249,7 +249,7 @@ return {
 							255,
 						},
 						fill_shadow_color = {
-							255,
+							158,
 							0,
 							0,
 							0,
@@ -330,7 +330,7 @@ return {
 							220,
 						},
 						fill_shadow_color = {
-							255,
+							158,
 							0,
 							0,
 							0,
@@ -459,7 +459,7 @@ return {
 							190,
 						},
 						fill_shadow_color = {
-							255,
+							158,
 							0,
 							0,
 							0,
@@ -909,7 +909,7 @@ return {
 					},
 					style = {
 						color = {
-							130,
+							65,
 							15,
 							12,
 							9,
@@ -963,7 +963,7 @@ return {
 					},
 					style = {
 						color = {
-							130,
+							65,
 							15,
 							12,
 							9,
@@ -1017,7 +1017,7 @@ return {
 					},
 					style = {
 						color = {
-							130,
+							65,
 							15,
 							12,
 							9,
@@ -1114,7 +1114,7 @@ return {
 					},
 					style = {
 						color = {
-							130,
+							65,
 							15,
 							12,
 							9,
@@ -1172,9 +1172,9 @@ return {
 										{
 											color = {
 												255,
-												236,
-												224,
-												198,
+												80,
+												145,
+												255,
 											},
 											pct = 100,
 										},
@@ -1327,9 +1327,9 @@ return {
 										{
 											color = {
 												255,
-												236,
-												224,
-												198,
+												80,
+												145,
+												255,
 											},
 											pct = 100,
 										},
@@ -2837,12 +2837,95 @@ color = maxed and { alpha, 233, 0, 177 } or { alpha, 255, 54, 54 }",
 					callbacks = {
 						value = {
 							color = {
-								kind = "fixed",
+								kind = "thresholds",
+								thresholds = {
+									current = {
+										field = "blitz.count_percent",
+										kind = "source",
+										source = "player_spectated",
+										value = 0,
+									},
+									list = {
+										{
+											color = {
+												255,
+												249,
+												69,
+												69,
+											},
+											pct = 0,
+										},
+										{
+											color = {
+												255,
+												227,
+												144,
+												5,
+											},
+											pct = 1,
+										},
+										{
+											color = {
+												255,
+												132,
+												170,
+												77,
+											},
+											pct = 34,
+										},
+										{
+											color = {
+												255,
+												80,
+												145,
+												255,
+											},
+											pct = 100,
+										},
+									},
+									max = {
+										kind = "fixed",
+										value = 100,
+									},
+									scale = "percent",
+								},
 							},
 							material = {
 								field = "blitz.icon",
 								kind = "source",
 								source = "player_spectated",
+							},
+							shift = {
+								body = "local t = state.fit\
+if not t then\
+\9local p = \"content/ui/materials/icons/throwables/hud/\"\
+\9t = {\
+\9\9[p .. \"adamant_grenade\"] = { 0.75, 0 },\
+\9\9[p .. \"shock_mine\"] = { -0.75, 3 },\
+\9\9[p .. \"adamant_whistle\"] = { -3, -1.5 },\
+\9\9[p .. \"cryptic_arc_grenade\"] = { -2.25, 0 },\
+\9\9[p .. \"quick_flash_grenade\"] = { 3.75, 0 },\
+\9\9[p .. \"missile_launcher\"] = { -1.5, 0.75 },\
+\9\9[p .. \"tox_grenade\"] = { 3.75, 0 },\
+\9\9[p .. \"cryptic_force_field\"] = { -1.5, 0 },\
+\9\9[p .. \"cryptic_servo_skull_order_shooting\"] = { 2.25, -0.75 },\
+\9\9[p .. \"ogryn_grenade_box\"] = { -0.75, 1.5 },\
+\9\9[p .. \"ogryn_frag_grenade\"] = { 3, 0 },\
+\9\9[p .. \"ogryn_friend_rock\"] = { 0.75, 0 },\
+\9\9[p .. \"psyker_throwing_knives\"] = { -1.5, 1.5 },\
+\9\9[p .. \"frag_grenade\"] = { 0.75, 0 },\
+\9\9[p .. \"krak_grenade\"] = { 1.5, 0 },\
+\9\9[p .. \"smoke_grenade\"] = { 1.5, 0 },\
+\9\9[p .. \"fire_grenade\"] = { 0.75, 0 },\
+\9\9[p .. \"shock_grenade\"] = { 1.5, 0 },\
+\9\9[p .. \"zealot_throwing_knives\"] = { 7.5, -0.75 },\
+\9}\
+\9state.fit = t\
+\9state.other = { 0.75, 0 }\
+end\
+local b = sources.player_spectated and sources.player_spectated.blitz\
+shift = b and b.icon and t[b.icon] or state.other",
+								kind = "code",
 							},
 							visible = {
 								conditions = {
@@ -2905,8 +2988,8 @@ color = maxed and { alpha, 233, 0, 177 } or { alpha, 255, 54, 54 }",
 					id = "blitz_icon",
 					label = "Blitz Icon",
 					offset = {
-						469.75,
-						213,
+						469,
+						213.75,
 					},
 					style = {
 						color = {
@@ -2971,9 +3054,9 @@ color = maxed and { alpha, 233, 0, 177 } or { alpha, 255, 54, 54 }",
 										{
 											color = {
 												255,
-												236,
-												224,
-												198,
+												80,
+												145,
+												255,
 											},
 											pct = 100,
 										},
@@ -2987,6 +3070,38 @@ color = maxed and { alpha, 233, 0, 177 } or { alpha, 255, 54, 54 }",
 							},
 							font_size = {
 								kind = "fixed",
+							},
+							shift = {
+								body = "local t = state.fit\
+if not t then\
+\9local p = \"content/ui/materials/icons/throwables/hud/\"\
+\9t = {\
+\9\9[p .. \"adamant_grenade\"] = { -0.75, 0 },\
+\9\9[p .. \"shock_mine\"] = { -6, 0 },\
+\9\9[p .. \"adamant_whistle\"] = { -10.5, 0 },\
+\9\9[p .. \"cryptic_arc_grenade\"] = { -8.25, 0 },\
+\9\9[p .. \"quick_flash_grenade\"] = { 3.75, 0 },\
+\9\9[p .. \"missile_launcher\"] = { -7.5, 0 },\
+\9\9[p .. \"tox_grenade\"] = { 3.75, 0 },\
+\9\9[p .. \"cryptic_force_field\"] = { -7.5, 0 },\
+\9\9[p .. \"cryptic_servo_skull_order_shooting\"] = { -0.75, 0 },\
+\9\9[p .. \"ogryn_grenade_box\"] = { -5.25, 0 },\
+\9\9[p .. \"ogryn_frag_grenade\"] = { 0.75, 0 },\
+\9\9[p .. \"ogryn_friend_rock\"] = { -3, 0 },\
+\9\9[p .. \"psyker_throwing_knives\"] = { -7.5, 0 },\
+\9\9[p .. \"frag_grenade\"] = { -0.75, 0 },\
+\9\9[p .. \"krak_grenade\"] = { -1.5, 0 },\
+\9\9[p .. \"smoke_grenade\"] = { -0.75, 0 },\
+\9\9[p .. \"fire_grenade\"] = { -0.75, 0 },\
+\9\9[p .. \"shock_grenade\"] = { -1.5, 0 },\
+\9\9[p .. \"zealot_throwing_knives\"] = { 10.5, 0 },\
+\9}\
+\9state.fit = t\
+\9state.other = { -0.75, 0 }\
+end\
+local b = sources.player_spectated and sources.player_spectated.blitz\
+shift = b and b.icon and t[b.icon] or state.other",
+								kind = "code",
 							},
 							text = {
 								field = "blitz.count",
@@ -3057,8 +3172,8 @@ color = maxed and { alpha, 233, 0, 177 } or { alpha, 255, 54, 54 }",
 					id = "nades",
 					label = "Blitz Count",
 					offset = {
-						442,
-						227.25,
+						445,
+						228.75,
 					},
 					style = {
 						align = "top_right",
@@ -3815,7 +3930,7 @@ color = maxed and { alpha, 233, 0, 177 } or { alpha, 255, 54, 54 }",
 					},
 					style = {
 						color = {
-							140,
+							70,
 							15,
 							12,
 							9,
@@ -4317,7 +4432,7 @@ shift = c",
 					},
 					style = {
 						color = {
-							90,
+							45,
 							15,
 							12,
 							9,
@@ -4341,7 +4456,7 @@ shift = c",
 					},
 					style = {
 						color = {
-							90,
+							45,
 							15,
 							12,
 							9,
@@ -4365,7 +4480,7 @@ shift = c",
 					},
 					style = {
 						color = {
-							90,
+							45,
 							15,
 							12,
 							9,
@@ -4934,6 +5049,6 @@ current = f * 100",
 	},
 	kind = "folder",
 	label = "Main HUD (Full Set)",
-	mod_version = 31,
+	mod_version = 33,
 	summary = "Full main HUD with health, toughness, and combat info.",
 }

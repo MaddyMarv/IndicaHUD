@@ -16,6 +16,7 @@ return {
 	library_label = "Stamina",
 	localizations = {},
 	member_id = "stamina",
+	mod_version = 3,
 	name = "stamina",
 	nodes = {
 		{
@@ -27,7 +28,7 @@ return {
 			},
 			style = {
 				color = {
-					90,
+					45,
 					15,
 					12,
 					9,
@@ -51,7 +52,7 @@ return {
 			},
 			style = {
 				color = {
-					90,
+					45,
 					15,
 					12,
 					9,
@@ -75,7 +76,7 @@ return {
 			},
 			style = {
 				color = {
-					90,
+					45,
 					15,
 					12,
 					9,

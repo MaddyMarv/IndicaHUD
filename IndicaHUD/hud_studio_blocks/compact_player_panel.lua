@@ -15,7 +15,7 @@ return {
 	library_label = "Compact Player Panel",
 	localizations = {},
 	member_id = "compact_player_panel",
-	mod_version = 14,
+	mod_version = 16,
 	name = "compact_player_panel",
 	nodes = {
 		{
@@ -1341,9 +1341,9 @@ text = state.cut_account_name",
 								{
 									color = {
 										255,
-										236,
-										224,
-										198,
+										80,
+										145,
+										255,
 									},
 									pct = 100,
 								},
@@ -1693,9 +1693,9 @@ text = state.cut_account_name",
 								{
 									color = {
 										255,
-										236,
-										224,
-										198,
+										80,
+										145,
+										255,
 									},
 									pct = 100,
 								},
