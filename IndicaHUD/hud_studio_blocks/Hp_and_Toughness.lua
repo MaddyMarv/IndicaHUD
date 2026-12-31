@@ -16,7 +16,7 @@ return {
 	library_label = "Health & Toughness",
 	localizations = {},
 	member_id = "hp_and_toughness",
-	mod_version = 15,
+	mod_version = 16,
 	name = "hp_and_toughness",
 	nodes = {
 		{

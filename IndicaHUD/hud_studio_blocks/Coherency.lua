@@ -16,7 +16,7 @@ return {
 	library_label = "Coherency Aura",
 	localizations = {},
 	member_id = "coherency",
-	mod_version = 11,
+	mod_version = 12,
 	name = "coherency",
 	nodes = {
 		{

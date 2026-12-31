@@ -15,7 +15,7 @@ return {
 	library_label = "Compact Player Panel",
 	localizations = {},
 	member_id = "compact_player_panel",
-	mod_version = 20,
+	mod_version = 21,
 	name = "compact_player_panel",
 	nodes = {
 		{
@@ -777,7 +777,7 @@ return {
 			id = "class_icon",
 			label = "Class Icon",
 			offset = {
-				-70.25,
+				-72.25,
 				150.25,
 			},
 			style = {
@@ -795,7 +795,7 @@ return {
 				},
 				shadow = true,
 				size = {
-					16,
+					20,
 					19,
 				},
 			},

@@ -778,7 +778,7 @@ return {
 					id = "class_icon",
 					label = "Class Icon",
 					offset = {
-						-70.25,
+						-72.25,
 						150.25,
 					},
 					style = {
@@ -796,7 +796,7 @@ return {
 						},
 						shadow = true,
 						size = {
-							16,
+							20,
 							19,
 						},
 					},
@@ -3042,7 +3042,7 @@ shift = c",
 					id = "class_icon",
 					label = "Class Icon",
 					offset = {
-						-70.25,
+						-72.25,
 						150.25,
 					},
 					style = {
@@ -3060,7 +3060,7 @@ shift = c",
 						},
 						shadow = true,
 						size = {
-							16,
+							20,
 							19,
 						},
 					},
@@ -5303,7 +5303,7 @@ shift = c",
 					id = "class_icon",
 					label = "Class Icon",
 					offset = {
-						-70.25,
+						-72.25,
 						150.25,
 					},
 					style = {
@@ -5321,7 +5321,7 @@ shift = c",
 						},
 						shadow = true,
 						size = {
-							16,
+							20,
 							19,
 						},
 					},
@@ -6789,6 +6789,6 @@ shift = c",
 	},
 	kind = "folder",
 	label = "Player Panels (Full Set)",
-	mod_version = 31,
+	mod_version = 32,
 	summary = "Full set of compact player panels for slots 2, 3, and 4. Status icons (downed, netted, pounced and more) need Player State Indicators.",
 }

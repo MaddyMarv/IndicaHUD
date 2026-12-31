@@ -16,7 +16,7 @@ return {
 	library_label = "Weapons",
 	localizations = {},
 	member_id = "weapons",
-	mod_version = 4,
+	mod_version = 5,
 	name = "weapons",
 	nodes = {
 		{

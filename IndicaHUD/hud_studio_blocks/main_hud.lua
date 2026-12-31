@@ -7476,6 +7476,6 @@ current = f * 100",
 	},
 	kind = "folder",
 	label = "Main HUD (Full Set)",
-	mod_version = 37,
+	mod_version = 38,
 	summary = "Full main HUD with health, toughness, and combat info.",
 }

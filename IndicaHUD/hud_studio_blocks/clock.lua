@@ -16,7 +16,7 @@ return {
 	library_label = "Clock",
 	localizations = {},
 	member_id = "clock",
-	mod_version = 3,
+	mod_version = 4,
 	name = "clock",
 	nodes = {
 		{

@@ -16,7 +16,7 @@ return {
 	library_label = "Combat & Ammo Info",
 	localizations = {},
 	member_id = "Main_hud_info_for_me",
-	mod_version = 33,
+	mod_version = 34,
 	name = "main_hud_info_for_me",
 	nodes = {
 		{
