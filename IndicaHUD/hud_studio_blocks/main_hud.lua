@@ -1109,15 +1109,6 @@ value = interactee ~= nil and interactee ~= false and interactee:interaction_typ
 										{
 											join = "and",
 											lhs = {
-												field = "equipment.ranged_uses_ammo",
-												kind = "source",
-												source = "player_spectated",
-											},
-											op = "true",
-										},
-										{
-											join = "and",
-											lhs = {
 												field = "equipment.ranged_is_equipped",
 												kind = "source",
 												source = "player_spectated",
@@ -1138,15 +1129,6 @@ value = interactee ~= nil and interactee ~= false and interactee:interaction_typ
 											},
 										},
 										{
-											join = "and",
-											lhs = {
-												field = "equipment.ranged_uses_ammo",
-												kind = "source",
-												source = "player_spectated",
-											},
-											op = "true",
-										},
-										{
 											join = "or",
 											lhs = {
 												field = "equipment.ammo_rounds_remaining_percent",
@@ -1160,15 +1142,6 @@ value = interactee ~= nil and interactee ~= false and interactee:interaction_typ
 											},
 										},
 										{
-											join = "and",
-											lhs = {
-												field = "equipment.ranged_uses_ammo",
-												kind = "source",
-												source = "player_spectated",
-											},
-											op = "true",
-										},
-										{
 											join = "or",
 											lhs = {
 												field = "equipment.ammo_rounds_remaining",
@@ -1176,15 +1149,6 @@ value = interactee ~= nil and interactee ~= false and interactee:interaction_typ
 												source = "player_spectated",
 											},
 											op = "changed",
-										},
-										{
-											join = "and",
-											lhs = {
-												field = "equipment.ranged_uses_ammo",
-												kind = "source",
-												source = "player_spectated",
-											},
-											op = "true",
 										},
 										{
 											join = "or",
@@ -1209,13 +1173,13 @@ value = interactee ~= nil and interactee ~= false and interactee:interaction_typ
 											},
 										},
 										{
-											join = "and",
+											join = "unless",
 											lhs = {
 												field = "equipment.ranged_uses_ammo",
 												kind = "source",
 												source = "player_spectated",
 											},
-											op = "true",
+											op = "false",
 										},
 									},
 								},
@@ -1317,15 +1281,6 @@ value = interactee ~= nil and interactee ~= false and interactee:interaction_typ
 										{
 											join = "and",
 											lhs = {
-												field = "equipment.ranged_uses_ammo",
-												kind = "source",
-												source = "player_spectated",
-											},
-											op = "true",
-										},
-										{
-											join = "and",
-											lhs = {
 												field = "equipment.ranged_is_equipped",
 												kind = "source",
 												source = "player_spectated",
@@ -1346,15 +1301,6 @@ value = interactee ~= nil and interactee ~= false and interactee:interaction_typ
 											},
 										},
 										{
-											join = "and",
-											lhs = {
-												field = "equipment.ranged_uses_ammo",
-												kind = "source",
-												source = "player_spectated",
-											},
-											op = "true",
-										},
-										{
 											join = "or",
 											lhs = {
 												field = "equipment.ammo_rounds_remaining_percent",
@@ -1368,15 +1314,6 @@ value = interactee ~= nil and interactee ~= false and interactee:interaction_typ
 											},
 										},
 										{
-											join = "and",
-											lhs = {
-												field = "equipment.ranged_uses_ammo",
-												kind = "source",
-												source = "player_spectated",
-											},
-											op = "true",
-										},
-										{
 											join = "or",
 											lhs = {
 												field = "equipment.ammo_rounds_remaining",
@@ -1384,15 +1321,6 @@ value = interactee ~= nil and interactee ~= false and interactee:interaction_typ
 												source = "player_spectated",
 											},
 											op = "changed",
-										},
-										{
-											join = "and",
-											lhs = {
-												field = "equipment.ranged_uses_ammo",
-												kind = "source",
-												source = "player_spectated",
-											},
-											op = "true",
 										},
 										{
 											join = "or",
@@ -1417,13 +1345,13 @@ value = interactee ~= nil and interactee ~= false and interactee:interaction_typ
 											},
 										},
 										{
-											join = "and",
+											join = "unless",
 											lhs = {
 												field = "equipment.ranged_uses_ammo",
 												kind = "source",
 												source = "player_spectated",
 											},
-											op = "true",
+											op = "false",
 										},
 									},
 								},
@@ -1529,15 +1457,6 @@ value = interactee ~= nil and interactee ~= false and interactee:interaction_typ
 										{
 											join = "and",
 											lhs = {
-												field = "equipment.ranged_uses_ammo",
-												kind = "source",
-												source = "player_spectated",
-											},
-											op = "true",
-										},
-										{
-											join = "and",
-											lhs = {
 												field = "equipment.ranged_is_equipped",
 												kind = "source",
 												source = "player_spectated",
@@ -1558,15 +1477,6 @@ value = interactee ~= nil and interactee ~= false and interactee:interaction_typ
 											},
 										},
 										{
-											join = "and",
-											lhs = {
-												field = "equipment.ranged_uses_ammo",
-												kind = "source",
-												source = "player_spectated",
-											},
-											op = "true",
-										},
-										{
 											join = "or",
 											lhs = {
 												field = "equipment.ammo_rounds_remaining_percent",
@@ -1580,15 +1490,6 @@ value = interactee ~= nil and interactee ~= false and interactee:interaction_typ
 											},
 										},
 										{
-											join = "and",
-											lhs = {
-												field = "equipment.ranged_uses_ammo",
-												kind = "source",
-												source = "player_spectated",
-											},
-											op = "true",
-										},
-										{
 											join = "or",
 											lhs = {
 												field = "equipment.ammo_rounds_remaining",
@@ -1596,15 +1497,6 @@ value = interactee ~= nil and interactee ~= false and interactee:interaction_typ
 												source = "player_spectated",
 											},
 											op = "changed",
-										},
-										{
-											join = "and",
-											lhs = {
-												field = "equipment.ranged_uses_ammo",
-												kind = "source",
-												source = "player_spectated",
-											},
-											op = "true",
 										},
 										{
 											join = "or",
@@ -1629,13 +1521,13 @@ value = interactee ~= nil and interactee ~= false and interactee:interaction_typ
 											},
 										},
 										{
-											join = "and",
+											join = "unless",
 											lhs = {
 												field = "equipment.ranged_uses_ammo",
 												kind = "source",
 												source = "player_spectated",
 											},
-											op = "true",
+											op = "false",
 										},
 									},
 								},
@@ -3164,15 +3056,6 @@ shift = b and b.icon and t[b.icon] or state.other",
 											op = "true",
 										},
 										{
-											join = "and",
-											lhs = {
-												field = "blitz.uses_charges",
-												kind = "source",
-												source = "player_spectated",
-											},
-											op = "true",
-										},
-										{
 											join = "or",
 											lhs = {
 												field = "blitz.count_percent",
@@ -3184,15 +3067,6 @@ shift = b and b.icon and t[b.icon] or state.other",
 												kind = "fixed",
 												value = 34,
 											},
-										},
-										{
-											join = "and",
-											lhs = {
-												field = "blitz.uses_charges",
-												kind = "source",
-												source = "player_spectated",
-											},
-											op = "true",
 										},
 										{
 											join = "or",
@@ -3221,15 +3095,6 @@ shift = b and b.icon and t[b.icon] or state.other",
 											},
 										},
 										{
-											join = "and",
-											lhs = {
-												field = "blitz.uses_charges",
-												kind = "source",
-												source = "player_spectated",
-											},
-											op = "true",
-										},
-										{
 											join = "or",
 											lhs = {
 												field = "blitz.count",
@@ -3239,13 +3104,13 @@ shift = b and b.icon and t[b.icon] or state.other",
 											op = "changed",
 										},
 										{
-											join = "and",
+											join = "unless",
 											lhs = {
 												field = "blitz.uses_charges",
 												kind = "source",
 												source = "player_spectated",
 											},
-											op = "true",
+											op = "false",
 										},
 									},
 								},
@@ -3404,15 +3269,6 @@ shift = b and b.icon and t[b.icon] or state.other",
 											op = "true",
 										},
 										{
-											join = "and",
-											lhs = {
-												field = "blitz.uses_charges",
-												kind = "source",
-												source = "player_spectated",
-											},
-											op = "true",
-										},
-										{
 											join = "or",
 											lhs = {
 												field = "blitz.count_percent",
@@ -3424,15 +3280,6 @@ shift = b and b.icon and t[b.icon] or state.other",
 												kind = "fixed",
 												value = 34,
 											},
-										},
-										{
-											join = "and",
-											lhs = {
-												field = "blitz.uses_charges",
-												kind = "source",
-												source = "player_spectated",
-											},
-											op = "true",
 										},
 										{
 											join = "or",
@@ -3461,15 +3308,6 @@ shift = b and b.icon and t[b.icon] or state.other",
 											},
 										},
 										{
-											join = "and",
-											lhs = {
-												field = "blitz.uses_charges",
-												kind = "source",
-												source = "player_spectated",
-											},
-											op = "true",
-										},
-										{
 											join = "or",
 											lhs = {
 												field = "blitz.count",
@@ -3479,13 +3317,13 @@ shift = b and b.icon and t[b.icon] or state.other",
 											op = "changed",
 										},
 										{
-											join = "and",
+											join = "unless",
 											lhs = {
 												field = "blitz.uses_charges",
 												kind = "source",
 												source = "player_spectated",
 											},
-											op = "true",
+											op = "false",
 										},
 									},
 								},
@@ -3743,15 +3581,6 @@ shift = b and b.icon and t[b.icon] or state.other",
 										{
 											join = "and",
 											lhs = {
-												field = "equipment.ranged_uses_ammo",
-												kind = "source",
-												source = "player_spectated",
-											},
-											op = "true",
-										},
-										{
-											join = "and",
-											lhs = {
 												field = "equipment.ranged_is_equipped",
 												kind = "source",
 												source = "player_spectated",
@@ -3772,15 +3601,6 @@ shift = b and b.icon and t[b.icon] or state.other",
 											},
 										},
 										{
-											join = "and",
-											lhs = {
-												field = "equipment.ranged_uses_ammo",
-												kind = "source",
-												source = "player_spectated",
-											},
-											op = "true",
-										},
-										{
 											join = "or",
 											lhs = {
 												field = "equipment.ammo_rounds_remaining_percent",
@@ -3794,15 +3614,6 @@ shift = b and b.icon and t[b.icon] or state.other",
 											},
 										},
 										{
-											join = "and",
-											lhs = {
-												field = "equipment.ranged_uses_ammo",
-												kind = "source",
-												source = "player_spectated",
-											},
-											op = "true",
-										},
-										{
 											join = "or",
 											lhs = {
 												field = "equipment.ammo_rounds_remaining",
@@ -3810,15 +3621,6 @@ shift = b and b.icon and t[b.icon] or state.other",
 												source = "player_spectated",
 											},
 											op = "changed",
-										},
-										{
-											join = "and",
-											lhs = {
-												field = "equipment.ranged_uses_ammo",
-												kind = "source",
-												source = "player_spectated",
-											},
-											op = "true",
 										},
 										{
 											join = "or",
@@ -3843,13 +3645,13 @@ shift = b and b.icon and t[b.icon] or state.other",
 											},
 										},
 										{
-											join = "and",
+											join = "unless",
 											lhs = {
 												field = "equipment.ranged_uses_ammo",
 												kind = "source",
 												source = "player_spectated",
 											},
-											op = "true",
+											op = "false",
 										},
 									},
 								},
@@ -6607,8 +6409,9 @@ current = f * 100",
 								variable = "melee_color",
 							},
 							text = {
-								body = "text = \"x\" .. (sources.player_spectated.equipment.melee_special_charges or 0)",
-								kind = "code",
+								field = "equipment.melee_special_charges",
+								kind = "source",
+								source = "player_spectated",
 							},
 							visible = {
 								conditions = {
@@ -6664,8 +6467,10 @@ current = f * 100",
 							224,
 							198,
 						},
+						decimals = 0,
 						font_size = 15,
 						font_type = "mono_tide_bold",
+						prefix = "x",
 						shadow = true,
 						size = {
 							40.5,
@@ -6675,7 +6480,8 @@ current = f * 100",
 					type = "text",
 					values = {
 						mode = "fixed",
-						text = "x3",
+						text = "3",
+						value_mode = "chain",
 					},
 				},
 				{
@@ -6686,8 +6492,9 @@ current = f * 100",
 								variable = "melee_color",
 							},
 							text = {
-								body = "text = \"x\" .. (sources.player_spectated.equipment.melee_special_charges or 0)",
-								kind = "code",
+								field = "equipment.melee_special_charges",
+								kind = "source",
+								source = "player_spectated",
 							},
 							visible = {
 								conditions = {
@@ -6742,8 +6549,10 @@ current = f * 100",
 							224,
 							198,
 						},
+						decimals = 0,
 						font_size = 12,
 						font_type = "mono_tide_bold",
+						prefix = "x",
 						shadow = true,
 						size = {
 							31.5,
@@ -6753,7 +6562,8 @@ current = f * 100",
 					type = "text",
 					values = {
 						mode = "fixed",
-						text = "x3",
+						text = "3",
+						value_mode = "chain",
 					},
 				},
 			},
@@ -7668,6 +7478,6 @@ current = f * 100",
 	},
 	kind = "folder",
 	label = "Main HUD (Full Set)",
-	mod_version = 50,
+	mod_version = 51,
 	summary = "Full main HUD with health, toughness, and combat info.",
 }

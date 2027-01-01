@@ -16,7 +16,7 @@ return {
 	library_label = "Weapons",
 	localizations = {},
 	member_id = "weapons",
-	mod_version = 8,
+	mod_version = 9,
 	name = "weapons",
 	nodes = {
 		{
@@ -1185,8 +1185,9 @@ return {
 						variable = "melee_color",
 					},
 					text = {
-						body = "text = \"x\" .. (sources.player_spectated.equipment.melee_special_charges or 0)",
-						kind = "code",
+						field = "equipment.melee_special_charges",
+						kind = "source",
+						source = "player_spectated",
 					},
 					visible = {
 						conditions = {
@@ -1242,8 +1243,10 @@ return {
 					224,
 					198,
 				},
+				decimals = 0,
 				font_size = 15,
 				font_type = "mono_tide_bold",
+				prefix = "x",
 				shadow = true,
 				size = {
 					40.5,
@@ -1253,7 +1256,8 @@ return {
 			type = "text",
 			values = {
 				mode = "fixed",
-				text = "x3",
+				text = "3",
+				value_mode = "chain",
 			},
 		},
 		{
@@ -1264,8 +1268,9 @@ return {
 						variable = "melee_color",
 					},
 					text = {
-						body = "text = \"x\" .. (sources.player_spectated.equipment.melee_special_charges or 0)",
-						kind = "code",
+						field = "equipment.melee_special_charges",
+						kind = "source",
+						source = "player_spectated",
 					},
 					visible = {
 						conditions = {
@@ -1320,8 +1325,10 @@ return {
 					224,
 					198,
 				},
+				decimals = 0,
 				font_size = 12,
 				font_type = "mono_tide_bold",
+				prefix = "x",
 				shadow = true,
 				size = {
 					31.5,
@@ -1331,7 +1338,8 @@ return {
 			type = "text",
 			values = {
 				mode = "fixed",
-				text = "x3",
+				text = "3",
+				value_mode = "chain",
 			},
 		},
 	},
