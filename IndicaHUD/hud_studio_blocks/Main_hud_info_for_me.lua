@@ -16,7 +16,7 @@ return {
 	library_label = "Combat & Ammo Info",
 	localizations = {},
 	member_id = "Main_hud_info_for_me",
-	mod_version = 40,
+	mod_version = 43,
 	name = "main_hud_info_for_me",
 	nodes = {
 		{
@@ -251,10 +251,11 @@ return {
 								{
 									join = "or",
 									lhs = {
-										kind = "variable",
-										variable = "ammo_picked_up",
+										field = "equipment.ammo_rounds_remaining",
+										kind = "source",
+										source = "player_spectated",
 									},
-									op = "true",
+									op = "changed",
 								},
 								{
 									join = "and",
@@ -318,6 +319,9 @@ return {
 				size = {
 					120,
 					88,
+				},
+				transition = {
+					linger = 3,
 				},
 			},
 			type = "rect",
@@ -455,10 +459,11 @@ return {
 								{
 									join = "or",
 									lhs = {
-										kind = "variable",
-										variable = "ammo_picked_up",
+										field = "equipment.ammo_rounds_remaining",
+										kind = "source",
+										source = "player_spectated",
 									},
-									op = "true",
+									op = "changed",
 								},
 								{
 									join = "and",
@@ -520,6 +525,9 @@ return {
 				size = {
 					64,
 					14,
+				},
+				transition = {
+					linger = 3,
 				},
 			},
 			type = "text",
@@ -663,10 +671,11 @@ return {
 								{
 									join = "or",
 									lhs = {
-										kind = "variable",
-										variable = "ammo_picked_up",
+										field = "equipment.ammo_rounds_remaining",
+										kind = "source",
+										source = "player_spectated",
 									},
-									op = "true",
+									op = "changed",
 								},
 								{
 									join = "and",
@@ -728,6 +737,9 @@ return {
 				size = {
 					123,
 					20,
+				},
+				transition = {
+					linger = 3,
 				},
 			},
 			type = "text",
@@ -2300,10 +2312,11 @@ shift = b and b.icon and t[b.icon] or state.other",
 								{
 									join = "or",
 									lhs = {
-										kind = "variable",
-										variable = "nades_picked_up",
+										field = "blitz.count",
+										kind = "source",
+										source = "player_spectated",
 									},
-									op = "true",
+									op = "changed",
 								},
 								{
 									join = "and",
@@ -2345,6 +2358,9 @@ shift = b and b.icon and t[b.icon] or state.other",
 				size = {
 					31.5,
 					30,
+				},
+				transition = {
+					linger = 3,
 				},
 			},
 			type = "rect",
@@ -2536,10 +2552,11 @@ shift = b and b.icon and t[b.icon] or state.other",
 								{
 									join = "or",
 									lhs = {
-										kind = "variable",
-										variable = "nades_picked_up",
+										field = "blitz.count",
+										kind = "source",
+										source = "player_spectated",
 									},
-									op = "true",
+									op = "changed",
 								},
 								{
 									join = "and",
@@ -2586,6 +2603,9 @@ shift = b and b.icon and t[b.icon] or state.other",
 				size = {
 					31,
 					14,
+				},
+				transition = {
+					linger = 3,
 				},
 			},
 			type = "text",
@@ -2865,10 +2885,11 @@ shift = b and b.icon and t[b.icon] or state.other",
 								{
 									join = "or",
 									lhs = {
-										kind = "variable",
-										variable = "ammo_picked_up",
+										field = "equipment.ammo_rounds_remaining",
+										kind = "source",
+										source = "player_spectated",
 									},
-									op = "true",
+									op = "changed",
 								},
 								{
 									join = "and",
@@ -2932,6 +2953,9 @@ shift = b and b.icon and t[b.icon] or state.other",
 				size = {
 					33.75,
 					1.5,
+				},
+				transition = {
+					linger = 3,
 				},
 			},
 			type = "rect",
@@ -3297,46 +3321,6 @@ shift = b and b.icon and t[b.icon] or state.other",
 			id = "crate_tint",
 			label = "Crate Tint",
 			type = "color",
-		},
-		{
-			binding = {
-				body = "local p = sources.player_spectated\
-local e = p.equipment\
-local who, id, max, n = p.profile.name, e.ranged_id, e.ammo_reserve_max, e.ammo_rounds_remaining or 0\
-if state.who ~= who or state.id ~= id or state.max ~= max then\
-\9state.at = nil\
-elseif n > state.n then\
-\9state.at = t\
-end\
-state.who, state.id, state.max, state.n = who, id, max, n\
-value = state.at ~= nil and t - state.at < 3",
-				kind = "code",
-				value = false,
-			},
-			id = "ammo_picked_up",
-			label = "Ammo Picked Up",
-			type = "bool",
-			value = false,
-		},
-		{
-			binding = {
-				body = "local p = sources.player_spectated\
-local b = p.blitz\
-local who, max, n = p.profile.name, b.max_count, b.count or 0\
-if state.who ~= who or state.max ~= max then\
-\9state.at = nil\
-elseif n ~= state.n then\
-\9state.at = t\
-end\
-state.who, state.max, state.n = who, max, n\
-value = state.at ~= nil and t - state.at < 3",
-				kind = "code",
-				value = false,
-			},
-			id = "nades_picked_up",
-			label = "Grenade Count Changed",
-			type = "bool",
-			value = false,
 		},
 	},
 	version = 10,
