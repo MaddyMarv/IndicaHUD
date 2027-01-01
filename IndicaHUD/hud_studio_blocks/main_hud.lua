@@ -6928,6 +6928,32 @@ current = f * 100",
 											},
 											op = "true",
 										},
+										{
+											join = "or",
+											lhs = {
+												field = "equipment.melee_id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "match",
+											rhs = {
+												kind = "fixed",
+												value = "powersword_2h_p1_",
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_overheat_percent",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = ">=",
+											rhs = {
+												kind = "fixed",
+												value = 99.5,
+											},
+										},
 									},
 								},
 								value = {
@@ -6997,7 +7023,7 @@ current = f * 100",
 											op = "match",
 											rhs = {
 												kind = "fixed",
-												value = "forcesword_2h_p1_|powermaul_p3_m1|powersword_p3_m1|powersword_p2_|powersword_2h_p1_",
+												value = "forcesword_2h_p1_|powermaul_p3_m1|powersword_p3_m1",
 											},
 										},
 										{
@@ -7008,6 +7034,54 @@ current = f * 100",
 												source = "player_spectated",
 											},
 											op = "true",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.progress_percent_to_melee_special_charges",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = ">",
+											rhs = {
+												kind = "fixed",
+												value = 0,
+											},
+										},
+										{
+											join = "or",
+											lhs = {
+												field = "equipment.melee_id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "match",
+											rhs = {
+												kind = "fixed",
+												value = "powersword_p2_|powersword_2h_p1_",
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_special_active",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "true",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_overheat_percent",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = ">",
+											rhs = {
+												kind = "fixed",
+												value = 0,
+											},
 										},
 									},
 								},
@@ -7179,6 +7253,19 @@ current = f * 100",
 											},
 											op = "true",
 										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.progress_percent_to_ranged_special_charges",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = ">",
+											rhs = {
+												kind = "fixed",
+												value = 0,
+											},
+										},
 									},
 								},
 								value = {
@@ -7244,7 +7331,7 @@ current = f * 100",
 											op = "match",
 											rhs = {
 												kind = "fixed",
-												value = "shotgun_p1_|crossbow_p1_m1|needlepistol_p1_",
+												value = "shotgun_p1_|shotgun_p4_|crossbow_p1_m1|needlepistol_p1_",
 											},
 										},
 										{
@@ -7395,6 +7482,32 @@ current = f * 100",
 												source = "player_spectated",
 											},
 											op = "true",
+										},
+										{
+											join = "or",
+											lhs = {
+												field = "equipment.melee_id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "match",
+											rhs = {
+												kind = "fixed",
+												value = "powersword_2h_p1_",
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_overheat_percent",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = ">=",
+											rhs = {
+												kind = "fixed",
+												value = 99.5,
+											},
 										},
 									},
 								},
@@ -7571,6 +7684,6 @@ current = f * 100",
 	},
 	kind = "folder",
 	label = "Main HUD (Full Set)",
-	mod_version = 44,
+	mod_version = 46,
 	summary = "Full main HUD with health, toughness, and combat info.",
 }

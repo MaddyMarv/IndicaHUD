@@ -16,7 +16,7 @@ return {
 	library_label = "Weapons",
 	localizations = {},
 	member_id = "weapons",
-	mod_version = 6,
+	mod_version = 8,
 	name = "weapons",
 	nodes = {
 		{
@@ -1491,6 +1491,32 @@ return {
 									},
 									op = "true",
 								},
+								{
+									join = "or",
+									lhs = {
+										field = "equipment.melee_id",
+										kind = "source",
+										source = "player_spectated",
+									},
+									op = "match",
+									rhs = {
+										kind = "fixed",
+										value = "powersword_2h_p1_",
+									},
+								},
+								{
+									join = "and",
+									lhs = {
+										field = "equipment.melee_overheat_percent",
+										kind = "source",
+										source = "player_spectated",
+									},
+									op = ">=",
+									rhs = {
+										kind = "fixed",
+										value = 99.5,
+									},
+								},
 							},
 						},
 						value = {
@@ -1560,7 +1586,7 @@ return {
 									op = "match",
 									rhs = {
 										kind = "fixed",
-										value = "forcesword_2h_p1_|powermaul_p3_m1|powersword_p3_m1|powersword_p2_|powersword_2h_p1_",
+										value = "forcesword_2h_p1_|powermaul_p3_m1|powersword_p3_m1",
 									},
 								},
 								{
@@ -1571,6 +1597,54 @@ return {
 										source = "player_spectated",
 									},
 									op = "true",
+								},
+								{
+									join = "and",
+									lhs = {
+										field = "equipment.progress_percent_to_melee_special_charges",
+										kind = "source",
+										source = "player_spectated",
+									},
+									op = ">",
+									rhs = {
+										kind = "fixed",
+										value = 0,
+									},
+								},
+								{
+									join = "or",
+									lhs = {
+										field = "equipment.melee_id",
+										kind = "source",
+										source = "player_spectated",
+									},
+									op = "match",
+									rhs = {
+										kind = "fixed",
+										value = "powersword_p2_|powersword_2h_p1_",
+									},
+								},
+								{
+									join = "and",
+									lhs = {
+										field = "equipment.melee_special_active",
+										kind = "source",
+										source = "player_spectated",
+									},
+									op = "true",
+								},
+								{
+									join = "and",
+									lhs = {
+										field = "equipment.melee_overheat_percent",
+										kind = "source",
+										source = "player_spectated",
+									},
+									op = ">",
+									rhs = {
+										kind = "fixed",
+										value = 0,
+									},
 								},
 							},
 						},
@@ -1742,6 +1816,19 @@ return {
 									},
 									op = "true",
 								},
+								{
+									join = "and",
+									lhs = {
+										field = "equipment.progress_percent_to_ranged_special_charges",
+										kind = "source",
+										source = "player_spectated",
+									},
+									op = ">",
+									rhs = {
+										kind = "fixed",
+										value = 0,
+									},
+								},
 							},
 						},
 						value = {
@@ -1807,7 +1894,7 @@ return {
 									op = "match",
 									rhs = {
 										kind = "fixed",
-										value = "shotgun_p1_|crossbow_p1_m1|needlepistol_p1_",
+										value = "shotgun_p1_|shotgun_p4_|crossbow_p1_m1|needlepistol_p1_",
 									},
 								},
 								{
@@ -1958,6 +2045,32 @@ return {
 										source = "player_spectated",
 									},
 									op = "true",
+								},
+								{
+									join = "or",
+									lhs = {
+										field = "equipment.melee_id",
+										kind = "source",
+										source = "player_spectated",
+									},
+									op = "match",
+									rhs = {
+										kind = "fixed",
+										value = "powersword_2h_p1_",
+									},
+								},
+								{
+									join = "and",
+									lhs = {
+										field = "equipment.melee_overheat_percent",
+										kind = "source",
+										source = "player_spectated",
+									},
+									op = ">=",
+									rhs = {
+										kind = "fixed",
+										value = 99.5,
+									},
 								},
 							},
 						},
