@@ -3170,7 +3170,42 @@ shift = b and b.icon and t[b.icon] or state.other",
 											op = "<",
 											rhs = {
 												kind = "fixed",
-												value = 25,
+												value = 34,
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "blitz.uses_charges",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "true",
+										},
+										{
+											join = "or",
+											lhs = {
+												field = "blitz.count",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "==",
+											rhs = {
+												kind = "fixed",
+												value = 1,
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "blitz.count_percent",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "<",
+											rhs = {
+												kind = "fixed",
+												value = 100,
 											},
 										},
 										{
@@ -3371,7 +3406,42 @@ shift = b and b.icon and t[b.icon] or state.other",
 											op = "<",
 											rhs = {
 												kind = "fixed",
-												value = 25,
+												value = 34,
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "blitz.uses_charges",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "true",
+										},
+										{
+											join = "or",
+											lhs = {
+												field = "blitz.count",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "==",
+											rhs = {
+												kind = "fixed",
+												value = 1,
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "blitz.count_percent",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "<",
+											rhs = {
+												kind = "fixed",
+												value = 100,
 											},
 										},
 										{
@@ -7476,6 +7546,6 @@ current = f * 100",
 	},
 	kind = "folder",
 	label = "Main HUD (Full Set)",
-	mod_version = 38,
+	mod_version = 41,
 	summary = "Full main HUD with health, toughness, and combat info.",
 }

@@ -16,7 +16,7 @@ return {
 	library_label = "Combat & Ammo Info",
 	localizations = {},
 	member_id = "Main_hud_info_for_me",
-	mod_version = 34,
+	mod_version = 38,
 	name = "main_hud_info_for_me",
 	nodes = {
 		{
@@ -2250,7 +2250,42 @@ shift = b and b.icon and t[b.icon] or state.other",
 									op = "<",
 									rhs = {
 										kind = "fixed",
-										value = 25,
+										value = 34,
+									},
+								},
+								{
+									join = "and",
+									lhs = {
+										field = "blitz.uses_charges",
+										kind = "source",
+										source = "player_spectated",
+									},
+									op = "true",
+								},
+								{
+									join = "or",
+									lhs = {
+										field = "blitz.count",
+										kind = "source",
+										source = "player_spectated",
+									},
+									op = "==",
+									rhs = {
+										kind = "fixed",
+										value = 1,
+									},
+								},
+								{
+									join = "and",
+									lhs = {
+										field = "blitz.count_percent",
+										kind = "source",
+										source = "player_spectated",
+									},
+									op = "<",
+									rhs = {
+										kind = "fixed",
+										value = 100,
 									},
 								},
 								{
@@ -2451,7 +2486,42 @@ shift = b and b.icon and t[b.icon] or state.other",
 									op = "<",
 									rhs = {
 										kind = "fixed",
-										value = 25,
+										value = 34,
+									},
+								},
+								{
+									join = "and",
+									lhs = {
+										field = "blitz.uses_charges",
+										kind = "source",
+										source = "player_spectated",
+									},
+									op = "true",
+								},
+								{
+									join = "or",
+									lhs = {
+										field = "blitz.count",
+										kind = "source",
+										source = "player_spectated",
+									},
+									op = "==",
+									rhs = {
+										kind = "fixed",
+										value = 1,
+									},
+								},
+								{
+									join = "and",
+									lhs = {
+										field = "blitz.count_percent",
+										kind = "source",
+										source = "player_spectated",
+									},
+									op = "<",
+									rhs = {
+										kind = "fixed",
+										value = 100,
 									},
 								},
 								{
@@ -3002,7 +3072,7 @@ shift = b and b.icon and t[b.icon] or state.other",
 		value = 1,
 	},
 	save_name = "main_hud_info_for_me",
-	summary = "Ammo, stamina, peril, heat, blitz, and pocketables.",
+	summary = "Ammo, peril, heat, blitz, and pocketables.",
 	variables = {
 		{
 			binding = {
