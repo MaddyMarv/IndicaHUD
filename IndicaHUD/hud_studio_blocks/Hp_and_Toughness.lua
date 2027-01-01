@@ -16,7 +16,7 @@ return {
 	library_label = "Health & Toughness",
 	localizations = {},
 	member_id = "hp_and_toughness",
-	mod_version = 16,
+	mod_version = 17,
 	name = "hp_and_toughness",
 	nodes = {
 		{
@@ -197,7 +197,7 @@ return {
 					},
 				},
 				transition = {
-					fade_in = 0.20000000000000001,
+					fade_in = 0.25,
 				},
 			},
 			type = "progress_bar",
@@ -279,7 +279,7 @@ return {
 					},
 				},
 				transition = {
-					fade_in = 0.20000000000000001,
+					fade_in = 0.25,
 				},
 			},
 			type = "progress_bar",
@@ -352,7 +352,7 @@ return {
 					},
 				},
 				transition = {
-					fade_in = 0.20000000000000001,
+					fade_in = 0.25,
 				},
 			},
 			type = "progress_bar",
@@ -710,8 +710,8 @@ return {
 	save_name = "hp_and_toughness",
 	summary = "Health, toughness, and corruption bars.",
 	transition = {
-		fade_in = 0.20000000000000001,
-		fade_out = 0.20000000000000001,
+		fade_in = 0.25,
+		fade_out = 0.25,
 		linger = 1,
 	},
 	variables = {

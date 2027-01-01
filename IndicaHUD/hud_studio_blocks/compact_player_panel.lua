@@ -15,7 +15,7 @@ return {
 	library_label = "Compact Player Panel",
 	localizations = {},
 	member_id = "compact_player_panel",
-	mod_version = 21,
+	mod_version = 22,
 	name = "compact_player_panel",
 	nodes = {
 		{
@@ -2108,7 +2108,7 @@ visible = state.bdi and state.bdi.should_show(sources.player_2)",
 					82.5,
 				},
 				transition = {
-					fade_in = 0.20000000000000001,
+					fade_in = 0.25,
 				},
 			},
 			type = "rect",

@@ -16,7 +16,7 @@ return {
 	library_label = "Stamina",
 	localizations = {},
 	member_id = "stamina",
-	mod_version = 9,
+	mod_version = 10,
 	name = "stamina",
 	nodes = {
 		{
@@ -520,8 +520,8 @@ current = f * 100",
 	save_name = "stamina",
 	summary = "Stamina bar with percentage.",
 	transition = {
-		fade_in = 0.10000000000000001,
-		fade_out = 0.59999999999999998,
+		fade_in = 0.125,
+		fade_out = 0.5,
 		linger = 2.5,
 	},
 	variables = {
