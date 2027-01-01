@@ -15,7 +15,7 @@ return {
 	library_label = "Compact Player Panel",
 	localizations = {},
 	member_id = "compact_player_panel",
-	mod_version = 22,
+	mod_version = 23,
 	name = "compact_player_panel",
 	nodes = {
 		{
@@ -1776,8 +1776,8 @@ text = state.cut_account_name",
 			id = "rescue_text",
 			label = "Rescue In...",
 			offset = {
-				-71,
-				178.75,
+				-70.25,
+				171.25,
 			},
 			players = {
 				player_2 = {
@@ -1797,7 +1797,7 @@ text = state.cut_account_name",
 				shrink_to_fit = true,
 				size = {
 					114,
-					16,
+					25.5,
 				},
 			},
 			type = "text",
@@ -1839,11 +1839,11 @@ text = state.cut_account_name",
 			id = "hogtied",
 			label = "Hogtied",
 			offset = {
-				-65.75,
-				178.75,
+				-70.25,
+				171.25,
 			},
 			style = {
-				align = "top_center",
+				align = "center_center",
 				color = {
 					255,
 					255,
@@ -1855,8 +1855,8 @@ text = state.cut_account_name",
 				shadow = true,
 				shrink_to_fit = true,
 				size = {
-					105,
-					16,
+					114,
+					25.5,
 				},
 			},
 			type = "text",

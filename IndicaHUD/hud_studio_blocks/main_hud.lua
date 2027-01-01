@@ -4245,7 +4245,7 @@ local b = p.blitz\
 local who, max, n = p.profile.name, b.max_count, b.count or 0\
 if state.who ~= who or state.max ~= max then\
 \9state.at = nil\
-elseif n > state.n then\
+elseif n ~= state.n then\
 \9state.at = t\
 end\
 state.who, state.max, state.n = who, max, n\
@@ -4254,7 +4254,7 @@ value = state.at ~= nil and t - state.at < 3",
 						value = false,
 					},
 					id = "nades_picked_up",
-					label = "Grenades Picked Up",
+					label = "Grenade Count Changed",
 					type = "bool",
 					value = false,
 				},
@@ -7684,6 +7684,6 @@ current = f * 100",
 	},
 	kind = "folder",
 	label = "Main HUD (Full Set)",
-	mod_version = 46,
+	mod_version = 47,
 	summary = "Full main HUD with health, toughness, and combat info.",
 }

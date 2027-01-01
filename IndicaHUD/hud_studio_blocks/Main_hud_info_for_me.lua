@@ -16,7 +16,7 @@ return {
 	library_label = "Combat & Ammo Info",
 	localizations = {},
 	member_id = "Main_hud_info_for_me",
-	mod_version = 39,
+	mod_version = 40,
 	name = "main_hud_info_for_me",
 	nodes = {
 		{
@@ -3325,7 +3325,7 @@ local b = p.blitz\
 local who, max, n = p.profile.name, b.max_count, b.count or 0\
 if state.who ~= who or state.max ~= max then\
 \9state.at = nil\
-elseif n > state.n then\
+elseif n ~= state.n then\
 \9state.at = t\
 end\
 state.who, state.max, state.n = who, max, n\
@@ -3334,7 +3334,7 @@ value = state.at ~= nil and t - state.at < 3",
 				value = false,
 			},
 			id = "nades_picked_up",
-			label = "Grenades Picked Up",
+			label = "Grenade Count Changed",
 			type = "bool",
 			value = false,
 		},
