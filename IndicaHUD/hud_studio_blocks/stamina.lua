@@ -16,7 +16,7 @@ return {
 	library_label = "Stamina",
 	localizations = {},
 	member_id = "stamina",
-	mod_version = 8,
+	mod_version = 9,
 	name = "stamina",
 	nodes = {
 		{
@@ -403,19 +403,6 @@ current = f * 100",
 										source = "player_spectated",
 									},
 								},
-								{
-									join = "and",
-									lhs = {
-										field = "status.dodges_max",
-										kind = "source",
-										source = "player_spectated",
-									},
-									op = "<",
-									rhs = {
-										kind = "fixed",
-										value = 13,
-									},
-								},
 							},
 						},
 						kind = "conditions",
@@ -612,7 +599,7 @@ current = f * 100",
 					op = "<",
 					rhs = {
 						kind = "fixed",
-						value = 99.900000000000006,
+						value = 99,
 					},
 				},
 				{
@@ -625,7 +612,7 @@ current = f * 100",
 					op = "<",
 					rhs = {
 						kind = "fixed",
-						value = 99.900000000000006,
+						value = 99,
 					},
 				},
 				{

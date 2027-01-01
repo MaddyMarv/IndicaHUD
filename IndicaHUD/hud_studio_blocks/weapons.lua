@@ -16,7 +16,7 @@ return {
 	library_label = "Weapons",
 	localizations = {},
 	member_id = "weapons",
-	mod_version = 5,
+	mod_version = 6,
 	name = "weapons",
 	nodes = {
 		{
@@ -441,7 +441,7 @@ return {
 									op = "match",
 									rhs = {
 										kind = "fixed",
-										value = "forcesword_2h_p1_|powermaul_p3_m1|powersword_p3_m1|maul_2h_p1_m1|powermaul_shield_p1_",
+										value = "forcesword_2h_p1_|powermaul_p3_m1|powersword_p3_m1|^maul_2h_p1_m1|powermaul_shield_p1_",
 									},
 								},
 								{
@@ -957,7 +957,7 @@ return {
 									op = "match",
 									rhs = {
 										kind = "fixed",
-										value = "forcesword_2h_p1_|powermaul_p3_m1|powersword_p3_m1|maul_2h_p1_m1|powermaul_shield_p1_",
+										value = "forcesword_2h_p1_|powermaul_p3_m1|powersword_p3_m1|^maul_2h_p1_m1|powermaul_shield_p1_",
 									},
 								},
 								{
@@ -1594,7 +1594,7 @@ return {
 									op = "match",
 									rhs = {
 										kind = "fixed",
-										value = "saw_p1_m1|crowbar_p1_m1|combataxe_p3_m2|combataxe_p3_m3|ogryn_club_p1_m2|ogryn_club_p1_m3|transonic_sword",
+										value = "saw_p1_m1|crowbar_p1_m1|combataxe_p3_m2|combataxe_p3_m3|ogryn_club_p1_m2|ogryn_club_p1_m3|transonic_sword|combatsword_p4_m1",
 									},
 								},
 								{
@@ -1628,7 +1628,7 @@ return {
 									op = "match",
 									rhs = {
 										kind = "fixed",
-										value = "chainsword_|chainaxe_|powersword_|forcesword_|thunderhammer_2h_|powermaul_2h_p1_|ogryn_powermaul_p1_m1|powermaul_p3_m1|combatsword_p4_m1",
+										value = "chainsword_|chainaxe_|powersword_|forcesword_|thunderhammer_2h_|powermaul_2h_p1_|ogryn_powermaul_p1_m1|powermaul_p3_m1",
 									},
 								},
 								{
@@ -1779,7 +1779,7 @@ return {
 								{
 									join = "and",
 									lhs = {
-										field = "state.aiming",
+										field = "equipment.ranged_special_active",
 										kind = "source",
 										source = "player_spectated",
 									},
@@ -1909,6 +1909,44 @@ return {
 									op = "match",
 									rhs = {
 										kind = "fixed",
+										value = "^maul_2h_p1_m1|powermaul_shield_p1_",
+									},
+								},
+								{
+									join = "and",
+									lhs = {
+										field = "equipment.melee_special_thresholds_current",
+										kind = "source",
+										source = "player_spectated",
+									},
+									op = "<",
+									rhs = {
+										kind = "fixed",
+										value = 1,
+									},
+								},
+							},
+						},
+						value = {
+							127,
+							236,
+							200,
+							96,
+						},
+					},
+					{
+						conditions = {
+							rows = {
+								{
+									join = "and",
+									lhs = {
+										field = "equipment.melee_id",
+										kind = "source",
+										source = "player_spectated",
+									},
+									op = "match",
+									rhs = {
+										kind = "fixed",
 										value = "powersword_p2_|powersword_2h_p1_",
 									},
 								},
@@ -2015,7 +2053,7 @@ return {
 									op = "match",
 									rhs = {
 										kind = "fixed",
-										value = "maul_2h_p1_m1|powermaul_shield_p1_",
+										value = "^maul_2h_p1_m1|powermaul_shield_p1_",
 									},
 								},
 								{

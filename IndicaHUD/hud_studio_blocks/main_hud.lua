@@ -5211,19 +5211,6 @@ current = f * 100",
 												source = "player_spectated",
 											},
 										},
-										{
-											join = "and",
-											lhs = {
-												field = "status.dodges_max",
-												kind = "source",
-												source = "player_spectated",
-											},
-											op = "<",
-											rhs = {
-												kind = "fixed",
-												value = 13,
-											},
-										},
 									},
 								},
 								kind = "conditions",
@@ -5420,7 +5407,7 @@ current = f * 100",
 							op = "<",
 							rhs = {
 								kind = "fixed",
-								value = 99.900000000000006,
+								value = 99,
 							},
 						},
 						{
@@ -5433,7 +5420,7 @@ current = f * 100",
 							op = "<",
 							rhs = {
 								kind = "fixed",
-								value = 99.900000000000006,
+								value = 99,
 							},
 						},
 						{
@@ -5892,7 +5879,7 @@ current = f * 100",
 											op = "match",
 											rhs = {
 												kind = "fixed",
-												value = "forcesword_2h_p1_|powermaul_p3_m1|powersword_p3_m1|maul_2h_p1_m1|powermaul_shield_p1_",
+												value = "forcesword_2h_p1_|powermaul_p3_m1|powersword_p3_m1|^maul_2h_p1_m1|powermaul_shield_p1_",
 											},
 										},
 										{
@@ -6408,7 +6395,7 @@ current = f * 100",
 											op = "match",
 											rhs = {
 												kind = "fixed",
-												value = "forcesword_2h_p1_|powermaul_p3_m1|powersword_p3_m1|maul_2h_p1_m1|powermaul_shield_p1_",
+												value = "forcesword_2h_p1_|powermaul_p3_m1|powersword_p3_m1|^maul_2h_p1_m1|powermaul_shield_p1_",
 											},
 										},
 										{
@@ -7044,7 +7031,7 @@ current = f * 100",
 											op = "match",
 											rhs = {
 												kind = "fixed",
-												value = "saw_p1_m1|crowbar_p1_m1|combataxe_p3_m2|combataxe_p3_m3|ogryn_club_p1_m2|ogryn_club_p1_m3|transonic_sword",
+												value = "saw_p1_m1|crowbar_p1_m1|combataxe_p3_m2|combataxe_p3_m3|ogryn_club_p1_m2|ogryn_club_p1_m3|transonic_sword|combatsword_p4_m1",
 											},
 										},
 										{
@@ -7078,7 +7065,7 @@ current = f * 100",
 											op = "match",
 											rhs = {
 												kind = "fixed",
-												value = "chainsword_|chainaxe_|powersword_|forcesword_|thunderhammer_2h_|powermaul_2h_p1_|ogryn_powermaul_p1_m1|powermaul_p3_m1|combatsword_p4_m1",
+												value = "chainsword_|chainaxe_|powersword_|forcesword_|thunderhammer_2h_|powermaul_2h_p1_|ogryn_powermaul_p1_m1|powermaul_p3_m1",
 											},
 										},
 										{
@@ -7229,7 +7216,7 @@ current = f * 100",
 										{
 											join = "and",
 											lhs = {
-												field = "state.aiming",
+												field = "equipment.ranged_special_active",
 												kind = "source",
 												source = "player_spectated",
 											},
@@ -7359,6 +7346,44 @@ current = f * 100",
 											op = "match",
 											rhs = {
 												kind = "fixed",
+												value = "^maul_2h_p1_m1|powermaul_shield_p1_",
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_special_thresholds_current",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "<",
+											rhs = {
+												kind = "fixed",
+												value = 1,
+											},
+										},
+									},
+								},
+								value = {
+									127,
+									236,
+									200,
+									96,
+								},
+							},
+							{
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.melee_id",
+												kind = "source",
+												source = "player_spectated",
+											},
+											op = "match",
+											rhs = {
+												kind = "fixed",
 												value = "powersword_p2_|powersword_2h_p1_",
 											},
 										},
@@ -7465,7 +7490,7 @@ current = f * 100",
 											op = "match",
 											rhs = {
 												kind = "fixed",
-												value = "maul_2h_p1_m1|powermaul_shield_p1_",
+												value = "^maul_2h_p1_m1|powermaul_shield_p1_",
 											},
 										},
 										{
@@ -7546,6 +7571,6 @@ current = f * 100",
 	},
 	kind = "folder",
 	label = "Main HUD (Full Set)",
-	mod_version = 41,
+	mod_version = 43,
 	summary = "Full main HUD with health, toughness, and combat info.",
 }
