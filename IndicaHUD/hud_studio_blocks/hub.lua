@@ -200,7 +200,7 @@ return {
 					label = "Portrait",
 					offset = {
 						-952,
-						236,
+						239,
 					},
 					style = {
 						color = {
@@ -1315,7 +1315,7 @@ shift = c",
 					label = "Portrait",
 					offset = {
 						-952,
-						236,
+						238.75,
 					},
 					style = {
 						color = {
@@ -2446,7 +2446,7 @@ shift = c",
 					label = "Portrait",
 					offset = {
 						-952,
-						236,
+						238.75,
 					},
 					style = {
 						color = {
@@ -3577,7 +3577,7 @@ shift = c",
 					label = "Portrait",
 					offset = {
 						-952,
-						236,
+						238.75,
 					},
 					style = {
 						color = {
@@ -4511,6 +4511,6 @@ shift = c",
 	},
 	kind = "folder",
 	label = "Hub Portraits (Full Set)",
-	mod_version = 15,
+	mod_version = 16,
 	summary = "Mourningstar hub frames and portraits for you and your team.",
 }

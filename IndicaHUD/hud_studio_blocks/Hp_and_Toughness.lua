@@ -16,7 +16,7 @@ return {
 	library_label = "Health & Toughness",
 	localizations = {},
 	member_id = "hp_and_toughness",
-	mod_version = 17,
+	mod_version = 18,
 	name = "hp_and_toughness",
 	nodes = {
 		{
@@ -489,7 +489,7 @@ return {
 					153,
 				},
 				size = {
-					150,
+					115,
 					2.25,
 				},
 			},
@@ -502,7 +502,7 @@ return {
 			id = "deco_top_left",
 			label = "Accent Line Top Left",
 			offset = {
-				-122,
+				-87,
 				169,
 			},
 			style = {
@@ -513,7 +513,7 @@ return {
 					153,
 				},
 				size = {
-					150,
+					115,
 					2.25,
 				},
 			},
@@ -538,7 +538,7 @@ return {
 					153,
 				},
 				size = {
-					150,
+					115,
 					2.25,
 				},
 			},
@@ -551,7 +551,7 @@ return {
 			id = "deco_bottom_left",
 			label = "Accent Line Bottom Left",
 			offset = {
-				-122,
+				-87,
 				202,
 			},
 			style = {
@@ -562,7 +562,7 @@ return {
 					153,
 				},
 				size = {
-					150,
+					115,
 					2.25,
 				},
 			},

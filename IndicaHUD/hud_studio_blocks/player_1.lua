@@ -15,7 +15,7 @@ return {
 	library_label = "Hub Player 1",
 	localizations = {},
 	member_id = "player_1",
-	mod_version = 24,
+	mod_version = 25,
 	name = "player_1",
 	nodes = {
 		{
@@ -200,7 +200,7 @@ return {
 			label = "Portrait",
 			offset = {
 				-952,
-				236,
+				239,
 			},
 			style = {
 				color = {

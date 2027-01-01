@@ -15,7 +15,7 @@ return {
 	library_label = "Hub Teammate",
 	localizations = {},
 	member_id = "player_hub",
-	mod_version = 24,
+	mod_version = 25,
 	name = "player_hub",
 	nodes = {
 		{
@@ -200,7 +200,7 @@ return {
 			label = "Portrait",
 			offset = {
 				-952,
-				236,
+				238.75,
 			},
 			style = {
 				color = {

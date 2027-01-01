@@ -490,7 +490,7 @@ return {
 							153,
 						},
 						size = {
-							150,
+							115,
 							2.25,
 						},
 					},
@@ -503,7 +503,7 @@ return {
 					id = "deco_top_left",
 					label = "Accent Line Top Left",
 					offset = {
-						-122,
+						-87,
 						169,
 					},
 					style = {
@@ -514,7 +514,7 @@ return {
 							153,
 						},
 						size = {
-							150,
+							115,
 							2.25,
 						},
 					},
@@ -539,7 +539,7 @@ return {
 							153,
 						},
 						size = {
-							150,
+							115,
 							2.25,
 						},
 					},
@@ -552,7 +552,7 @@ return {
 					id = "deco_bottom_left",
 					label = "Accent Line Bottom Left",
 					offset = {
-						-122,
+						-87,
 						202,
 					},
 					style = {
@@ -563,7 +563,7 @@ return {
 							153,
 						},
 						size = {
-							150,
+							115,
 							2.25,
 						},
 					},
@@ -7478,6 +7478,6 @@ current = f * 100",
 	},
 	kind = "folder",
 	label = "Main HUD (Full Set)",
-	mod_version = 51,
+	mod_version = 52,
 	summary = "Full main HUD with health, toughness, and combat info.",
 }
