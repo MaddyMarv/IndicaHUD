@@ -50,6 +50,7 @@ IndicaHUD has no combat ability icon of its own, so use [url=https://www.nexusmo
 
 [b]Credits:[/b]
 Wobin - the Weapons block is based on [url=https://www.nexusmods.com/warhammer40kdarktide/mods/663]A La Mode[/url].
+NullRune - the staff cast counter is inspired by [url=https://www.nexusmods.com/warhammer40kdarktide/mods/1367]Peril Simplified[/url].
 
 [b]Links:[/b]
 [url=https://github.com/MaddyMarv/IndicaHUD]Source Code[/url] | [url=https://www.nexusmods.com/profile/indicabunny]Nexus Mods Profile[/url] | [url=https://ko-fi.com/indicabunny]Support Me on Ko-fi[/url]
