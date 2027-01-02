@@ -3734,6 +3734,173 @@ shift = b and b.icon and t[b.icon] or state.other",
 					type = "rect",
 					values = {},
 				},
+				{
+					callbacks = {
+						value = {
+							color = {
+								kind = "thresholds",
+								thresholds = {
+									current = {
+										kind = "variable",
+										variable = "staff_casts",
+									},
+									list = {
+										{
+											color = {
+												255,
+												249,
+												69,
+												69,
+											},
+											pct = 0,
+										},
+										{
+											color = {
+												255,
+												227,
+												144,
+												5,
+											},
+											pct = 1,
+										},
+										{
+											color = {
+												255,
+												132,
+												170,
+												77,
+											},
+											pct = 2,
+										},
+									},
+									max = {
+										kind = "fixed",
+										value = 100,
+									},
+									scale = "number",
+								},
+							},
+							text = {
+								kind = "variable",
+								variable = "staff_casts",
+							},
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.ranged_is_equipped",
+												kind = "source",
+												source = "player_1",
+											},
+											op = "true",
+										},
+										{
+											join = "and",
+											lhs = {
+												field = "equipment.ranged_id",
+												kind = "source",
+												source = "player_1",
+											},
+											op = "match",
+											rhs = {
+												kind = "fixed",
+												value = "forcestaff_",
+											},
+										},
+										{
+											join = "and",
+											lhs = {
+												kind = "variable",
+												variable = "staff_casts",
+											},
+											op = "<",
+											rhs = {
+												kind = "fixed",
+												value = 999,
+											},
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "staff_casts_text",
+					label = "Staff Casts Left",
+					offset = {
+						454.75,
+						226.75,
+					},
+					style = {
+						align = "center",
+						font_size = 18,
+						font_type = "mono_tide_bold",
+						shadow = true,
+						size = {
+							123,
+							20,
+						},
+					},
+					type = "text",
+					values = {
+						mode = "fixed",
+						text = "Text",
+					},
+				},
+				{
+					callbacks = {
+						value = {
+							visible = {
+								conditions = {
+									rows = {
+										{
+											join = "and",
+											lhs = {
+												kind = "variable",
+												variable = "staff_casts",
+											},
+											op = ">=",
+											rhs = {
+												kind = "fixed",
+												value = 999,
+											},
+										},
+									},
+								},
+								kind = "conditions",
+							},
+						},
+					},
+					id = "staff_casts_infinite",
+					label = "Staff Casts Infinite",
+					offset = {
+						486.25,
+						220.25,
+					},
+					style = {
+						align = "center",
+						color = {
+							255,
+							80,
+							145,
+							255,
+						},
+						font_size = 30,
+						font_type = "machine_medium",
+						shadow = true,
+						size = {
+							60,
+							30,
+						},
+					},
+					type = "text",
+					values = {
+						mode = "fixed",
+						text = "∞",
+					},
+				},
 			},
 			offset = {
 				-430,
@@ -4043,6 +4210,39 @@ shift = b and b.icon and t[b.icon] or state.other",
 					id = "crate_tint",
 					label = "Crate Tint",
 					type = "color",
+				},
+				{
+					binding = {
+						body = "value = 0\
+local unit = unit_from_player_slot(1)\
+local weapon = unit and ScriptUnit.has_extension(unit, \"weapon_system\")\
+local staff = weapon and weapon:weapon_template()\
+if staff and staff.name:find(\"^forcestaff_\") then\
+  if state.staff ~= staff.name then\
+    state.staff = staff.name\
+    for _, action in pairs(staff.actions) do\
+      if action.start_input == \"shoot_pressed\" then\
+        state.charge = action.charge_template\
+      end\
+    end\
+  end\
+  local buffs = ScriptUnit.extension(unit, \"buff_system\")\
+  local stats = buffs:stat_buffs()\
+  local charge = weapon:_weapon_tweak_template(\"charge\", state.charge)\
+  local cost = charge.warp_charge_percent * stats.warp_charge_amount * stats.warp_charge_immediate_amount\
+  local peril = ScriptUnit.extension(unit, \"unit_data_system\"):read_component(\"warp_charge\").current_percentage\
+  if cost <= 0 or buffs:has_keyword(\"psychic_fortress\") then\
+    value = 999\
+  elseif peril < 1 then\
+    value = math.max(1, math.ceil((1 - peril) / cost - 0.01))\
+  end\
+end",
+						kind = "code",
+					},
+					id = "staff_casts",
+					label = "Staff Casts Left",
+					type = "number",
+					value = 0,
 				},
 			},
 			version = 10,
@@ -7478,6 +7678,6 @@ current = f * 100",
 	},
 	kind = "folder",
 	label = "Main HUD (Full Set)",
-	mod_version = 52,
+	mod_version = 59,
 	summary = "Full main HUD with health, toughness, and combat info.",
 }
